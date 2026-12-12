@@ -173,3 +173,24 @@ What the issues suggest, as weak evidence because most issues are typo reports:
 [ud]: https://www.udacity.com/course/intro-to-inferential-statistics--ud201
 [dlai]: https://www.coursera.org/learn/machine-learning-probability-and-statistics
 [ala]: https://www.coursera.org/learn/advanced-learning-algorithms
+
+
+## 7. Supplemental benchmark: Essential Math for Data Science (2026-12-12)
+
+Thomas Nield (2022), *Essential Math for Data Science*, O’Reilly Media. [Official publisher contents](https://www.oreilly.com/library/view/essential-math-for/9781098102920/); [distributor contents PDF](https://www.shroffpublishers.com/index.php?attachment_id=1750&dispatch=attachments.getfile). Compared with the approved GetMath table of contents and the [official MML contents](https://mml-book.github.io/). The provided full PDFs were inaccessible during this pass; this is a contents-level crosswalk, not a claim about every explanation, proof or exercise. No learner-review evidence was collected in this pass. The copyright-protected book is a coverage and practical teaching benchmark only; do not reproduce its text, figures, exercises or code. MML remains the primary mathematical coverage baseline.
+
+| Nield area (chapter) | Existing GetMath coverage | Decision |
+| --- | --- | --- |
+| Elementary maths and calculus (1) | Opening, vectors, functions, limits, derivatives, gradients, integrals | Clarify number sets and precedence; retain the existing just-in-time order |
+| Probability (2) | Probability, random variables, densities | Clarify probability versus inference; binomial remains optional; Beta remains excluded pending separate approval |
+| Statistics (3) | Variance, sampling, densities, Gaussian, intervals, tests | Clarify weighted means, mode, units, bias, quantiles, standardisation and multiplicity cautions; do not move advanced inference earlier |
+| Linear algebra (4) | Vectors through eigenvectors, spectral theorem, SVD and low rank | Clarify matrix structures; retain the deeper derivations and dependency sequence |
+| Linear regression (5) | Three capstones, linear regression, evaluation, regularisation, intervals | Clarify residuals and R²; add explicit prediction versus mean-response uncertainty in Part V; stochastic gradients remain in their existing later chapter |
+| Binary classification (6) | Logistic regression, classifier evaluation | Clarify odds ratios and base rates; pseudo-R² and logistic coefficient inference not required; no separate naive Bayes model |
+| Neural networks (7) | Small neural networks, backpropagation, training | Already covered; retain hand derivations, stable computation, explicit shapes, training and failure analysis |
+| Career guidance (8) | Outside mathematical scope | No curriculum addition |
+| Appendix | Relevant probability, optimisation and Python examples throughout | Use original examples and the project's verified Python display workflow; no symbolic library or MNIST prerequisite |
+
+### Teaching implications
+
+For the existing chapter specifications, start from a small data question, make a prediction before calculation, connect numeric results with visual and symbolic representations, and require interpretation and transfer after the mathematics. Use original datasets or the project's existing licensed datasets and test outputs against actual Python. Do not compress proofs into code or replace the charter's sequence with the reference book's order. The proposed clarifications preserve 59 chapters and 229 listed core lessons; approval and independent review remain necessary. The more substantial exclusions above are not reopened by a single new reference.
