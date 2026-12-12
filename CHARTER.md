@@ -2,7 +2,7 @@
 
 **An Open, Interactive Book on the Mathematics Behind Machine Learning**
 
-**Status:** approved by Ammar on 2026-11-24, including the changes of the same day to sections 3, 6, 8 (with the proof register), 9 and 10. Ammar left one further change, completing the square in Part I instead of Part II, to Claude's judgement. Changed on 2026-12-12 at Ammar's choice: ChatGPT writes and Claude reviews, and the pilot is chapter 1 (sections 8 and 10). Changed again on 2026-12-12 at Ammar's choice: chapter 1 is published with its interactions while he tests it, without draft, review or status labels or planning notes, and the site opens on a home page with a contents menu (sections 6, 9 and 10).
+**Status:** approved by Ammar on 2026-11-24, including the changes of the same day to sections 3, 6, 8 (with the proof register), 9 and 10. Ammar left one further change, completing the square in Part I instead of Part II, to Claude's judgement. Changed on 2026-12-12 at Ammar's choice: ChatGPT writes and Claude reviews, and the pilot is chapter 1 (sections 8 and 10). Changed again on 2026-12-12 at Ammar's choice: chapter 1 is published with its interactions while he tests it, without draft, review or status labels or planning notes, and the site opens on a home page with a contents menu (sections 6, 9 and 10). Changed on 2026-12-12 at Ammar's request: every lesson reads as one line (section 4, Flow).
 
 This is the project's only governing document. A change to it needs Ammar's approval and is made here; Git history records what changed and why.
 
@@ -73,6 +73,7 @@ It is delivered in two milestones:
 
 **Sequence**, adapted to each topic: need → intuition → visualisation → prediction → experiment → explanation → derivation → worked example → practice with fading help → transfer → retrieval.
 
+- **Flow.** A lesson reads as one line. Its optional warm-up questions come first, in one collapsed block; then its story is told once, by its interaction or in text but not both; then it teaches. No quiz or aside interrupts the story or an explanation. A prediction's answer stays hidden until the reader asks for it. Readers see plain section names, never planning terms such as "retrieval opener" or "transfer".
 - **Interactions** serve a learning objective: predict, change something, observe, explain, connect to the mathematics. Decorative sliders and animations are left out.
 - **Representations** (words, pictures, symbols, numbers, code) are explicitly connected, not just placed side by side.
 - **Prerequisites.** Every symbol, operation and result is introduced before use or explained at the point of need.
