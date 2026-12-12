@@ -116,3 +116,4 @@ details.refresher{background:transparent;border-style:dashed}
 @media (max-width:600px){.w table.wt2{max-width:100%}.w table.wt2 :is(th,td){padding:.2rem .3rem}.w table.wt2 td{min-width:0}.w table.wt2 td button.cell{min-width:44px}}
 .w label,.w select{max-width:100%}
 .w select{min-width:0;text-overflow:ellipsis}
+.w ol.code5:focus-visible{outline:3px solid var(--warm);outline-offset:2px}

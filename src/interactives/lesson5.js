@@ -204,7 +204,7 @@ function cellTable(heads, rows) {
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const norm = (t) => String(t ?? "").replace(/\r/g, "").split("\n").map((l) => l.replace(/\s+$/, "")).join("\n").replace(/\n+$/, "").trim();
 function codeView(lines) {
-  const ol = h("ol", { class: "code5 code" });
+  const ol = h("ol", { class: "code5 code", tabindex: "0", "aria-label": "Program" });
   lines.forEach((l, i) => {
     const ind = l.match(/^ */)[0].length;
     ol.append(h("li", { "data-i": i, class: ind ? "ind" : "" }, h("code", { html: l.trim() === "" ? "&nbsp;" : esc(l) }), ind ? h("span", { class: "tag" }, "loop body") : null));
@@ -336,9 +336,9 @@ W["I5.1"] = (d) => {
       { line: 1, out: "9", vars: {}, note: "The parentheses make −3 the base: (−3)² = 9." },
       { line: 2, out: "4.0", vars: {}, note: "Division with / always gives a floating-point number, so Python displays 4.0, not 4.", whyOut: "The / operator always produces a floating-point result, so it shows a decimal point." }] },
     py03: { lines: ["3 + 4", "print(5 + 2)"], steps: [
-      { line: 0, out: null, vars: {}, note: "Python calculates 7 and then discards it. In a script, nothing is displayed unless we ask with print.", whyNoOut: "In a script a calculation alone is not displayed (M5.5)." },
+      { line: 0, out: null, vars: {}, note: "Python calculates 7 and then discards it. In a script, nothing is displayed unless we ask with print.", whyNoOut: "In a script a calculation alone is not displayed." },
       { line: 1, out: "7", vars: {}, note: "This 7 comes from 5 + 2, the only value passed to print. The program has one output line." }] },
-    py11: { lines: ["print(0.1 + 0.2)"], steps: [{ line: 0, out: "0.30000000000000004", vars: {}, note: "Exactly, 0.1 + 0.2 = 0.3. Python's floating-point numbers store most decimals approximately, so the result is off in the 17th digit (M5.11).", whyOut: "Floating-point numbers are close approximations, so the result is very slightly more than 0.3 (M5.11)." }] },
+    py11: { lines: ["print(0.1 + 0.2)"], steps: [{ line: 0, out: "0.30000000000000004", vars: {}, note: "Exactly, 0.1 + 0.2 = 0.3. Python's floating-point numbers store most decimals approximately, so the result is off in the 17th digit.", whyOut: "Floating-point numbers are close approximations, so the result is very slightly more than 0.3." }] },
   };
   const box = h("div");
   const pick = (k) => { box.replaceChildren(); stepper(box, { lines: progs[k].lines, steps: progs[k].steps, names: [], ask: "Type the line you expect the next instruction to display (leave it blank if you expect nothing), then press Step." }); };
@@ -346,7 +346,7 @@ W["I5.1"] = (d) => {
   tabs.firstChild.classList.add("on");
   const rfb = fbox();
   const runQ = h("div", { class: "panel" }, h("p", { class: "q" }, "On this page, what does a Run button do?"),
-    choice(["Runs the Python program in your browser", "Shows output that was checked with real Python beforehand"], (i) => say(rfb, i ? "good" : "bad", i ? "Yes. Nothing is executed on this page. The output was produced by real Python before publishing and is shown when you press Run." : "No program runs here. Run reveals output that was checked with real Python before the page was published (M5.10).")), rfb);
+    choice(["Runs the Python program in your browser", "Shows output that was checked with real Python beforehand"], (i) => say(rfb, i ? "good" : "bad", i ? "Yes. Nothing is executed on this page. The output was produced by real Python before publishing and is shown when you press Run." : "No program runs here. Run reveals output that was checked with real Python before the page was published.")), rfb);
   d.append(tabs, box, runQ);
   pick("py01");
 };
@@ -358,7 +358,7 @@ W["I5.2"] = (d) => {
     steps: [
       { line: 0, out: null, vars: { mass: 3750 }, note: "The right-hand side is just 3750. Python then attaches the name <code>mass</code> to it. Nothing is displayed." },
       { line: 1, out: "3750", vars: { mass: 3750 }, note: "print shows the value that <code>mass</code> names right now." },
-      { line: 2, out: null, vars: { mass: 4000 }, note: "Stage 1: Python works out the right-hand side with the current value: 3750 + 250 = 4000. Stage 2: the name <code>mass</code> now refers to 4000. The 3750 already printed stays on the screen.", whyVar: "Python uses the current value on the right, then moves the name (M5.3, M5.4)." },
+      { line: 2, out: null, vars: { mass: 4000 }, note: "Stage 1: Python works out the right-hand side with the current value: 3750 + 250 = 4000. Stage 2: the name <code>mass</code> now refers to 4000. The 3750 already printed stays on the screen.", whyVar: "Python uses the current value on the right, then moves the name." },
       { line: 3, out: "4000", vars: { mass: 4000 }, note: "The same instruction as line 2, but the name now refers to a different value. The changed value is illustrative, not a corrected measurement." },
     ],
   });
@@ -391,8 +391,8 @@ W["I5.3"] = (d) => {
     if (a == null) return say(fb, "bad", "Type the value you expect first.");
     const right = V.vals[idx];
     if (close(a, right)) say(fb, "good", `Yes: <code>lengths[${idx}]</code> is ${right}, the element in position ${idx + 1} counting from one. It comes from original observation ${V.ids[idx]}.`);
-    else if (idx < 2 && close(a, V.vals[idx + 1])) say(fb, "bad", `That is the element one place further on. Python's first element is at index 0, so index ${idx} is the ${["first", "second", "third"][idx]} element: ${right} (M5.6).`);
-    else if (close(a, V.ids[idx]) || (v === "sub" && V.ids.includes(idx))) say(fb, "bad", `Index ${idx} is a position in this list, not an original ID. The element at index ${idx} is ${right}, from original observation ${V.ids[idx]} (M5.7).`);
+    else if (idx < 2 && close(a, V.vals[idx + 1])) say(fb, "bad", `That is the element one place further on. Python's first element is at index 0, so index ${idx} is the ${["first", "second", "third"][idx]} element: ${right}.`);
+    else if (close(a, V.ids[idx]) || (v === "sub" && V.ids.includes(idx))) say(fb, "bad", `Index ${idx} is a position in this list, not an original ID. The element at index ${idx} is ${right}, from original observation ${V.ids[idx]}.`);
     else say(fb, "bad", `Count from 0: index ${idx} is the ${["first", "second", "third"][idx]} element, ${right}.`);
     draw(idx);
   };
@@ -407,10 +407,10 @@ W["I5.4"] = (d) => {
   title(d, "Match mathematics to Python", "Choose the Python expression that does the same calculation. Here length plays the part of x.");
   const items = [
     { m: "50(<i>x</i> − 200), with <i>x</i> called <code>length</code>", opts: ["50(length - 200)", "50 * length - 200", "50 * (length - 200)", "50 x (length - 200)"], right: 2,
-      why: ["Python needs an explicit * between 50 and the parentheses (M5.1).", "Without parentheses Python multiplies 50 by length first and then subtracts 200: a different calculation.", "", "In Python, x is a name, not a multiplication sign."] },
-    { m: "2<i>x</i>", opts: ["2x", "2 * x", "2 ** x", "x ** 2"], right: 1, why: ["Python does not accept implied multiplication; 2x is not a valid expression (M5.1).", "", "** is a power: 2 ** x means 2 to the power x.", "That squares x."] },
-    { m: "<i>x</i><sup>2</sup>", opts: ["x^2", "x * 2", "x ** 2", "2 ** x"], right: 2, why: ["In Python ^ is not a power (M5.2). Powers use **.", "That doubles x instead of squaring it.", "", "That is 2 to the power x."] },
-    { m: "(<i>x</i> − 3)<sup>2</sup>", opts: ["x - 3 ** 2", "(x - 3) ** 2", "(x - 3)^2", "x - 3 * 2"], right: 1, why: ["Powers come first, so only the 3 is squared.", "", "^ is not Python's power operator (M5.2).", "That subtracts 6."] },
+      why: ["Python needs an explicit * between 50 and the parentheses.", "Without parentheses Python multiplies 50 by length first and then subtracts 200: a different calculation.", "", "In Python, x is a name, not a multiplication sign."] },
+    { m: "2<i>x</i>", opts: ["2x", "2 * x", "2 ** x", "x ** 2"], right: 1, why: ["Python does not accept implied multiplication; 2x is not a valid expression.", "", "** is a power: 2 ** x means 2 to the power x.", "That squares x."] },
+    { m: "<i>x</i><sup>2</sup>", opts: ["x^2", "x * 2", "x ** 2", "2 ** x"], right: 2, why: ["In Python ^ is not a power. Powers use **.", "That doubles x instead of squaring it.", "", "That is 2 to the power x."] },
+    { m: "(<i>x</i> − 3)<sup>2</sup>", opts: ["x - 3 ** 2", "(x - 3) ** 2", "(x - 3)^2", "x - 3 * 2"], right: 1, why: ["Powers come first, so only the 3 is squared.", "", "^ is not Python's power operator.", "That subtracts 6."] },
     { m: "(<i>x</i> + 6) ÷ 4, written as a fraction", opts: ["x + 6 / 4", "(x + 6) / 4", "(x + 6) // 4", "x + (6 / 4)"], right: 1, why: ["Division comes before addition, so only 6 is divided by 4.", "", "// is a different operator that we have not met; use /.", "That divides only the 6."] },
   ];
   for (const it of items) {
@@ -438,9 +438,9 @@ W["I5.5"] = (d) => {
     const st = [{ line: 0, out: null, vars: { lengths: `[${vals.join(", ")}]` }, note: "The list is stored. Nothing is displayed." }];
     vals.forEach((v, k) => {
       st.push({ line: after ? 1 : 2, out: null, vars: { lengths: `[${vals.join(", ")}]`, length: v }, note: `Iteration ${k + 1}: the loop takes the ${["first", "second", "third"][k]} element, so <code>length</code> now names ${v}.` });
-      st.push({ line: after ? 2 : 3, out: String(v), vars: { lengths: `[${vals.join(", ")}]`, length: v }, note: `The loop body runs and displays ${v}.`, whyOut: k === 0 ? "" : "The body runs once for every element, not just once (M5.8).", iter: { n: k + 1, cells: [String(k + 1), String(v), String(v)] } });
+      st.push({ line: after ? 2 : 3, out: String(v), vars: { lengths: `[${vals.join(", ")}]`, length: v }, note: `The loop body runs and displays ${v}.`, whyOut: k === 0 ? "" : "The body runs once for every element, not just once.", iter: { n: k + 1, cells: [String(k + 1), String(v), String(v)] } });
     });
-    if (after) st.push({ line: 3, out: "Finished", vars: { lengths: `[${vals.join(", ")}]`, length: vals.at(-1) }, note: "No elements are left, so the loop ends. This line is not indented, so it runs once, after the loop (M5.9).", whyOut: "The unindented line is outside the loop and runs once at the end (M5.9)." });
+    if (after) st.push({ line: 3, out: "Finished", vars: { lengths: `[${vals.join(", ")}]`, length: vals.at(-1) }, note: "No elements are left, so the loop ends. This line is not indented, so it runs once, after the loop.", whyOut: "The unindented line is outside the loop and runs once at the end." });
     else st.push({ line: 2, out: null, vars: { lengths: `[${vals.join(", ")}]`, length: vals.at(-1) }, note: "No elements are left, so the loop finishes. Three iterations, three output lines." });
     return st;
   };
@@ -457,7 +457,7 @@ W["I5.5"] = (d) => {
   d.append(h("p", { class: "q" }, "Before stepping: how many output lines will the chosen program produce?"), h("div", { class: "row" }, h("label", {}, "Lines", cq), h("button", { type: "button", onclick: () => {
     const py13 = tabs.children[1].classList.contains("on"), right = py13 ? 4 : 3, a = readNum(cq);
     if (a == null) return say(cfb, "bad", "Type a number.");
-    say(cfb, close(a, right) ? "good" : "bad", close(a, right) ? `Yes, ${right}.` : close(a, 1) ? `The loop body runs once for each of the three elements, so it is not 1 (M5.8). The answer is ${right}.` : close(a, 6) && py13 ? 'If "Finished" were printed every time it would be 6, but it is not indented, so it runs once (M5.9). The answer is 4.' : `The answer is ${right}: one line per element${py13 ? ", plus Finished once" : ""}.`);
+    say(cfb, close(a, right) ? "good" : "bad", close(a, right) ? `Yes, ${right}.` : close(a, 1) ? `The loop body runs once for each of the three elements, so it is not 1. The answer is ${right}.` : close(a, 6) && py13 ? 'If "Finished" were printed every time it would be 6, but it is not indented, so it runs once. The answer is 4.' : `The answer is ${right}: one line per element${py13 ? ", plus Finished once" : ""}.`);
   } }, "Check")), cfb, tabs, box);
   pick(0);
 };

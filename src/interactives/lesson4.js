@@ -342,8 +342,8 @@ W["I4.1"] = (d) => {
     clearMarks(tblBox);
     mark(tblBox, `tr[data-row="${i}"] td[data-cell="${v}"] button`, true);
     if (close(a, right)) say(fb, "good", `Yes. ${sb(v, i)} is in row ${i}, the ${v === "x" ? "flipper-length" : "body-mass"} column: ${right} ${unit}.`);
-    else if (close(a, i)) say(fb, "bad", `${i} is the observation number, not the measurement. It tells you which row to look in. ${sb(v, i)} = ${right} ${unit}. (M4.3)`);
-    else if (close(a, right * right) || close(a, i * i)) say(fb, "bad", `That is a square. A subscript is not an exponent: ${sb(v, i)} means "${v} for observation ${i}", not "${v} squared". ${sb(v, i)} = ${right} ${unit}. (M4.1)`);
+    else if (close(a, i)) say(fb, "bad", `${i} is the observation number, not the measurement. It tells you which row to look in. ${sb(v, i)} = ${right} ${unit}.`);
+    else if (close(a, right * right) || close(a, i * i)) say(fb, "bad", `That is a square. A subscript is not an exponent: ${sb(v, i)} means "${v} for observation ${i}", not "${v} squared". ${sb(v, i)} = ${right} ${unit}.`);
     else if (close(a, other)) say(fb, "bad", `Right row, wrong column. ${other} is the other measurement of observation ${i}. The letter ${v} names the ${v === "x" ? "flipper-length" : "body-mass"} column, so ${sb(v, i)} = ${right} ${unit}.`);
     else say(fb, "bad", `Look in row ${i}, ${v === "x" ? "flipper-length" : "body-mass"} column: ${sb(v, i)} = ${right} ${unit}.`);
   }
@@ -357,7 +357,7 @@ W["I4.1"] = (d) => {
         const a = readNum(cxs), b = readNum(cx2), c = readNum(c2x);
         if (a == null || b == null || c == null) return say(cfb, "bad", "Fill in all three first.");
         const msg = [];
-        msg.push(close(a, 186) ? `${sb("x", 2)} = 186 ✓ (looked up, row 2)` : `${sb("x", 2)} = 186, looked up in row 2 of the table${close(a, 16) || close(a, 34596) ? ". It is not a square (M4.1)" : ""}`);
+        msg.push(close(a, 186) ? `${sb("x", 2)} = 186 ✓ (looked up, row 2)` : `${sb("x", 2)} = 186, looked up in row 2 of the table${close(a, 16) || close(a, 34596) ? ". It is not a square" : ""}`);
         msg.push(close(b, 16) ? "<i>x</i><sup>2</sup> = 4 × 4 = 16 ✓" : "<i>x</i><sup>2</sup> = 4 × 4 = 16");
         msg.push(close(c, 8) ? "2<i>x</i> = 2 × 4 = 8 ✓" : "2<i>x</i> = 2 × 4 = 8");
         say(cfb, close(a, 186) && close(b, 16) && close(c, 8) ? "good" : "bad", msg.join("<br>") + "<br>A subscript picks a stored measurement. A superscript squares a value. A number in front multiplies.");
@@ -395,7 +395,7 @@ W["I4.2"] = (d) => {
       const r = byId(i);
       if (px === i && py === i) say(fb, "good", `Yes: (${sb("x", i)}, ${sb("y", i)}) = (${r.fl}, ${r.m}). Both measurements come from original observation ${i}, and the shared index guarantees it.`);
       else if (px === py) say(fb, "bad", `Both come from observation ${px}, so it is a real pair, but you asked for <i>i</i> = ${i}. That pair is (${r.fl}, ${r.m}).`);
-      else say(fb, "bad", `This mixes observation ${px}'s flipper length with observation ${py}'s mass. Each number is real, but no penguin had this pair. (M4.2) For <i>i</i> = ${i} use (${r.fl}, ${r.m}).`);
+      else say(fb, "bad", `This mixes observation ${px}'s flipper length with observation ${py}'s mass. Each number is real, but no penguin had this pair. For <i>i</i> = ${i} use (${r.fl}, ${r.m}).`);
     } }, "Check pair")), fb);
   // Mismatch mode.
   const cases = [[1, 3], [2, 2], [2, 1], [3, 3]];
@@ -408,7 +408,7 @@ W["I4.2"] = (d) => {
         const ok = (c[0] === c[1]) === same;
         if (c[0] === c[1]) say(f, ok ? "good" : "bad", ok ? `Yes, one observation: both subscripts are ${c[0]}.` : `Both subscripts are ${c[0]}, so both numbers come from original observation ${c[0]}.`);
         else {
-          say(f, ok ? "good" : "bad", ok ? `Yes, mixed: the flipper length is from observation ${c[0]} and the mass from observation ${c[1]}.` : `Look at the subscripts: ${c[0]} and ${c[1]}. The numbers come from two different penguins. (M4.2)`);
+          say(f, ok ? "good" : "bad", ok ? `Yes, mixed: the flipper length is from observation ${c[0]} and the mass from observation ${c[1]}.` : `Look at the subscripts: ${c[0]} and ${c[1]}. The numbers come from two different penguins.`);
           f.append(h("button", { type: "button", onclick: () => { cases[k] = [c[0], c[0]]; drawCases(); } }, `Repair: use ${sb("y", c[0]).replace(/<[^>]+>/g, "")}`));
         }
       };
@@ -477,7 +477,7 @@ W["I4.6"] = (d) => {
       say(fb, close(a, 0) ? "good" : "bad", close(a, 0) ? `Yes, original ${sel} is filtered out of this view.` : `Original ${sel} does not pass this filter, so it leaves the view.`);
       summary.textContent = `Original observation ${sel} is not in this view. The remaining records keep their original IDs; nobody is renumbered.`;
     } else {
-      say(fb, close(a, after) ? "good" : "bad", close(a, after) ? `Yes, position ${after}.` : close(a, sel) && after !== sel ? `The original ID never changes, but the position does: original ${sel} is now at position ${after}. (M4.6)` : `It is at position ${after}. Sorting puts missing values last and breaks ties by original ID.`);
+      say(fb, close(a, after) ? "good" : "bad", close(a, after) ? `Yes, position ${after}.` : close(a, sel) && after !== sel ? `The original ID never changes, but the position does: original ${sel} is now at position ${after}.` : `It is at position ${after}. Sorting puts missing values last and breaks ties by original ID.`);
       summary.textContent = `Original observation ${sel} moved from position ${before || "–"} to position ${after}. It is still original ID ${sel}, and ${keep}.`;
     }
     draw();
@@ -487,7 +487,7 @@ W["I4.6"] = (d) => {
     h("div", { class: "row" }, h("label", {}, "Follow", follow), h("label", {}, "Sort by", sortSel, dirSel), h("label", {}, "Show", filtSel)),
     h("p", { class: "q" }, "Where will the record you follow end up? Type its new current position, or 0 if it will be removed."),
     h("div", { class: "row" }, h("label", {}, "New position", pred), h("button", { type: "button", class: "primary", onclick: apply }, "Apply"), h("button", { type: "button", onclick: reset }, "Reset to original order"),
-      h("button", { type: "button", onclick: () => { reset(); wrong = true; draw(); summary.textContent = "Wrong way: only the flipper column was sorted. Each row marked ≠ now pairs a flipper length with another penguin's mass, so those rows are pairs no penguin had (M4.2)."; } }, "Sort one column only (wrong way)")),
+      h("button", { type: "button", onclick: () => { reset(); wrong = true; draw(); summary.textContent = "Wrong way: only the flipper column was sorted. Each row marked ≠ now pairs a flipper length with another penguin's mass, so those rows are pairs no penguin had."; } }, "Sort one column only (wrong way)")),
     fb, summary, tables);
   draw();
 };
@@ -529,7 +529,7 @@ W["I4.4"] = (d) => {
     const right = [8, 7, 8, 8];
     const wrongs = [];
     if (!close(v[0], 8)) wrongs.push("Original records stay 8: no record is added or removed.");
-    if (!close(v[1], 7)) wrongs.push("Genuine complete records stay 7. Zeros typed in are not measurements. (M4.4)");
+    if (!close(v[1], 7)) wrongs.push("Genuine complete records stay 7. Zeros typed in are not measurements.");
     if (!close(v[2], 8)) wrongs.push("Records with four numbers rise to 8, but the extra numbers are invented.");
     if (!close(v[3], 8)) wrongs.push("Plottable points rise to 8, because (0, 0) can now be drawn.");
     if (where !== 0) wrongs.push("The invented point lands at (0, 0), far from the real penguins.");
@@ -542,7 +542,7 @@ W["I4.4"] = (d) => {
     choice(["At (0, 0)", "Among the other points", "Nowhere"], (i) => { where = i; }),
     h("button", { type: "button", class: "primary", onclick: check }, "Check prediction"), fb,
     h("div", { class: "row" }, toggle, range), cnt, svg, tbox,
-    h("div", { class: "panel" }, h("p", { html: "<b>The whole file</b>: 344 original observations, of which 342 have all four measurements. The demonstration only changes a temporary copy of these eight rows, never the file. (M4.5)" })));
+    h("div", { class: "panel" }, h("p", { html: "<b>The whole file</b>: 344 original observations, of which 342 have all four measurements. The demonstration only changes a temporary copy of these eight rows, never the file." })));
   draw();
 };
 
@@ -574,13 +574,13 @@ W["I4.3"] = (d) => {
       G.svg.append(s("rect", { x: G.X(byId(a).fl) - 6, y: G.Y(byId(b).m) - 6, width: 12, height: 12, class: "fake" }));
     }
     tbox.replaceChildren(cellTable(["Original ID", "<i>x</i> flipper (mm)", "<i>y</i> mass (g)", "Point"], P.map((r) => ({ key: r.id, cells: [
-      { html: String(r.id), label: `Select original observation ${r.id}`, onclick: () => choose([r.id]) }, { html: cellv(r.fl), label: `Select original observation ${r.id}`, onclick: () => choose([r.id]) }, { html: cellv(r.m), label: `Select original observation ${r.id}`, onclick: () => choose([r.id]) },
+      { html: String(r.id), label: `Select original observation ${r.id}`, onclick: () => choose([r.id]) }, { html: cellv(r.fl), label: `${r.fl ?? "missing"}, select original observation ${r.id}`, onclick: () => choose([r.id]) }, { html: cellv(r.m), label: `${r.m ?? "missing"}, select original observation ${r.id}`, onclick: () => choose([r.id]) },
       { html: r.fl == null ? "none" : unlocked || r.id !== 7 ? `(${r.fl}, ${r.m})` : "?" }] }))));
     tbox.querySelectorAll("tr").forEach((tr) => { if (selected.includes(+tr.dataset.row)) tr.classList.add("cur"); });
-    const parts = selected.map((i) => { const r = byId(i); return r.fl == null ? `Original ${i}: no point. Its flipper length and mass are missing, so there is nothing to plot, and plotting it at zero would invent data (M4.4).` : `Original ${i}: (${sb("x", i)}, ${sb("y", i)}) = (${r.fl}, ${r.m}).`; });
-    if (shared) { const [a, b] = selected.map(byId); parts.push(`Same flipper length ${a.fl} mm, different masses: ${a.m} g and ${b.m} g. Two separate points on one vertical line, so recorded mass is not a function of flipper length alone (M4.7, compare Lesson 2.2).`); }
+    const parts = selected.map((i) => { const r = byId(i); return r.fl == null ? `Original ${i}: no point. Its flipper length and mass are missing, so there is nothing to plot, and plotting it at zero would invent data.` : `Original ${i}: (${sb("x", i)}, ${sb("y", i)}) = (${r.fl}, ${r.m}).`; });
+    if (shared) { const [a, b] = selected.map(byId); parts.push(`Same flipper length ${a.fl} mm, different masses: ${a.m} g and ${b.m} g. Two separate points on one vertical line, so recorded mass is not a function of flipper length alone (compare lesson 2).`); }
     else if (selected.length === 2) { const [a, b] = selected.map(byId); parts.push(`Different flipper lengths: ${a.fl} and ${b.fl} mm. Observation ${a.m > b.m ? a.id : b.id} is higher because its mass is larger.`); }
-    if (fake) { const [a, b] = fake; parts.push(a === b ? `Flipper and mass both from original ${a}: a genuine point.` : `(${byId(a).fl}, ${byId(b).m}) takes the flipper length of ${a} and the mass of ${b}. Each number is real, but no penguin was recorded with this pair (M4.2). It is drawn as a dashed square.`); }
+    if (fake) { const [a, b] = fake; parts.push(a === b ? `Flipper and mass both from original ${a}: a genuine point.` : `(${byId(a).fl}, ${byId(b).m}) takes the flipper length of ${a} and the mass of ${b}. Each number is real, but no penguin was recorded with this pair. It is drawn as a dashed square.`); }
     read.innerHTML = parts.join("<br>") || "Choose a record or a point.";
     svg.setAttribute("aria-label", `Scatter plot of seven penguins, flipper length 175 to 200 mm against mass 3000 to 5000 g.${selected.length ? " Highlighted: " + selected.map((i) => `ID ${i}`).join(" and ") + "." : ""}`);
   }
@@ -632,7 +632,7 @@ W["I4.5"] = (d) => {
   }
   const explain = (i) => {
     const r = byId(i);
-    if (r.fl == null) return `Original 4 has no recorded flipper length, so <i>f</i>(${sb("x", 4)}) cannot be calculated. Putting in 0 would give <i>f</i>(0) = ${M}5800 g, a nonsense estimate (M4.4).`;
+    if (r.fl == null) return `Original 4 has no recorded flipper length, so <i>f</i>(${sb("x", 4)}) cannot be calculated. Putting in 0 would give <i>f</i>(0) = ${M}5800 g, a nonsense estimate.`;
     const e = fm(r.fl), diff = r.m - e;
     return `<i>f</i>(${sb("x", i)}) = 50 × ${r.fl} ${M} 5800 = ${e} g, while ${sb("y", i)} = ${r.m} g. The estimate is ${diff === 0 ? "equal to" : `${Math.abs(diff)} g ${diff > 0 ? "below" : "above"}`} the recorded mass.`;
   };
@@ -651,7 +651,7 @@ W["I4.5"] = (d) => {
     const e = fm(r.fl);
     revealed.add(i);
     if (close(a, e)) say(fb, "good", "Yes. " + explain(i));
-    else if (close(a, r.m)) say(fb, "bad", `${r.m} g is the recorded mass ${sb("y", i)}. The model's output is calculated from ${sb("x", i)}, and it is a different number. (M4.8) ` + explain(i));
+    else if (close(a, r.m)) say(fb, "bad", `${r.m} g is the recorded mass ${sb("y", i)}. The model's output is calculated from ${sb("x", i)}, and it is a different number. ` + explain(i));
     else say(fb, "bad", explain(i));
     out.innerHTML = explain(i);
     draw();
