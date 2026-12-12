@@ -90,8 +90,9 @@ details.refresher{background:transparent;border-style:dashed}
 .w .tables>div{flex:0 1 auto;overflow-x:auto;max-width:100%}
 .w .panel{margin:.5rem 0}
 .w .split5{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:.8rem;align-items:start}
-@media (max-width:640px){.w .split5{grid-template-columns:1fr}}
-.w ol.code5{list-style:none;counter-reset:ln;margin:0;padding:.5rem 0;background:light-dark(#10282a,#0b1416);color:#e6f4f1;border-radius:8px;overflow-x:auto}
+@media (max-width:640px){.w .split5{grid-template-columns:minmax(0,1fr)}}
+.w .split5>*{min-width:0}
+.w ol.code5{border:0;list-style:none;counter-reset:ln;margin:0;padding:.5rem 0;background:light-dark(#10282a,#0b1416);color:#e6f4f1;border-radius:8px;overflow-x:auto}
 .w ol.code5 li{counter-increment:ln;display:flex;gap:.6rem;align-items:center;padding:.1rem .6rem;border-left:4px solid transparent;white-space:pre}
 .w ol.code5 li::before{content:counter(ln);color:#8fb3ad;min-width:1.2rem;text-align:right;font:13px ui-monospace,Menlo,Consolas,monospace}
 .w ol.code5 li code{font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:inherit;background:none;padding:0}
@@ -110,3 +111,8 @@ details.refresher{background:transparent;border-style:dashed}
 .w .wt{margin:0 0 .25rem;font-size:1.05rem}
 .w-off{margin:0;color:var(--muted)}
 .w .w-off{font-style:italic}
+
+/* On a phone, a table of the activities fits the screen instead of scrolling. */
+@media (max-width:600px){.w table.wt2{max-width:100%}.w table.wt2 :is(th,td){padding:.2rem .3rem}.w table.wt2 td{min-width:0}.w table.wt2 td button.cell{min-width:44px}}
+.w label,.w select{max-width:100%}
+.w select{min-width:0;text-overflow:ellipsis}

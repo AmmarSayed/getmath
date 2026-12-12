@@ -204,7 +204,7 @@ function cellTable(heads, rows) {
 const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const norm = (t) => String(t ?? "").replace(/\r/g, "").split("\n").map((l) => l.replace(/\s+$/, "")).join("\n").replace(/\n+$/, "").trim();
 function codeView(lines) {
-  const ol = h("ol", { class: "code5" });
+  const ol = h("ol", { class: "code5 code" });
   lines.forEach((l, i) => {
     const ind = l.match(/^ */)[0].length;
     ol.append(h("li", { "data-i": i, class: ind ? "ind" : "" }, h("code", { html: l.trim() === "" ? "&nbsp;" : esc(l) }), ind ? h("span", { class: "tag" }, "loop body") : null));
@@ -212,7 +212,7 @@ function codeView(lines) {
   ol.setCur = (i) => [...ol.children].forEach((li, k) => { li.classList.toggle("cur", k === i); if (k === i) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current"); });
   return ol;
 }
-const outPane = () => h("pre", { class: "out5", "aria-live": "polite", "aria-label": "Output so far" });
+const outPane = () => h("pre", { class: "out5", role: "log", "aria-label": "Output so far" });
 
 // A program stepper. steps: [{line, out (string or null), vars: {name: value}, note}]
 function stepper(d, o) {

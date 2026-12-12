@@ -181,7 +181,7 @@ header .status {
 }
 
 @media (min-width: 64rem) {
-  body {
+  body.book {
     display: grid;
     grid-template-columns: 15rem minmax(0, 40rem);
     column-gap: 3rem;

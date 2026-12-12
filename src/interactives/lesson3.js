@@ -474,7 +474,7 @@ W["I3.4"] = (d) => {
   function draw() {
     panel(left, { xs: 1, ys: 1 }, "Left panel");
     panel(right, cur, "Right panel");
-    tbl.replaceChildren(tableOf(["", "Left", "Right"], [
+    tbl.replaceChildren(tableOf(["Measure", "Left", "Right"], [
       { cells: ["Across per mark", "1", num(cur.xs)] }, { cells: ["Up per mark", "1", num(cur.ys)] },
       { cells: ["Visible x", "−4 to 4", `${num(-4 * cur.xs)} to ${num(4 * cur.xs)}`] }, { cells: ["Visible y", "−4 to 4", `${num(-4 * cur.ys)} to ${num(4 * cur.ys)}`] },
       { cells: ["Slope from coordinates", "1.5", "1.5"] }]));

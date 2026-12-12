@@ -318,7 +318,7 @@ W["I4.1"] = (d) => {
     say(fb, "info", `You picked ${v === "x" ? "flipper length" : "body mass"} ${v === "x" ? byId(i).fl + " mm" : byId(i).m + " g"}. Now choose its notation.`);
   }
   function drawExprs() {
-    exprRow.replaceChildren(...["x", "y"].flatMap((v) => [1, 2, 3].map((i) => h("button", { type: "button", "aria-pressed": String(mode === 0 && expr[0] === v && expr[1] === i), html: sb(v, i), "aria-label": `${v} ${i}`, onclick: () => pickExpr(v, i) }))));
+    exprRow.replaceChildren(...["x", "y"].flatMap((v) => [1, 2, 3].map((i) => h("button", { type: "button", "aria-pressed": String(mode === 0 && expr[0] === v && expr[1] === i), html: sb(v, i), "aria-label": `${v}${i}, ${v} sub ${i}`, onclick: () => pickExpr(v, i) }))));
   }
   function pickExpr(v, i) {
     if (mode === 0) {
