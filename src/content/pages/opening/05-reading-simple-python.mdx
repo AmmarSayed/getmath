@@ -1,0 +1,4070 @@
+---
+title: Reading simple Python
+description: Learn to read and trace short Python programs that represent recorded measurements, select individual observations and repeat mathematical calculations.
+status: draft
+---
+
+import Example from "../../../snippets/Example.astro";
+
+## The story — Let the computer repeat the calculation
+
+> **Animation: the opening story**
+>
+> Objective: Discover how a computer can store numerical inputs and repeat an existing mathematical calculation using Python notation.
+>
+> What the learner sees and does: Six frames accompany the six story sentences, with one picture per sentence; the learner advances manually and completes the retrieval opener after Frame 1.
+>
+> Frame 1: A penguin appears beside the rounded mathematical model introduced in Lesson 3, with flipper length as its input and estimated body mass as its output.
+>
+> Frame 2: The researcher manually evaluates the model for the recorded flipper length of 181 mm, obtaining an estimated mass of 3250 g.
+>
+> Frame 3: Hundreds of observation cards appear beside a growing collection of handwritten calculations, illustrating the effort required to repeat the same calculation manually.
+>
+> Frame 4: A computer appears with an ordered collection of recorded flipper lengths, passing each available measurement through the same calculation.
+>
+> Frame 5: A comparison card shows the mathematical multiplication sign alongside Python's asterisk, while a second comparison shows that parentheses retain their grouping role.
+>
+> Frame 6: Introduce the variable name `length` and reveal the complete Python expression for the first time, connecting it to the mathematical rule.
+>
+> Prediction asked first: Pause after Frame 3 and before Frame 4: "If we want to calculate estimates for hundreds of penguins, which part needs to change for each observation: the mathematical rule or the input supplied to it?"
+>
+> Feedback for right and wrong answers: The supplied flipper length changes, while the mathematical rule remains unchanged. If the learner expects a different rule for every observation, explain that we are repeatedly evaluating the same model using different recorded inputs.
+>
+> Accessible alternative (no dragging or pointing needed): Provide the six story sentences with textual descriptions of their pictures, preserving the retrieval opener and prediction pause; provide keyboard-operable navigation, replay and a pause control, with no autoplay and static frame transitions when reduced motion is preferred.
+
+### Step 1
+
+We have a mathematical rule for estimating penguin mass.
+
+### Step 2
+
+We can calculate an estimate manually for one flipper length.
+
+### Step 3
+
+Repeating the calculation hundreds of times would be tedious.
+
+### Step 4
+
+A computer can store inputs and repeat the calculation.
+
+### Step 5
+
+Python writes multiplication using an asterisk and keeps our parentheses.
+
+### Step 6
+
+Calling the input `length`, the rule becomes `4200 + 50 * (length - 200)`.
+
+---
+
+A **program** is a collection of instructions written for a computer to follow.
+
+We have already learned the mathematics behind our penguin model.
+
+We do not need to invent a new calculation simply because we are using a computer.
+
+Instead, we need to express the existing calculation in a language that the computer understands.
+
+In this lesson, you will learn to read short Python programs, predict their results and follow how their values change.
+
+You do not need to write a complete program from scratch.
+
+Our immediate goal is to understand what the instructions mean.
+
+## Retrieval opener
+
+Before continuing beyond the first story frame, recall five skills from Lessons 1 to 4.
+
+### Retrieval A — Order of operations
+
+**Automatically checked**
+
+Evaluate:
+
+$$
+6+4(9-7)
+$$
+
+**Hint 1:** Begin with the expression inside the parentheses.
+
+**Hint 2:** Multiply four by the result before adding six.
+
+**Answer:**
+
+$$
+6+4(9-7)
+=6+4\times2
+=6+8
+=14
+$$
+
+If you need a reminder, revisit Lesson 1.2.
+
+### Retrieval B — Equivalent model formulas
+
+**Automatically checked**
+
+Which expression is equivalent to:
+
+$$
+4200+50(x-200)
+$$
+
+A. $50x+4200$
+
+B. $50x-5800$
+
+C. $50x-200$
+
+D. $4200-50x$
+
+**Hint 1:** Apply the distributive law to the expression inside the parentheses.
+
+**Hint 2:** Subtract the product of 50 and 200 from 4200.
+
+**Answer:** B.
+
+$$
+4200+50(x-200)
+=4200+50x-10000
+=50x-5800
+$$
+
+If you need a reminder, revisit Lesson 3.7.
+
+### Retrieval C — Interpret indexed measurements
+
+**Automatically checked**
+
+Original penguin observation 5 has:
+
+$$
+x_5=193
+$$
+
+$$
+y_5=3450
+$$
+
+What does the subscript five identify?
+
+A. The fifth power of each measurement.
+
+B. The original observation to which both measurements belong.
+
+C. The number of measurement variables.
+
+**Hint 1:** A subscript identifies a position in a stated collection.
+
+**Hint 2:** Both measurements belong to the same original record.
+
+**Answer:** B.
+
+The subscript identifies original observation 5.
+
+If you need a reminder, revisit Lesson 4.2.
+
+### Retrieval D — Evaluate a model
+
+**Automatically checked**
+
+Use our rounded penguin model:
+
+$$
+f(x)=50x-5800
+$$
+
+Calculate the estimated mass for a constructed teaching input of 197 millimetres.
+
+Does this calculation establish that a penguin with that flipper length was observed?
+
+**Hint 1:** Substitute 197 for $x$.
+
+**Hint 2:** Multiply by 50, subtract 5800 and distinguish a model estimate from an observed measurement.
+
+**Answer:**
+
+$$
+f(197)=50\times197-5800
+=9850-5800
+=4050
+$$
+
+The model estimates 4050 grams.
+
+This is a calculated estimate for a constructed teaching input, not evidence of an additional recorded observation.
+
+If you need a reminder, revisit Lesson 3.7.
+
+
+### Retrieval E — A name and its current value
+
+**Automatically checked**
+
+Recall the first three original penguin observations.
+
+| Original observation ID | Flipper length (mm) |
+|---:|---:|
+| 1 | 181 |
+| 2 | 186 |
+| 3 | 195 |
+
+Let $x$ represent the variable flipper length.
+
+What is the value of $x_2$?
+
+Does the letter $x$ by itself identify one particular numerical value in this collection?
+
+**Hint 1:** The letter identifies the measurement variable, while the subscript identifies the observation.
+
+**Hint 2:** Locate original observation 2 and read its recorded flipper length.
+
+**Answer:**
+
+$$
+x_2=186
+$$
+
+The recorded flipper length of observation 2 is 186 millimetres.
+
+The letter $x$ by itself identifies the variable flipper length, not one particular numerical value in the collection.
+
+We need to specify an observation or supply a particular input value to determine which numerical value we mean.
+
+If you need a reminder, revisit Lesson 1.3 and Lesson 4.2.
+
+---
+
+## 5.1 Values and arithmetic in Python
+
+### What does a computer need to recognise?
+
+Imagine looking at the first observation in our penguin dataset.
+
+Three of its recorded entries are:
+
+| Variable | Recorded value |
+|---|---|
+| Flipper length (mm) | 181 |
+| Bill length (mm) | 39.1 |
+| Species | Adelie |
+
+You recognise that the first two entries are numerical measurements.
+
+You also recognise that Adelie is a species label.
+
+A computer needs a way to distinguish these kinds of values too.
+
+Otherwise, it would not know whether a particular entry should be treated as a number or as text.
+
+### Picture three labelled containers
+
+Imagine three containers holding different kinds of information.
+
+The first contains whole numbers.
+
+The second contains numbers written with decimal points.
+
+The third contains text.
+
+Python distinguishes these kinds of values through what it calls **data types**.
+
+A data type describes the kind of value being represented and helps determine which operations can be performed on it.
+
+We will begin with three Python data types.
+
+### Integers
+
+An integer is a whole-number value, including positive numbers, negative numbers and zero, as discussed in Lesson 1.1.
+
+Python calls its integer type `int`.
+
+Examples of values written as Python integers include:
+
+- `181`
+- `-12`
+- `0`
+
+These values can be used in numerical calculations.
+
+### Floating-point numbers
+
+Python represents many numbers written with decimal points using a type called `float`.
+
+The name is short for **floating-point number**.
+
+Examples include:
+
+- `39.1`
+- `2.5`
+- `4.0`
+
+A floating-point value is a numerical representation that can approximate numbers with fractional parts.
+
+Although `4` and `4.0` represent the same numerical quantity, Python represents them using different types.
+
+The first is an integer.
+
+The second is a floating-point number.
+
+We will discover one consequence of this distinction in Section 5.2.
+
+We will study how computers store such numbers later.
+
+### Strings
+
+Python represents text using a type called `str`, short for **string**.
+
+A string is a sequence of text characters.
+
+For example, we can represent the species label Adelie using:
+
+`"Adelie"`
+
+The quotation marks indicate that the characters inside them should be treated as text.
+
+They mark the boundaries of the string.
+
+Compare the numerical value `181` with the text value `"181"`.
+
+They look similar to a human reader.
+
+But their Python types are different.
+
+The first represents an integer.
+
+The second contains three text characters.
+
+For now, we will perform arithmetic using numerical values rather than strings.
+
+### Prediction — Identify the types
+
+Consider these three Python values:
+
+- `27`
+- `27.5`
+- `"27"`
+
+Which one is an integer?
+
+Which one is a floating-point number?
+
+Which one is a string?
+
+Make your predictions before continuing.
+
+### Explanation
+
+The value `27` is an integer.
+
+The value `27.5` is a floating-point number.
+
+The value `"27"` is a string.
+
+The quotation marks change how Python interprets the entry.
+
+The characters inside the quotation marks look like a number, but the value is represented as text.
+
+### Writing arithmetic instructions
+
+Python uses symbols called **operators** to represent arithmetic operations.
+
+Many of them resemble the mathematical notation we already know.
+
+Some are written differently.
+
+| Operation | Mathematics | Python |
+|---|---|---|
+| Addition | $4+3$ | `4 + 3` |
+| Subtraction | $9-2$ | `9 - 2` |
+| Multiplication | $5\times6$ | `5 * 6` |
+| Division | $\frac{12}{4}$ | `12 / 4` |
+| Exponentiation | $3^4$ | `3**4` |
+| Grouping | $(2+5)$ | `(2 + 5)` |
+
+Exponentiation means raising a value to a power, as introduced in Lesson 1.2.
+
+The two consecutive asterisks in `**` represent Python's exponentiation operator.
+
+The single asterisk in `*` represents multiplication.
+
+The forward slash `/` represents division.
+
+Python also uses parentheses to group expressions.
+
+### Explicit multiplication
+
+In ordinary mathematics, we can write:
+
+$$
+2x
+$$
+
+The multiplication sign is understood.
+
+Python does not use this implicit multiplication convention.
+
+If `x` is a numerical variable, multiplication by two must be written as:
+
+`2 * x`
+
+The expression `2x` is not valid Python multiplication syntax.
+
+**Syntax** means the rules governing how instructions and expressions must be written in a programming language.
+
+### Writing powers
+
+In mathematical notation, we write:
+
+$$
+5^2
+$$
+
+In Python, the corresponding power expression is:
+
+`5**2`
+
+The symbol `^` does not represent exponentiation in Python.
+
+It has a different purpose that we do not need in this chapter.
+
+Do not choose `^` when you intend to raise a number to a power.
+
+### Prediction — What happens first?
+
+Consider the mathematical expression:
+
+$$
+-3^2
+$$
+
+Recall the precedence convention from Lesson 1.2.
+
+Now consider its Python equivalent:
+
+`-3**2`
+
+Will Python square negative three?
+
+Or will it square positive three before applying the negative sign?
+
+Next, consider:
+
+`(-3)**2`
+
+Will the parentheses change the result?
+
+Predict both values before continuing.
+
+### Explanation — Familiar precedence
+
+Python follows the familiar precedence rules for the arithmetic expressions used in this chapter.
+
+For the expression `-3**2`, the power is calculated before the unary minus is applied.
+
+The mathematical calculation is:
+
+$$
+-(3^2)=-9
+$$
+
+For the expression `(-3)**2`, the parentheses identify negative three as the base.
+
+The calculation is:
+
+$$
+(-3)^2=9
+$$
+
+Parentheses allow us to make the intended grouping explicit.
+
+In the next section, we will see a Python program that displays these results.
+
+### Worked example — Translate a mathematical expression
+
+Consider:
+
+$$
+7(3+2)
+$$
+
+We want to express the same calculation in Python.
+
+First identify the grouped expression.
+
+It is:
+
+$$
+3+2
+$$
+
+Keep its parentheses.
+
+Next identify the multiplication of seven by the grouped result.
+
+Python requires the multiplication operator to be written explicitly.
+
+The equivalent Python expression is:
+
+`7 * (3 + 2)`
+
+The mathematical value is:
+
+$$
+7(3+2)=7\times5=35
+$$
+
+We changed the notation, not the calculation.
+
+### Practise
+
+#### L5.1-A — Identify data types
+
+**Automatically checked · Supported practice**
+
+Match each Python value to its type.
+
+| Value | Type to identify |
+|---|---|
+| `46` | ? |
+| `6.75` | ? |
+| `"Torgersen"` | ? |
+
+**Hint 1:** Quotation marks identify a string in these examples.
+
+**Hint 2:** Distinguish the integer from the value written with a decimal point.
+
+**Answer:**
+
+- `46`: integer (`int`).
+- `6.75`: floating-point number (`float`).
+- `"Torgersen"`: string (`str`).
+
+#### L5.1-B — Select valid multiplication syntax
+
+**Automatically checked**
+
+Which Python expression represents the mathematical expression $8x$?
+
+A. `8x`
+
+B. `8 * x`
+
+C. `8 + x`
+
+D. `8**x`
+
+Assume `x` has already been given a numerical value.
+
+**Hint 1:** Python requires explicit multiplication.
+
+**Hint 2:** A single asterisk represents multiplication.
+
+**Answer:** B.
+
+#### L5.1-C — Select the correct power syntax
+
+**Automatically checked**
+
+Which Python expression calculates $6^3$?
+
+A. `6 * 3`
+
+B. `6^3`
+
+C. `6**3`
+
+D. `6 / 3`
+
+**Hint 1:** Exponentiation differs from multiplying the base by the exponent.
+
+**Hint 2:** Python uses two consecutive asterisks for powers.
+
+**Answer:** C.
+
+Its mathematical value is:
+
+$$
+6^3=6\times6\times6=216
+$$
+
+#### L5.1-D — Preserve the intended grouping
+
+**Automatically checked · Independent practice**
+
+Which Python expression corresponds to:
+
+$$
+(8+4)\times3
+$$
+
+A. `8 + 4 * 3`
+
+B. `(8 + 4) * 3`
+
+C. `8 * (4 + 3)`
+
+**Hint 1:** Identify which operation must happen first.
+
+**Hint 2:** Keep the addition inside parentheses.
+
+**Answer:** B.
+
+The mathematical result is:
+
+$$
+(8+4)\times3=12\times3=36
+$$
+
+---
+
+## 5.2 Calculating and displaying results
+
+### How do we see the result of an instruction?
+
+Imagine asking a computer to calculate a penguin's estimated mass.
+
+The calculation might be performed correctly.
+
+But that does not necessarily mean the result will appear on the screen.
+
+Calculating a value and displaying a value are different actions.
+
+We need an instruction that tells Python what we want to display.
+
+### Introducing print
+
+Python provides a ready-made instruction named `print`.
+
+More precisely, `print` is a **built-in function**.
+
+Built-in means that Python already provides it for us to use.
+
+We do not need to define it ourselves.
+
+We use parentheses after its name to supply the values we want it to display.
+
+Using a function in this way is called a **function call**.
+
+The values supplied inside its parentheses are called **arguments**.
+
+Several arguments can be separated by commas.
+
+In the examples in this chapter, `print` displays the supplied values or calculated results.
+
+Each ordinary call to `print` ends its displayed output with a new line.
+
+We call the displayed text the program's **output**.
+
+### How to use the examples on this website
+
+Every program example on this page has a Run button.
+
+Before selecting Run, try to predict its result.
+
+Run reveals the program's verified **Expected output**.
+
+The expected output has been checked using real Python.
+
+The website itself does not execute Python.
+
+An optional Colab link is available if you want to run the actual program in a Python environment.
+
+The distinction matters: revealing an expected result is not the same as executing the instructions on this page.
+
+### Prediction
+
+Our first program supplies three values to `print`.
+
+They represent the first penguin's flipper length, bill length and species.
+
+Predict:
+
+- The order in which the values will appear.
+- Whether they will appear on one line or several lines.
+- Whether the quotation marks surrounding the species string will appear as part of the displayed text.
+
+> **Interaction I5.1: Predict what Python will display**
+>
+> Objective: Distinguish stored values, calculated expressions and displayed output, while recognising the expected-output behaviour of the website.
+>
+> What the learner sees and does: Use the registered examples py01-values-and-output, py02-arithmetic-and-precedence, py03-calculation-versus-display and py11-decimal-limitation in their teaching order. Initially select py01 and keep its Expected output hidden. Allow the learner to predict the complete displayed line using a text field. After prediction, the Run button reveals the verified result. Provide a line-by-line investigation mode for py02 and py03, with the current instruction highlighted and an output pane that displays the corresponding verified output lines as the learner advances. For py03, require the learner to predict whether the first expression creates an output line. For py11, distinguish the exact mathematical expectation from Python's verified floating-point result. Include a question checking whether Run executes Python on the page or reveals an already verified result.
+>
+> Prediction asked first: For py01, how many output lines will appear and in what order will the three values be displayed? For the later examples, predict the result of each expression and whether that expression produces displayed output.
+>
+> Feedback for right and wrong answers, naming the misconception a wrong answer suggests: Displaying the three py01 arguments in the correct order on one line is correct. Predicting a displayed result for every expression in py03 reveals M5.5. Claiming that Run executes Python on this page reveals M5.10. Expecting a floating-point calculation always to display the exact mathematical decimal result reveals M5.11. Give feedback on precedence, integer-versus-floating-point representation and displayed formatting separately. Preserve the actual spaces, decimal points and line breaks in every verified output.
+>
+> Accessible alternative (no dragging or pointing needed): Provide labelled prediction fields, keyboard-operable Run and Reset controls, a numbered list of program instructions and a textual indication of the current instruction; make each newly revealed output line available to screen readers without requiring visual inspection of the highlight.
+
+<Example name="py01-values-and-output" />
+
+### What did the first example reveal?
+
+The program contains one call to `print`.
+
+It supplies three arguments separated by commas.
+
+Python displays those arguments in their supplied order, separated by spaces.
+
+The quotation marks identify the string in the program text.
+
+They are not part of the string's contents in this example, so they do not appear around the displayed species name.
+
+One call to `print` has produced one output line.
+
+### Displaying calculated expressions
+
+We can also supply arithmetic expressions to `print`.
+
+Python first evaluates an expression and then displays its resulting value.
+
+Recall your predictions about:
+
+- A negative sign outside a power.
+- A negative base enclosed in parentheses.
+- Division of eight by two.
+
+Predict all three displayed lines before revealing the next example.
+
+<Example name="py02-arithmetic-and-precedence" />
+
+### What about division?
+
+The mathematical calculation:
+
+$$
+\frac{8}{2}=4
+$$
+
+has an exact integer result.
+
+However, Python's ordinary division operator `/`, when used with the numerical types in this lesson, produces a floating-point result.
+
+That is why the third displayed value includes a decimal point and a trailing zero.
+
+The numerical quantity is four.
+
+Its Python representation is floating-point.
+
+When predicting exact displayed output, this difference matters.
+
+Writing `4` and writing `4.0` represent the same numerical amount, but they are not identical output text.
+
+### Does every expression produce output?
+
+A **script** is a program written as a sequence of instructions to be executed.
+
+For the straight-line scripts we are reading at this stage, Python proceeds from the first instruction towards the last.
+
+Consider a script containing two expressions.
+
+The first is an ordinary arithmetic expression written on its own.
+
+The second is supplied to `print`.
+
+Predict whether both calculated values will appear as output.
+
+<Example name="py03-calculation-versus-display" />
+
+The first expression is evaluated, but its result is not printed or stored.
+
+The second expression is evaluated and its result is displayed.
+
+The script produces only one output line.
+
+Some interactive Python environments can automatically display the value of an expression.
+
+We are not using that behaviour here.
+
+Our examples follow ordinary script behaviour.
+
+### Exact arithmetic and floating-point output
+
+In mathematics:
+
+$$
+0.1+0.2=0.3
+$$
+
+This is an exact decimal calculation.
+
+But Python's floating-point type cannot represent every decimal number exactly.
+
+Before revealing the next example, predict whether the displayed result must be identical to the exact mathematical decimal.
+
+<Example name="py11-decimal-limitation" />
+
+The displayed result contains additional digits beyond the exact mathematical result of 0.3.
+
+This happens because the supplied floating-point values are represented approximately, and that approximation affects the calculation.
+
+The mathematical equality
+
+$$
+0.1+0.2=0.3
+$$
+
+remains correct.
+
+The program is working with finite numerical representations rather than exact decimal arithmetic.
+
+We are not investigating how computers store decimal values in this lesson.
+
+For now, remember that a floating-point calculation can produce an output that is very close to the exact mathematical result without displaying it exactly.
+
+This distinction will matter when we compare calculated numerical values in later chapters.
+
+### Worked example — Explain the order of displayed values
+
+Return to the first example, py01.
+
+Its single call to `print` receives an integer, a floating-point value and a string.
+
+To understand its displayed result:
+
+1. Identify the arguments in their written order.
+2. Determine whether each argument is a direct value or an expression requiring calculation.
+3. Display the corresponding values separated by spaces.
+4. Finish the output line.
+
+No arithmetic is required for these three arguments because they are already supplied as values.
+
+The exact displayed result is available in the example's Expected output.
+
+### Practise
+
+#### L5.2-A — Explain calculation versus display
+
+**Automatically checked · Supported practice**
+
+In py03-calculation-versus-display, why does the first expression not produce an output line?
+
+A. Python cannot perform addition.
+
+B. The expression is not supplied to a display instruction.
+
+C. Python skips every first instruction.
+
+**Hint 1:** Distinguish evaluating an expression from displaying its result.
+
+**Hint 2:** Identify which instruction calls `print`.
+
+**Answer:** B.
+
+The arithmetic expression is evaluated, but its result is not displayed by the script.
+
+#### L5.2-B — Identify the numerical representation
+
+**Automatically checked**
+
+An ordinary Python division expression is:
+
+`15 / 5`
+
+What type of result does it produce for these integer inputs?
+
+A. A string.
+
+B. An integer.
+
+C. A floating-point number.
+
+**Hint 1:** The mathematical quotient is a whole-number quantity.
+
+**Hint 2:** Recall the behaviour of Python's ordinary division operator.
+
+**Answer:** C.
+
+The numerical result is three, represented as a floating-point value.
+
+#### L5.2-C — Explain the Run button
+
+**Automatically checked**
+
+Which statement correctly describes Run on this lesson page?
+
+A. It executes a Python program directly on the page.
+
+B. It reveals an expected result that has been checked using real Python.
+
+C. It generates a new mathematical model.
+
+**Hint 1:** Recall the explanation given before the first program example.
+
+**Hint 2:** Distinguish the website's disclosure behaviour from an actual Python environment.
+
+**Answer:** B.
+
+#### L5.2-D — Compare mathematical and floating-point results
+
+**Paper · Self-marked**
+
+Explain why py11-decimal-limitation does not establish that the mathematical statement
+
+$$
+0.1+0.2=0.3
+$$
+
+is incorrect.
+
+**Hint 1:** Distinguish an exact mathematical number from its computer representation.
+
+**Hint 2:** Floating-point values do not represent every decimal exactly.
+
+**Full solution:**
+
+The mathematical addition is exact.
+
+Python's floating-point representations of decimal values can contain small approximations.
+
+Performing arithmetic using those representations can produce a displayed result slightly different from the exact mathematical decimal.
+
+Therefore, the verified Python output does not invalidate the mathematical equality.
+
+**Self-marking checklist:**
+
+- I distinguished exact arithmetic from approximate representation.
+- I recognised that the displayed difference is possible with floating-point calculations.
+- I did not claim that the mathematical equality is incorrect.
+
+---
+
+## 5.3 Assignment and reassignment
+
+### Why give a value a name?
+
+Suppose we want to work with the recorded mass of the first penguin.
+
+We could repeatedly write the number 3750.
+
+But doing so would make our instructions harder to understand.
+
+A meaningful name helps us remember what the value represents.
+
+For example, the name `mass` can identify a numerical value representing body mass in grams.
+
+Python allows us to associate a name with a value and then use that name in later instructions.
+
+### Picture a named value card
+
+Imagine a card labelled `mass`.
+
+The card initially refers to the number 3750.
+
+When we ask for the current value associated with that name, we obtain 3750.
+
+Later, a new instruction might associate the same name with a different value.
+
+The name remains unchanged.
+
+Its associated value changes.
+
+This picture is an analogy for how we can trace a Python variable.
+
+It is not a description of how Python stores values inside computer memory.
+
+### Assignment
+
+In Python, an instruction associating a name with a value is called an **assignment**.
+
+The equals sign `=` is used for assignment.
+
+The name appears on the left.
+
+The value or expression supplying its new value appears on the right.
+
+For example, the first instruction of our next program assigns the recorded first penguin mass to the name `mass`.
+
+Recall Lesson 1.8, where we distinguished mathematical equality from programming assignment.
+
+A Python assignment instruction does not ask us to solve an equation.
+
+It tells Python which value should become associated with a name.
+
+### Reassignment
+
+When a later assignment changes the value associated with an existing name, we call this **reassignment**.
+
+The previous value can be used in a calculation that determines the new value.
+
+This can look strange when we first encounter it.
+
+Consider the instruction:
+
+`mass = mass + 250`
+
+If we read this as an ordinary mathematical equation, it appears to say that a number equals itself plus 250.
+
+There is no real number satisfying that equation.
+
+But this is a Python assignment instruction.
+
+It has a different meaning.
+
+### Prediction
+
+Suppose `mass` currently refers to 3750.
+
+Python encounters:
+
+`mass = mass + 250`
+
+Predict what happens.
+
+Does Python:
+
+A. Attempt to solve a mathematical equation?
+
+B. Calculate a new value from the current value and associate the result with `mass`?
+
+C. Refuse to change the value because the name has already been assigned?
+
+> **Interaction I5.2: Follow a changing variable**
+>
+> Objective: Trace assignment and reassignment in instruction order and distinguish programming assignment from mathematical equality.
+>
+> What the learner sees and does: Use py04-assignment-and-reassignment as the registered source program. Begin before its first instruction, with `mass` marked as "Not yet assigned" in a variable-state table. Provide Step, Back and Reset controls. Before each step, ask the learner to predict the value associated with `mass` and whether an output line will be produced. When an assignment is selected, reveal its evaluation in two stages: calculate the right-hand expression using the current value, then associate the result with the name on the left. Maintain a table with instruction number, current value of `mass` and whether output has been produced. Keep previously displayed output lines visible when the variable is reassigned. Include a comparison between the assignment instruction and the corresponding mathematical equation, without presenting them as having the same meaning.
+>
+> Prediction asked first: After the first assignment, what value will `mass` represent? When Python reaches `mass = mass + 250`, which value will it use on the right, and what will the name represent afterwards?
+>
+> Feedback for right and wrong answers, naming the misconception a wrong answer suggests: The right-hand calculation uses the current value of 3750 and produces 4000, which then becomes the value associated with `mass`. Treating the instruction as an unsatisfiable mathematical equation reveals M5.3. Claiming that `mass` must permanently retain its first value reveals M5.4. Predicting that an earlier printed line changes when the variable is reassigned reveals confusion between the current variable state and previously displayed output.
+>
+> Accessible alternative (no dragging or pointing needed): Provide keyboard-operable stepping controls, numbered instruction descriptions, a variable-state table, prediction fields and a textual explanation of the right-hand evaluation followed by the reassignment.
+
+<Example name="py04-assignment-and-reassignment" />
+
+### What happens during assignment?
+
+Python first evaluates the right-hand side of the assignment.
+
+For the initial assignment, the right-hand side already contains a numerical value.
+
+Python associates that value with `mass`.
+
+The following call to `print` displays the value currently associated with the name.
+
+Later, Python reaches the reassignment instruction.
+
+At that moment, the current value is 3750.
+
+The right-hand expression calculates:
+
+$$
+3750+250=4000
+$$
+
+Python then associates the result with `mass`.
+
+The name now refers to 4000.
+
+The final call to `print` displays the new current value.
+
+### A variable-state table
+
+A **variable-state table** records the values associated with variable names as a program progresses.
+
+For this example:
+
+| Instruction completed | Current value of `mass` | Action |
+|---|---:|---|
+| First assignment | 3750 | Associate the initial value |
+| First display instruction | 3750 | Display the current value |
+| Reassignment | 4000 | Associate the calculated value |
+| Second display instruction | 4000 | Display the new current value |
+
+Notice that displaying a value does not change the value associated with the variable.
+
+Reassignment changes the current association.
+
+It does not rewrite the output that was already displayed.
+
+### A change in a variable is not a new observation
+
+We began with the recorded mass of the first penguin.
+
+The addition of 250 grams is a constructed calculation used to demonstrate reassignment.
+
+It is not an additional observed penguin mass.
+
+It is not a correction to the Palmer Penguins dataset.
+
+The original recorded value remains 3750 grams.
+
+We are changing a value used inside our example program, not establishing that the penguin physically gained mass.
+
+### Mathematical equality versus Python assignment
+
+| Mathematical equation | Python assignment |
+|---|---|
+| $x=x+3$ | `x = x + 3` |
+| Asserts equality between expressions | Associates a newly calculated value with a name |
+| Has no real-number solution | Can change an existing numerical value |
+
+The written symbols resemble each other.
+
+Their meanings depend on the context.
+
+### Worked example — Trace a hypothetical reassignment
+
+Suppose a Python variable named `distance` currently represents 82 metres.
+
+A later instruction subtracts 17 from its current value and associates the result with the same name.
+
+Predict its new value before calculating it.
+
+The right-hand calculation gives:
+
+$$
+82-17=65
+$$
+
+After reassignment, the name represents 65.
+
+The earlier value was used to calculate the new one.
+
+The name itself has not changed.
+
+### Practise
+
+#### L5.3-A — Identify the direction of assignment
+
+**Automatically checked · Supported practice**
+
+A variable named `volume` currently represents 54.
+
+Python encounters an assignment whose right-hand expression adds nine to the current value of `volume`.
+
+What value will become associated with `volume`?
+
+**Hint 1:** Use the current value when evaluating the right-hand expression.
+
+**Hint 2:** Add nine to 54 before changing the variable's association.
+
+**Answer:**
+
+$$
+54+9=63
+$$
+
+The new value associated with `volume` is 63.
+
+#### L5.3-B — Explain reassignment
+
+**Automatically checked**
+
+A variable has already been assigned a numerical value.
+
+Can a later assignment associate a different value with the same name?
+
+A. Yes.
+
+B. No.
+
+**Hint 1:** Recall the two different values associated with `mass` in the registered example.
+
+**Hint 2:** Assignment establishes the current association, not an unchangeable mathematical equality.
+
+**Answer:** A.
+
+A Python variable can be reassigned.
+
+#### L5.3-C — Trace the correct sequence
+
+**Automatically checked · Independent practice**
+
+A variable currently represents 36.
+
+A later instruction multiplies its current value by two and associates the result with the same name.
+
+Put these actions into their correct order.
+
+A. Associate the calculated result with the variable name.
+
+B. Retrieve the current value of 36.
+
+C. Calculate twice the retrieved value.
+
+**Hint 1:** The right-hand expression is evaluated before the name receives its new value.
+
+**Hint 2:** The multiplication requires the existing numerical value.
+
+**Answer:** B, C, A.
+
+The new value is:
+
+$$
+36\times2=72
+$$
+
+#### L5.3-D — Explain why an assignment is not an equation
+
+**Paper · Self-marked**
+
+A learner argues that the Python assignment `mass = mass + 250` cannot be valid because a number cannot equal itself plus 250.
+
+Explain the mistake.
+
+**Hint 1:** Distinguish the two meanings of the equals sign.
+
+**Hint 2:** Follow the evaluation of the right-hand expression before the reassignment.
+
+**Full solution:**
+
+In ordinary mathematics, the corresponding equation has no real-number solution.
+
+In Python, however, the equals sign in this instruction represents assignment.
+
+Python obtains the current value associated with `mass`, adds 250 to that value and associates the result with the same name.
+
+The old and new values do not need to be equal.
+
+The instruction changes the current value rather than asserting a mathematical equality.
+
+**Self-marking checklist:**
+
+- I identified assignment rather than equation solving.
+- I explained that the current value is used first.
+- I explained that the calculated result becomes the new value.
+
+---
+
+## 5.4 Lists — Keep several values under one name
+
+### Why not give every flipper length a different variable name?
+
+We can associate one flipper length with a Python variable.
+
+But our dataset contains hundreds of observations.
+
+Creating a different variable name for every recorded flipper length would make our programs difficult to organise.
+
+We need a way to represent several values together.
+
+### Picture an ordered row of boxes
+
+Imagine three boxes arranged from left to right.
+
+They contain the recorded flipper lengths of the first three original penguin observations.
+
+The values are:
+
+- 181 millimetres.
+- 186 millimetres.
+- 195 millimetres.
+
+Each box contains one value.
+
+The boxes have a particular order.
+
+We can refer to the whole collection using one name.
+
+### Introducing a list
+
+A Python **list** is an ordered collection of values.
+
+We write a list using square brackets.
+
+The values inside the square brackets are separated by commas.
+
+Each individual value in a list is called an **element**.
+
+The order of the elements matters.
+
+For our first three recorded flipper lengths, we can associate one list with the name `lengths`.
+
+The name is plural because it represents several lengths rather than one.
+
+Python does not require this particular naming choice, but meaningful names help us understand programs.
+
+### Prediction — What does displaying a list look like?
+
+Our next program associates a list of three recorded flipper lengths with `lengths`.
+
+It then supplies the whole list to `print`.
+
+Predict:
+
+- Whether the values will retain their original order.
+- Whether the entire list or only its first element will be displayed.
+- Whether the displayed representation will contain square brackets.
+
+<Example name="py05-a-list-of-observations" />
+
+### What the example reveals
+
+The assignment associates the entire ordered collection with one name.
+
+The call to `print` displays the list's representation.
+
+The square brackets indicate the collection.
+
+Commas separate the displayed elements.
+
+The order of the recorded flipper lengths is preserved.
+
+Displaying the whole list differs from displaying its elements individually.
+
+We will explore that difference further when we introduce repeated instructions.
+
+### How many elements are there?
+
+Sometimes we need to know the number of values in a list.
+
+Python provides another built-in function named `len`.
+
+The name is short for length.
+
+When we supply a list to `len`, it gives the number of elements in that list.
+
+Here, length means the size of the collection.
+
+It does not mean the physical flipper length measured in millimetres.
+
+### Prediction
+
+Our list contains the recorded flipper lengths of three penguins.
+
+What will `len(lengths)` give us?
+
+Will it give:
+
+- The first flipper length?
+- The largest flipper length?
+- The number of elements?
+
+Predict before revealing the next example.
+
+<Example name="py07-list-length" />
+
+### Understanding the two function calls
+
+The expression `len(lengths)` obtains the number of elements in the list.
+
+The surrounding call to `print` displays that result.
+
+Python must determine the value supplied to `print` before displaying it.
+
+The list contains three elements.
+
+Therefore, its length as a collection is three.
+
+This relates to the observation count introduced in Lesson 4.
+
+If a list contains exactly one recorded value for each observation in a stated collection, its number of elements equals the number of represented observations.
+
+For this three-record collection:
+
+$$
+n=3
+$$
+
+However, a list's length does not automatically equal the number of observations in the original dataset.
+
+It depends on which values we placed inside the list.
+
+### Lists do not automatically include observation identities
+
+Our list contains the numerical flipper lengths.
+
+It does not separately contain the original observation IDs.
+
+We know which observations these elements represent because we constructed the list using the first three original records in their original order.
+
+If we change which records are included, we must keep track of their original identities separately.
+
+We will examine this in Section 5.5.
+
+### Worked example — Interpret an ordered collection
+
+Consider a constructed collection of four recorded temperatures, in degrees Celsius:
+
+| Observation position | Temperature |
+|---:|---:|
+| 1 | 24 |
+| 2 | 31 |
+| 3 | 24 |
+| 4 | 29 |
+
+Imagine representing these four values using a single Python list in the displayed order.
+
+Predict its number of elements.
+
+There are four elements.
+
+The repeated temperature of 24 appears twice because it belongs to two separate observations.
+
+A list does not automatically remove repeated values.
+
+Its length is determined by the number of included elements, not the number of different numerical values.
+
+### Practise
+
+#### L5.4-A — Identify a list
+
+**Automatically checked · Supported practice**
+
+Which feature identifies the list notation introduced in this section?
+
+A. Values separated by commas inside square brackets.
+
+B. Values multiplied together inside parentheses.
+
+C. A quotation mark around every numerical value.
+
+**Hint 1:** Recall how the three flipper lengths were grouped.
+
+**Hint 2:** The collection begins and ends with square brackets.
+
+**Answer:** A.
+
+#### L5.4-B — Count repeated elements
+
+**Automatically checked**
+
+A Python list contains these values in order: 17, 23, 17, 28 and 34.
+
+How many elements does the list contain?
+
+**Hint 1:** Count the included entries, not the different numerical values.
+
+**Hint 2:** Both occurrences of 17 occupy their own positions.
+
+**Answer:** Five elements.
+
+#### L5.4-C — Distinguish list length from a measurement
+
+**Automatically checked**
+
+A list named `lengths` contains six recorded flipper lengths.
+
+What does `len(lengths)` describe?
+
+A. The longest recorded flipper.
+
+B. The first recorded flipper length.
+
+C. The number of elements in the list.
+
+**Hint 1:** Recall the purpose of the built-in function `len`.
+
+**Hint 2:** We are counting entries rather than measuring flippers.
+
+**Answer:** C.
+
+Its value is six.
+
+#### L5.4-D — Interpret a selected collection
+
+**Paper · Self-marked**
+
+A researcher selects 19 observations from a dataset containing 150 original observations.
+
+One recorded measurement from each selected observation is placed in a Python list.
+
+Explain why the list's length is not 150.
+
+**Hint 1:** Identify which collection the list represents.
+
+**Hint 2:** Count the values actually included in the list.
+
+**Full solution:**
+
+The original dataset contains 150 observations.
+
+However, the list contains only one measurement from each of the 19 selected observations.
+
+Its length is therefore 19.
+
+The list represents a selected collection, not the entire original dataset.
+
+**Self-marking checklist:**
+
+- I distinguished the original collection from the selected collection.
+- I counted the elements actually included.
+- I recognised that the list length depends on its contents.
+
+---
+
+## 5.5 Indexing — Find an individual element
+
+### We have a collection, but which value do we need?
+
+In Lesson 4, we used subscripts to refer to particular measurements.
+
+For example:
+
+$$
+x_1=181
+$$
+
+identifies the first recorded flipper length in our original penguin collection.
+
+Similarly:
+
+$$
+x_2=186
+$$
+
+identifies the second.
+
+We now want to select individual values from a Python list.
+
+The idea is similar.
+
+But Python uses a different convention for numbering list positions.
+
+### Picture two sets of position labels
+
+Imagine three boxes containing the original first three flipper lengths.
+
+Above the boxes, write the mathematical positions used in Lesson 4.
+
+Below them, write their Python list positions.
+
+| Recorded value (mm) | Mathematical position | Python position |
+|---:|---:|---:|
+| 181 | 1 | 0 |
+| 186 | 2 | 1 |
+| 195 | 3 | 2 |
+
+Python list positions begin at zero.
+
+This is called **zero-based indexing**.
+
+Our mathematical indexing convention begins at one.
+
+This is called **one-based indexing**.
+
+Neither convention changes the recorded values.
+
+The difference is how the positions are numbered.
+
+### Selecting a list element
+
+To select a particular element, Python uses the list's name followed by its position inside square brackets.
+
+For example:
+
+`lengths[0]`
+
+means the element at Python index zero in the list named `lengths`.
+
+Similarly:
+
+`lengths[1]`
+
+means the element at Python index one.
+
+The number inside the square brackets identifies a position.
+
+It is not a flipper length or an original observation ID.
+
+### Prediction
+
+Our list contains the first three recorded flipper lengths in their original order.
+
+Predict which values are selected by:
+
+- `lengths[0]`
+- `lengths[1]`
+- `lengths[2]`
+
+Does index one select the first element or the second element?
+
+> **Interaction I5.3: Choose a list position**
+>
+> Objective: Retrieve list elements using zero-based indexing and distinguish Python list positions from original observation IDs.
+>
+> What the learner sees and does: Begin with the three recorded values 181, 186 and 195 arranged in separate boxes, with Python index boxes 0, 1 and 2 underneath and original observation IDs 1, 2 and 3 above. Use py06-indexing as the registered program for the initial demonstration. Start with `lengths[0]` selected and require the learner to predict the selected value before highlighting its box. Allow selection of indices 0, 1 and 2, and include a required activity retrieving the first two elements separately. Show that index 3 does not identify an available element in this three-element list. Then switch to a selected-record view using original observations 1, 5 and 6, in that order, with the list values 181, 193 and 190; use py12-filtered-list-positions for the associated output demonstration. Display the original IDs above the elements and their new Python positions underneath. Ask the learner to match a selected original ID to its current Python position and numerical measurement. Keep all three labels visually and textually distinct.
+>
+> Prediction asked first: Which values are selected by indices zero and one in the original three-element list? In the selected-record list, which original observation is represented by index one, and which numerical value will be retrieved?
+>
+> Feedback for right and wrong answers, naming the misconception a wrong answer suggests: The original list's first two elements are 181 and 186. Selecting the first element using index one reveals M5.6. In the selected-record list, index one retrieves 193 mm from original observation 5. Treating original observation ID 5 as its Python list position reveals M5.7. Explain that selecting position 3 in a three-element list asks for a position outside the available range. Do not introduce Python's detailed error or exception mechanisms.
+>
+> Accessible alternative (no dragging or pointing needed): Provide a keyboard-selectable list-position control, an original-ID selector and a table with Python index, original observation ID and recorded value; require predictions before revealing selected elements, and describe the selected position and its associated record in text.
+
+<Example name="py06-indexing" />
+
+### The first element is at index zero
+
+The first instruction creates the ordered list of three flipper lengths.
+
+The first display instruction selects the element at index zero.
+
+This is the first element.
+
+The second display instruction selects the element at index two.
+
+This is the third element.
+
+The program therefore displays two individual numerical values on separate lines.
+
+It does not display the complete list.
+
+The exact output is shown by the registered example.
+
+### Retrieve the first two elements
+
+Return to Interaction I5.3.
+
+Select the first element and then the second.
+
+The corresponding expressions are:
+
+`lengths[0]`
+
+and
+
+`lengths[1]`
+
+Their selected values are 181 and 186 millimetres respectively.
+
+The number inside the square brackets changes.
+
+The list itself does not change.
+
+Selecting an element does not remove it from the list.
+
+### Which positions are available?
+
+A list with three elements has these non-negative Python indices:
+
+$$
+0,1,2
+$$
+
+There is no element at index three.
+
+For a non-empty list containing $n$ elements, the last non-negative index is:
+
+$$
+n-1
+$$
+
+This follows from beginning the position count at zero rather than one.
+
+For our three-element list:
+
+$$
+3-1=2
+$$
+
+Attempting to select a position outside the available range can cause Python to report an error.
+
+We will study error and exception details later.
+
+### Connect mathematical and Python indexing carefully
+
+Suppose a list contains one measurement for every observation in a stated collection, beginning with its first observation and preserving its order.
+
+If mathematical index $i$ identifies a position in that collection, the corresponding Python list position is:
+
+$$
+i-1
+$$
+
+For example, mathematical position two corresponds to Python index one.
+
+This relationship concerns positions in the same ordered collection.
+
+It does not mean that an original observation ID always equals its Python index plus one.
+
+To make that connection, we must also know how the list was constructed.
+
+### What happens after filtering?
+
+Recall Lesson 4.
+
+Original observation IDs remain attached to their records when we sort or filter a table.
+
+Now imagine selecting original observations 1, 5 and 6 from our penguin dataset, preserving their original relative order.
+
+We place only their flipper lengths into a Python list.
+
+This produces the following relationship:
+
+| Python index | Original observation ID | Flipper length (mm) |
+|---:|---:|---:|
+| 0 | 1 | 181 |
+| 1 | 5 | 193 |
+| 2 | 6 | 190 |
+
+This is a deliberately selected subset of the original records for teaching.
+
+We have not selected every record with a particular numerical measurement condition.
+
+### Prediction — Find original observation 5
+
+Which Python index now retrieves original observation 5's flipper length?
+
+Will it be index four, because the original ID is five?
+
+Or will it depend on the record's position in the selected list?
+
+Predict the three displayed values of the next program before revealing its expected output.
+
+<Example name="py12-filtered-list-positions" />
+
+### What the selected list reveals
+
+The first element represents original observation 1.
+
+The second element represents original observation 5.
+
+The third element represents original observation 6.
+
+Therefore, the expression `lengths[1]` retrieves the recorded flipper length of original observation 5.
+
+Its numerical value is 193 millimetres.
+
+In our notation referring to the original dataset:
+
+$$
+x_5=193
+$$
+
+The original mathematical subscript is five.
+
+The current Python list index is one.
+
+The measurement is 193 millimetres.
+
+These are three different pieces of information.
+
+### Keep three ideas separate
+
+| Information | Meaning |
+|---|---|
+| Original observation ID | Identifies the source record |
+| Python list index | Identifies a position in the current list |
+| Element value | The measurement stored at that position |
+
+A list containing only measurement values does not automatically preserve its original IDs as separate stored values.
+
+We can retain that relationship through an accompanying record or table, as we have done here.
+
+Later, we will learn richer ways to organise data in Python.
+
+### Missing values
+
+Recall original penguin observation 4.
+
+Its four measurement values are missing.
+
+We must not insert a numerical zero merely to create a convenient list entry.
+
+In this lesson, our numerical examples contain only selected available measurements.
+
+That is a choice made for these demonstrations.
+
+We are not learning general missing-data processing here.
+
+Whenever records are excluded from a list, their original IDs must not be confused with the positions of the remaining elements.
+
+### Worked example — Identify the source of a list element
+
+Consider a constructed equipment collection containing three selected records.
+
+| Python index | Original ID | Pressure (kPa) |
+|---:|---:|---:|
+| 0 | 3 | 115 |
+| 1 | 8 | 132 |
+| 2 | 11 | 107 |
+
+Suppose the list is named `pressures`.
+
+Predict which original observation is represented by:
+
+`pressures[2]`
+
+Index two selects the third element.
+
+Its recorded pressure is 107 kilopascals.
+
+Its original observation ID is eleven.
+
+The index identifies the current position.
+
+It does not replace the original ID.
+
+### Practise
+
+#### L5.5-A — Retrieve the first two elements
+
+**Automatically checked · Supported practice**
+
+A Python list named `values` contains 64, 79 and 92 in that order.
+
+Which values are selected by `values[0]` and `values[1]`?
+
+**Hint 1:** Python's first list position is zero.
+
+**Hint 2:** Index one identifies the element immediately after the first.
+
+**Answer:**
+
+- `values[0]` selects 64.
+- `values[1]` selects 79.
+
+#### L5.5-B — Identify the last available position
+
+**Automatically checked**
+
+A Python list contains seven elements.
+
+What is its final non-negative index?
+
+**Hint 1:** The first element has index zero.
+
+**Hint 2:** Subtract one from the number of elements.
+
+**Answer:**
+
+$$
+7-1=6
+$$
+
+#### L5.5-C — Preserve the original observation identity
+
+**Automatically checked**
+
+A constructed list of recorded temperatures has the following source information:
+
+| Python index | Original ID | Temperature (°C) |
+|---:|---:|---:|
+| 0 | 4 | 21 |
+| 1 | 9 | 37 |
+| 2 | 14 | 26 |
+
+Which original observation and temperature are selected at Python index two?
+
+**Hint 1:** Find the row whose Python index is two.
+
+**Hint 2:** Read its original identifier and measurement separately.
+
+**Answer:**
+
+- Original observation ID: 14.
+- Temperature: 26 degrees Celsius.
+
+#### L5.5-D — Explain why subtracting one is not always enough
+
+**Paper · Self-marked**
+
+A filtered list contains measurements from original observations 2, 7 and 12, in that order.
+
+A learner attempts to retrieve original observation 7 using Python index six because:
+
+$$
+7-1=6
+$$
+
+Explain the mistake and identify the correct index.
+
+**Hint 1:** The original ID is not necessarily the current position.
+
+**Hint 2:** Original observation 7 is the second record in this selected collection.
+
+**Full solution:**
+
+The selected list contains three elements, whose Python indices are zero, one and two.
+
+Original observation 7 occupies the second position in this selected list.
+
+Its Python index is therefore one.
+
+Subtracting one from an original ID only identifies the corresponding Python index when the list construction preserves the required relationship between original IDs and positions.
+
+That relationship does not hold for this filtered list.
+
+**Self-marking checklist:**
+
+- I distinguished original IDs from current positions.
+- I recognised that the selected list contains three elements.
+- I identified the correct Python index.
+- I explained why the learner's calculation was inappropriate.
+
+---
+
+## 5.6 Translate a mathematical formula into Python
+
+### Return to our penguin model
+
+In Lesson 3, we established that:
+
+$$
+f(x)=4200+50(x-200)
+$$
+
+and
+
+$$
+f(x)=50x-5800
+$$
+
+represent the same mathematical rule.
+
+We now want to understand how a Python program can evaluate that rule for a recorded flipper length.
+
+We already know the necessary ingredients:
+
+- Numerical values.
+- Meaningful variable names.
+- Arithmetic operators.
+- Parentheses.
+- Instructions that display calculated results.
+
+We can combine them without introducing a new mathematical method.
+
+### Picture the calculation in stages
+
+Imagine the reference-based model as a sequence of operations.
+
+First, obtain the flipper length.
+
+Then subtract the reference length of 200 millimetres.
+
+Multiply the resulting length difference by 50.
+
+Finally, add the reference estimated mass of 4200 grams.
+
+The sequence produces the same calculation we performed by hand in Lesson 3.
+
+### Prediction — Match the notation
+
+Suppose we use the Python variable name `length` for the recorded flipper length.
+
+Which expression correctly represents:
+
+$$
+50(x-200)
+$$
+
+A. `50(length - 200)`
+
+B. `50 * (length - 200)`
+
+C. `50 * length - 200`
+
+D. `50 + (length - 200)`
+
+What role do the parentheses play?
+
+> **Interaction I5.4: Match mathematics to Python**
+>
+> Objective: Translate arithmetic notation into Python syntax without changing the underlying calculation.
+>
+> What the learner sees and does: Display mathematical expression cards and selectable Python expression cards. Start with the mathematical expression $50(x-200)$, with `length` explicitly identified as the Python name corresponding to mathematical input $x$. Provide matching choices that include omitted multiplication, missing parentheses, incorrect operators and the correct expression. Include diagnostic cards for $2x$, $x^2$, $(x-3)^2$ and $\frac{x+6}{4}$, using `x` as the Python variable name in those abstract examples. After the learner makes a match, reveal a structural explanation of the operators and grouping. Then display the complete reference-based penguin model and its slope-intercept equivalent. Use py08-formula-in-python for the registered evaluation at 186 mm. Ask the learner to predict its output before revealing it and provide a calculation table showing the input, length difference, mass change and final estimate.
+>
+> Prediction asked first: Which Python expression preserves multiplication by the entire grouped length difference? Which notation correctly represents multiplication by two and which correctly represents squaring?
+>
+> Feedback for right and wrong answers, naming the misconception a wrong answer suggests: Choosing `2x` instead of `2 * x` reveals M5.1, importing implicit mathematical multiplication into Python syntax. Choosing `x^2` instead of `x**2` reveals M5.2, confusing the mathematical power notation with Python's exponentiation operator. Omitting the parentheses in the reference-based model changes the calculation and indicates a grouping error. The supplied flipper length of 186 mm gives a model estimate of 3500 g. Reinforce that different but mathematically equivalent arrangements can represent the same calculation.
+>
+> Accessible alternative (no dragging or pointing needed): Provide keyboard-selectable matching questions, labelled mathematical expressions, selectable Python alternatives, an ordered list of calculation stages and a textual comparison explaining every correct or incorrect match.
+
+### Why the grouping matters
+
+The correct expression is:
+
+`50 * (length - 200)`
+
+The parentheses ensure that the reference length is subtracted before multiplication.
+
+Without the parentheses, Python would multiply the flipper length by 50 before subtracting 200.
+
+That is not the intended calculation.
+
+Compare the two mathematical expressions:
+
+$$
+50(x-200)
+$$
+
+and
+
+$$
+50x-200
+$$
+
+Expanding the first expression correctly gives:
+
+$$
+50(x-200)=50x-10000
+$$
+
+The second expression subtracts only 200.
+
+They are not equivalent.
+
+This is a mathematical difference, not merely a programming style preference.
+
+### Use the recorded flipper length
+
+The second original penguin observation has:
+
+$$
+x_2=186
+$$
+
+Its recorded body mass is:
+
+$$
+y_2=3800
+$$
+
+We want Python to calculate the model estimate rather than simply display the recorded body mass.
+
+The program first assigns 186 to the variable `length`.
+
+It then supplies the reference-based calculation to `print`.
+
+Before revealing the example, calculate the expected estimate by hand.
+
+<Example name="py08-formula-in-python" />
+
+### Trace the calculation
+
+The variable `length` represents 186 millimetres.
+
+The corresponding mathematical evaluation is:
+
+$$
+f(186)=4200+50(186-200)
+$$
+
+Calculate the length difference:
+
+$$
+186-200=-14
+$$
+
+Calculate the estimated mass change:
+
+$$
+50\times(-14)=-700
+$$
+
+Add the change to the reference estimate:
+
+$$
+4200+(-700)=3500
+$$
+
+The model estimates 3500 grams.
+
+The program displays that calculated value.
+
+The original observation's recorded body mass remains 3800 grams.
+
+As in Lesson 4:
+
+$$
+f(x_2)=3500
+$$
+
+$$
+y_2=3800
+$$
+
+We must preserve the distinction between those quantities.
+
+### Why does the program put 4200 at the end?
+
+Our mathematical reference-based formula is:
+
+$$
+4200+50(x-200)
+$$
+
+The registered Python example evaluates the multiplication and then adds 4200.
+
+Its arithmetic expression is:
+
+`50 * (length - 200) + 4200`
+
+The two forms agree because addition can be performed in either order for these numerical quantities.
+
+Recall the commutative arithmetic law discussed in Lesson 1.5.
+
+We can also verify the equivalent slope-intercept form:
+
+$$
+4200+50(x-200)
+=4200+50x-10000
+=50x-5800
+$$
+
+At input 186:
+
+$$
+50\times186-5800
+=9300-5800
+=3500
+$$
+
+Both forms produce the same exact integer result for this recorded input.
+
+### Are we defining a Python function?
+
+Our mathematical notation uses the function name $f$.
+
+The Python example directly evaluates an arithmetic expression.
+
+It does not define a reusable Python function named `f`.
+
+We will learn how to define our own Python functions and how they return values in a later chapter.
+
+For now, we are expressing the mathematical calculation directly.
+
+### Worked example — Read an equivalent calculation
+
+Suppose a constructed numerical model is:
+
+$$
+g(x)=18+4(x-3)
+$$
+
+Here, $g$ is the name of the mathematical function.
+
+Assume a Python variable named `value` represents its input.
+
+The expression:
+
+`18 + 4 * (value - 3)`
+
+preserves the reference-based calculation.
+
+Suppose the supplied input is nine.
+
+Predict the result.
+
+First calculate the grouped difference:
+
+$$
+9-3=6
+$$
+
+Multiply:
+
+$$
+4\times6=24
+$$
+
+Add the reference value:
+
+$$
+18+24=42
+$$
+
+The calculation gives 42.
+
+We can obtain the same result by expanding the mathematical formula:
+
+$$
+18+4(x-3)
+=18+4x-12
+=4x+6
+$$
+
+Then evaluate:
+
+$$
+4\times9+6=42
+$$
+
+The notation changes, but the mathematical relationship remains the same.
+
+### Practise
+
+#### L5.6-A — Match multiplication and grouping
+
+**Automatically checked · Supported practice**
+
+Which Python expression represents:
+
+$$
+12(x-4)
+$$
+
+A. `12x - 4`
+
+B. `12 * (x - 4)`
+
+C. `12 * x - 4`
+
+D. `12 + (x - 4)`
+
+Assume `x` has a numerical value.
+
+**Hint 1:** Python requires an explicit multiplication operator.
+
+**Hint 2:** The entire difference must remain inside parentheses.
+
+**Answer:** B.
+
+#### L5.6-B — Match exponentiation
+
+**Automatically checked**
+
+Which Python expression represents:
+
+$$
+(x+7)^2
+$$
+
+A. `(x + 7)^2`
+
+B. `x + 7**2`
+
+C. `(x + 7)**2`
+
+D. `(x + 7) * 2`
+
+**Hint 1:** The exponent applies to the entire grouped expression.
+
+**Hint 2:** Use Python's two-asterisk exponentiation operator.
+
+**Answer:** C.
+
+#### L5.6-C — Evaluate a constructed model expression
+
+**Automatically checked**
+
+A Python variable named `value` represents 14.
+
+An arithmetic expression uses that value as follows:
+
+`32 + 3 * (value - 10)`
+
+Calculate the numerical result.
+
+**Hint 1:** Substitute fourteen for the variable.
+
+**Hint 2:** Evaluate the grouped difference before multiplying by three and adding 32.
+
+**Answer:**
+
+$$
+32+3(14-10)
+=32+3\times4
+=32+12
+=44
+$$
+
+#### L5.6-D — Explain equivalent formulas
+
+**Paper · Self-marked**
+
+Explain why the following two Python expressions represent the same mathematical calculation:
+
+`25 + 6 * (x - 4)`
+
+`6 * x + 1`
+
+Assume `x` represents a numerical value.
+
+**Hint 1:** Translate the first expression into ordinary mathematical notation.
+
+**Hint 2:** Expand the parentheses and combine the numerical constants.
+
+**Full solution:**
+
+The first expression represents:
+
+$$
+25+6(x-4)
+$$
+
+Apply the distributive law:
+
+$$
+25+6(x-4)
+=25+6x-24
+=6x+1
+$$
+
+The second Python expression represents the same mathematical rule.
+
+For the exact integer calculations we are considering here, both expressions produce the same numerical result at the same input.
+
+**Self-marking checklist:**
+
+- I translated the arithmetic notation correctly.
+- I applied the distributive law to both terms inside the parentheses.
+- I combined the numerical constants.
+- I established the mathematical equivalence.
+
+---
+
+## 5.7 Loops — Repeat an instruction for every observation
+
+### The calculation is ready, but we have several inputs
+
+We can now read a program that calculates a model estimate for one flipper length.
+
+What happens when we have three lengths?
+
+Or thirty?
+
+Or hundreds?
+
+We could repeat the same instruction manually, changing the input each time.
+
+But this would recreate the repetitive work we wanted the computer to perform.
+
+Python provides a way to repeat instructions for each element in a collection.
+
+### Picture the list moving through one instruction
+
+Imagine three boxes containing our first three recorded flipper lengths.
+
+A selection marker begins at the first box.
+
+The selected value becomes associated with the name `length`.
+
+An instruction uses that value.
+
+The selection marker then moves to the second box.
+
+The same instruction is performed again, this time using the second value.
+
+Finally, the marker moves to the third box.
+
+The same instruction is performed once more.
+
+The collection changes which value is supplied to the repeated instruction.
+
+The instruction itself remains unchanged.
+
+### Introducing a loop
+
+A **loop** is a programming structure that repeats instructions.
+
+We will use a Python structure called a **for loop**.
+
+A for loop can process the elements of a list one at a time, following their stored order.
+
+Each repetition is called an **iteration**.
+
+During each iteration, the current element is associated with a variable that we can use in the repeated instructions.
+
+We will call this the **loop variable**.
+
+### Reading the loop instruction
+
+Our next program uses the instruction:
+
+`for length in lengths:`
+
+The word `for` begins the loop instruction.
+
+The name `length` identifies the loop variable.
+
+The word `in` connects the loop variable to the collection named `lengths`.
+
+The colon `:` marks the end of the instruction introducing the loop and indicates that its associated block of instructions follows.
+
+Read the instruction as:
+
+"For each element in the collection named lengths, associate the current element with the name length and perform the instructions belonging to the loop."
+
+### Which instructions belong to the loop?
+
+Python uses **indentation** to identify blocks of related instructions.
+
+Indentation means placing spaces at the beginning of a line to move its text farther to the right.
+
+The instructions belonging to the loop form its **loop body**.
+
+In our examples, the loop body is indented using four spaces.
+
+Four spaces is the standard formatting convention we use throughout this book.
+
+The indentation is not merely decorative.
+
+It helps Python determine which instructions belong to the loop.
+
+An instruction that returns to the loop's original indentation level is outside that loop.
+
+### Prediction — How many times will the instruction run?
+
+Our first loop example contains a list of three flipper lengths.
+
+Its loop body contains one call to `print`.
+
+Predict:
+
+- Which value is associated with `length` during the first iteration.
+- Which value is associated with it during the second iteration.
+- How many iterations will occur.
+- How many output lines the loop will produce.
+
+> **Interaction I5.5: Step through a loop**
+>
+> Objective: Trace a for loop through an ordered list and recognise the effect of indentation on repeated instructions.
+>
+> What the learner sees and does: Use py09-looping-through-observations as the starting program, with the list containing 181, 186 and 195. Display three element boxes, a highlighted current instruction, a variable-state table, an iteration table and an initially empty output pane. Begin before the loop has selected its first element. Provide Step, Back and Reset controls. A step selecting a new element highlights the corresponding list box and updates `length`; a subsequent step performing the display instruction adds the next verified output line. Require the learner to predict the current value and whether output will be produced before revealing each step. After the third iteration, show that no further elements remain and that the loop finishes. Then offer py13-loop-body-and-after as a second scenario, containing three constructed length values and an additional display instruction outside the loop body. Allow the learner to identify which instruction is repeated and which instruction occurs after the loop finishes.
+>
+> Prediction asked first: With three list elements and one display instruction in the loop body, how many iterations and output lines will occur? In the second scenario, how many times will the final, unindented display instruction be performed?
+>
+> Feedback for right and wrong answers, naming the misconception a wrong answer suggests: The original loop performs three iterations and produces three output lines in list order. Predicting only one iteration or one output line reveals M5.8. Treating the final unindented instruction in py13 as part of every iteration reveals M5.9, treating indentation as unimportant. Highlight the loop body and the instruction outside it separately, and show the order in which the verified output lines appear.
+>
+> Accessible alternative (no dragging or pointing needed): Provide keyboard-operable stepping controls, numbered instructions, textual indentation labels, a table identifying the current iteration and loop-variable value, and an accessible output pane that announces newly revealed lines.
+
+<Example name="py09-looping-through-observations" />
+
+### Follow the three iterations
+
+The list contains three elements.
+
+The loop processes them in their stored order.
+
+| Iteration | Current value of `length` | Action |
+|---:|---:|---|
+| 1 | 181 | Display the current value |
+| 2 | 186 | Display the current value |
+| 3 | 195 | Display the current value |
+
+During the first iteration, the loop variable represents the first flipper length.
+
+Python performs the indented instruction.
+
+During the second iteration, the loop variable receives the second flipper length.
+
+Python performs the same indented instruction again.
+
+The third iteration follows the same process.
+
+After processing the third element, there are no more elements in the list.
+
+The loop finishes.
+
+### Why are there three output lines?
+
+The loop body contains one call to `print`.
+
+That instruction is performed once during each iteration.
+
+The list contains three elements, so this loop performs three iterations.
+
+Therefore, it produces three output lines.
+
+The registered example shows their exact order and formatting.
+
+We have not told Python to display the entire list in one call.
+
+We have told it to display each selected element separately.
+
+### What happens outside the loop?
+
+Suppose we want to display a short message after all the elements have been processed.
+
+We do not want that message to appear after every individual element.
+
+We want it to appear only once, when the loop has finished.
+
+The position of that instruction relative to the loop body matters.
+
+Consider the next constructed example.
+
+It contains three length values for practising program tracing.
+
+The final call to `print` is not indented inside the loop body.
+
+### Prediction
+
+Before revealing the expected output, decide:
+
+- How many times the indented instruction will be performed.
+- How many times the final unindented instruction will be performed.
+- Whether the final message will appear between the numerical values or after all of them.
+
+<Example name="py13-loop-body-and-after" />
+
+### What indentation tells us
+
+The indented display instruction belongs to the loop body.
+
+It is performed once for each element.
+
+The final unindented display instruction is outside the loop.
+
+Python reaches it after the loop finishes.
+
+It is performed once.
+
+This program therefore produces four output lines: three numerical lines from the loop and one final message.
+
+The registered example shows their exact contents.
+
+### The loop variable is not the list index
+
+In our example, `length` becomes associated with each recorded flipper length directly.
+
+It receives 181, then 186, then 195.
+
+It does not automatically receive zero, one and two.
+
+Those numbers are Python list indices.
+
+The loop variable in this example receives the elements themselves.
+
+We do not need to calculate their positions to process the values in order.
+
+### Blank lines
+
+You may notice an empty line separating the list assignment from the loop in some of our examples.
+
+A blank line can make a program easier to read.
+
+It does not display a blank output line merely because it appears in the program.
+
+It does not represent a new calculation.
+
+The displayed output depends on the instructions performed.
+
+### Worked example — Explain repeated execution
+
+Imagine a list containing five recorded durations.
+
+A for loop processes each duration and performs one display instruction inside its body.
+
+Predict how many iterations and output lines will occur.
+
+The loop processes one element per iteration.
+
+There are five elements.
+
+Therefore, it performs five iterations.
+
+Each iteration performs one display instruction.
+
+The loop produces five output lines.
+
+If there is another ordinary display instruction after the loop, outside its body, that instruction is performed once more.
+
+The complete program would then produce six output lines.
+
+This reasoning depends on the stated structure of this example.
+
+We are not introducing more complicated loops with conditional execution or additional repetition inside the body.
+
+### Practise
+
+#### L5.7-A — Count the iterations
+
+**Automatically checked · Supported practice**
+
+A for loop processes a list containing nine elements.
+
+Its body contains one call to `print`, displaying one numerical value each time.
+
+How many iterations and output lines will it produce?
+
+**Hint 1:** One iteration processes one element of the list.
+
+**Hint 2:** One ordinary display call occurs during each iteration.
+
+**Answer:**
+
+- Iterations: Nine.
+- Output lines: Nine.
+
+#### L5.7-B — Identify the loop variable's value
+
+**Automatically checked**
+
+A for loop processes a list containing 12, 35 and 48 in that order.
+
+What is the loop variable's value during its second iteration?
+
+A. 1.
+
+B. 2.
+
+C. 35.
+
+D. 48.
+
+**Hint 1:** This loop receives list elements directly rather than their indices.
+
+**Hint 2:** Locate the second element in the collection.
+
+**Answer:** C.
+
+The loop variable represents 35.
+
+#### L5.7-C — Count instructions after a loop
+
+**Automatically checked**
+
+A for loop processes four numerical elements.
+
+Its body contains one display instruction.
+
+After the loop, there is one additional unindented display instruction.
+
+How many output lines will the complete program produce?
+
+**Hint 1:** Count the output produced by the loop first.
+
+**Hint 2:** The instruction outside the loop is performed once.
+
+**Answer:**
+
+$$
+4+1=5
+$$
+
+The program produces five output lines.
+
+#### L5.7-D — Explain the importance of indentation
+
+**Paper · Self-marked**
+
+A learner reads py13-loop-body-and-after and claims that every display instruction in the program must be repeated three times because a loop is present.
+
+Explain why the claim is incorrect.
+
+**Hint 1:** Identify which instruction belongs to the indented loop body.
+
+**Hint 2:** Distinguish repeated instructions from the instruction reached after the loop.
+
+**Full solution:**
+
+The loop processes three elements.
+
+Its indented display instruction belongs to the loop body and is performed once per iteration.
+
+The final display instruction is outside the loop body because it returns to the original indentation level.
+
+It is reached after all three iterations finish and is performed once.
+
+The presence of a loop does not mean that every instruction in the program is repeated.
+
+**Self-marking checklist:**
+
+- I identified the loop body.
+- I identified the instruction outside the loop.
+- I explained the effect of indentation.
+- I distinguished three repeated displays from the single final display.
+
+---
+
+## 5.8 Reading a complete miniature program
+
+### Combine the tools we have learned
+
+We can now read instructions that:
+
+- Represent a collection of recorded measurements.
+- Associate a name with an individual value.
+- Evaluate a mathematical expression.
+- Display a calculated result.
+- Repeat an instruction for every element in a list.
+
+We can combine these ideas to calculate model estimates for several penguins.
+
+The mathematics is unchanged.
+
+We are simply performing the same evaluation repeatedly.
+
+### Picture one model receiving three inputs
+
+Return to the first three original penguin observations.
+
+| Original ID | Flipper length (mm) | Observed mass (g) |
+|---:|---:|---:|
+| 1 | 181 | 3750 |
+| 2 | 186 | 3800 |
+| 3 | 195 | 3250 |
+
+We create a list containing their three recorded flipper lengths in original observation order.
+
+Our for loop processes one length at a time.
+
+During each iteration, the selected length becomes associated with the loop variable `length`.
+
+The mathematical model is evaluated using that value.
+
+The resulting estimate is displayed.
+
+### Prediction — Will the program display the observed masses?
+
+Before inspecting the next program's expected output, consider our mathematical model:
+
+$$
+f(x)=50x-5800
+$$
+
+Its equivalent reference-based form is:
+
+$$
+f(x)=4200+50(x-200)
+$$
+
+Predict the estimates for all three recorded inputs.
+
+Will the program display the three original recorded body masses?
+
+Or will it display three model estimates?
+
+How many times will the model calculation be performed?
+
+> **Interaction I5.6: Trace the complete model program**
+>
+> Objective: Follow a complete short Python program that repeatedly evaluates the rounded penguin model, preserving the distinction between inputs, observations and estimates.
+>
+> What the learner sees and does: Use py10-applying-the-model-repeatedly as the registered program. Display the list of recorded flipper lengths, their original observation IDs and a separate table containing the corresponding recorded masses. Begin before the first instruction, with the variable-state table uninitialised and the output pane empty. Provide Step, Back and Reset controls. After the list assignment is revealed, the loop selects its first element. For each iteration, highlight the current original observation and Python list position, update the loop-variable value, and request predictions for the length difference from 200 mm, the estimated mass change and the final model estimate. Reveal each calculation stage before adding the corresponding verified output line to the pane. Maintain an iteration table containing iteration number, original observation ID, current flipper length and calculated estimate. Preserve the recorded body masses in a separate comparison table. After all three iterations, allow the learner to match each output line to its original observation and compare the estimated and recorded masses.
+>
+> Prediction asked first: How many times will the arithmetic expression be evaluated, and what estimates will it produce for the inputs 181, 186 and 195? Will those displayed values necessarily equal the recorded body masses?
+>
+> Feedback for right and wrong answers, naming the misconception a wrong answer suggests: The three model estimates are 3250 g, 3500 g and 3950 g, in the list's original order. Predicting only one calculation reveals M5.8. Substituting list positions instead of recorded flipper lengths reveals confusion between an index and an element value. Predicting the original recorded masses reveals the observation-versus-estimate misconception developed in Lesson 4. Predicting incorrect estimates because the grouped difference is evaluated in the wrong order triggers retrieval of Lesson 1.2. Show that the original records remain unchanged throughout the demonstration.
+>
+> Accessible alternative (no dragging or pointing needed): Provide keyboard-operable instruction stepping, labelled prediction fields, an accessible iteration table and textual calculations showing the current observation, list position, loop-variable value, arithmetic result and corresponding displayed line.
+
+<Example name="py10-applying-the-model-repeatedly" />
+
+### Trace the first iteration
+
+The first selected flipper length is 181 millimetres.
+
+The model calculation is:
+
+$$
+f(x_1)=4200+50(181-200)
+$$
+
+Calculate the length difference:
+
+$$
+181-200=-19
+$$
+
+Multiply by the model's rate:
+
+$$
+50\times(-19)=-950
+$$
+
+Add the reference estimate:
+
+$$
+4200-950=3250
+$$
+
+The program displays the first model estimate.
+
+The first penguin's observed body mass remains 3750 grams.
+
+### Trace the second iteration
+
+The loop selects the next recorded flipper length, 186 millimetres.
+
+The same mathematical rule is evaluated:
+
+$$
+f(x_2)=4200+50(186-200)
+$$
+
+Calculate the length difference:
+
+$$
+186-200=-14
+$$
+
+Multiply:
+
+$$
+50\times(-14)=-700
+$$
+
+Add the reference estimate:
+
+$$
+4200-700=3500
+$$
+
+The program displays the second model estimate.
+
+No change to the mathematical instruction was required.
+
+Only its supplied numerical value changed.
+
+### Trace the third iteration
+
+The loop selects 195 millimetres.
+
+The model calculation is:
+
+$$
+f(x_3)=4200+50(195-200)
+$$
+
+Calculate the length difference:
+
+$$
+195-200=-5
+$$
+
+Multiply:
+
+$$
+50\times(-5)=-250
+$$
+
+Add the reference estimate:
+
+$$
+4200-250=3950
+$$
+
+The program displays the third model estimate.
+
+There are no further elements in the list.
+
+The loop finishes.
+
+### Compare the complete results
+
+| Original ID | $x_i$ (mm) | $y_i$ (g) | $f(x_i)$ (g) |
+|---:|---:|---:|---:|
+| 1 | 181 | 3750 | 3250 |
+| 2 | 186 | 3800 | 3500 |
+| 3 | 195 | 3250 | 3950 |
+
+The original observed measurements are unchanged.
+
+The model estimates agree with the calculations from Lessons 3 and 4.
+
+The computer instructions have not introduced a new model.
+
+They have applied our existing model repeatedly.
+
+### Does the program store all the estimates in a list?
+
+Look carefully at the program.
+
+It creates a list of recorded flipper lengths.
+
+During each iteration, it calculates and displays one model estimate.
+
+It does not create another list containing all the calculated estimates.
+
+The output pane displays the results, but displayed output is not the same as a stored collection of values.
+
+We will learn how to build and update result collections in later chapters.
+
+### What about the original observation IDs?
+
+Our program processes the recorded flipper lengths in their stored list order.
+
+Because we created the list from original observations 1, 2 and 3 in that order, we can associate each displayed estimate with its corresponding original observation.
+
+However, the program itself does not display the original IDs.
+
+If we changed the list's contents or order, we would need to preserve the connection between those elements and their source records.
+
+Recall the distinction between original identifiers and current positions from Lesson 4.4.
+
+### Worked example — Predict a changed input
+
+Suppose we use the rounded model with a constructed three-element collection of flipper lengths:
+
+- 184 millimetres.
+- 198 millimetres.
+- 201 millimetres.
+
+These are constructed teaching inputs, not additional observations from the dataset.
+
+Imagine applying the same calculation to each value in order.
+
+Predict the first and final estimates.
+
+For the first input:
+
+$$
+f(184)=50\times184-5800
+=9200-5800
+=3400
+$$
+
+For the final input:
+
+$$
+f(201)=50\times201-5800
+=10050-5800
+=4250
+$$
+
+The number of iterations would still be three because the collection contains three elements.
+
+Changing the numerical inputs changes the calculated estimates.
+
+It does not change the number of elements unless we also change the collection's size.
+
+### Practise
+
+#### L5.8-A — Identify the model's input
+
+**Automatically checked · Supported practice**
+
+During the second iteration of py10-applying-the-model-repeatedly, which quantity is supplied to the mathematical calculation?
+
+A. Original observation ID 2.
+
+B. Python list index 1.
+
+C. The recorded flipper length of 186 millimetres.
+
+D. The observed mass of 3800 grams.
+
+**Hint 1:** The loop variable receives a flipper-length element.
+
+**Hint 2:** The model estimates mass from length, not from the original ID or recorded mass.
+
+**Answer:** C.
+
+#### L5.8-B — Predict the number of calculations
+
+**Automatically checked**
+
+Suppose a list contains twelve available flipper-length measurements.
+
+The loop performs one model calculation and one ordinary display instruction for each element.
+
+How many model calculations and output lines will it produce?
+
+**Hint 1:** Each element causes one iteration.
+
+**Hint 2:** Each iteration performs the same calculation and display instruction.
+
+**Answer:**
+
+- Model calculations: Twelve.
+- Output lines: Twelve.
+
+#### L5.8-C — Evaluate a different teaching input
+
+**Automatically checked**
+
+Suppose an iteration supplies a constructed flipper length of 187 millimetres to the rounded model.
+
+Calculate the corresponding estimated body mass.
+
+**Hint 1:** Use the supplied numerical length, not its position in a list.
+
+**Hint 2:** Multiply 187 by 50 and subtract 5800.
+
+**Answer:**
+
+$$
+f(187)=50\times187-5800
+=9350-5800
+=3550
+$$
+
+The model estimate is 3550 grams.
+
+This constructed teaching input does not establish an additional penguin observation.
+
+#### L5.8-D — Explain equal inputs
+
+**Paper · Self-marked**
+
+Suppose a selected list contains the recorded flipper lengths of original penguin observations 1 and 7.
+
+Both lengths equal 181 millimetres.
+
+Their recorded body masses differ.
+
+Explain what happens when a loop applies the same model to both elements.
+
+Will the repeated numerical input cause one observation to be skipped?
+
+**Hint 1:** A list can contain repeated numerical values.
+
+**Hint 2:** The same mathematical function returns the same estimate for equal inputs.
+
+**Full solution:**
+
+The list contains two elements, even though their numerical values are equal.
+
+The loop processes both elements in their stored order.
+
+Each iteration supplies the recorded length of 181 millimetres to the same mathematical model.
+
+Both evaluations produce an estimate of 3250 grams.
+
+The two observed masses remain distinct original measurements.
+
+The repeated numerical input does not cause either list element to be skipped.
+
+The model estimates are equal because the inputs are equal, not because the two original observations are identical.
+
+**Self-marking checklist:**
+
+- I recognised that the collection contains two elements.
+- I recognised that both elements are processed.
+- I calculated or identified the common model estimate.
+- I preserved the distinction between separate observations and equal model outputs.
+
+### What we are leaving until later
+
+We have introduced only the Python tools required to read the examples in this chapter.
+
+Later, we will learn how to:
+
+- Define our own Python functions and work with their return values.
+- Select elements using negative indices.
+- Select portions of a list using slicing.
+- Understand and handle Python exceptions.
+- Use accumulators to combine successive results.
+- Use counters that track repeated events.
+- Place loops inside other loops, known as nested loops.
+- Understand how computers represent decimal numbers.
+
+You do not need these techniques to trace the programs introduced here.
+
+---
+
+## Worked examples — Read the program before revealing its result
+
+We have encountered several kinds of Python instructions.
+
+Now we will combine our reading skills.
+
+For each example, make a prediction before returning to its registered program and revealing the expected output.
+
+### Example 1 — Values, operations and displayed formatting
+
+Return to py02-arithmetic-and-precedence in Section 5.2.
+
+We want to understand why its three displayed values differ in sign and numerical representation.
+
+#### Step 1 — Identify the instructions
+
+The program contains three calls to `print`.
+
+Each call receives one arithmetic expression.
+
+Therefore, we expect three output lines.
+
+#### Step 2 — Evaluate the first expression
+
+The first expression is `-3**2`.
+
+Python evaluates the power before applying the negative sign.
+
+The corresponding mathematical calculation is:
+
+$$
+-(3^2)=-9
+$$
+
+#### Step 3 — Evaluate the second expression
+
+The second expression is `(-3)**2`.
+
+The parentheses identify negative three as the base.
+
+$$
+(-3)^2=9
+$$
+
+#### Step 4 — Evaluate the final expression
+
+The final expression is `8 / 2`.
+
+The mathematical quotient is four.
+
+Python represents the result of this ordinary division as a floating-point number.
+
+#### Step 5 — Check the exact displayed result
+
+Reveal Expected output in the registered example.
+
+Check:
+
+- The sign of each calculated value.
+- The order of the three lines.
+- The floating-point representation of the final value.
+
+The exact displayed text matters when we predict a program's output.
+
+### Example 2 — Trace assignment and display
+
+Return to py04-assignment-and-reassignment in Section 5.3.
+
+We want to distinguish variable state from displayed output.
+
+#### Step 1 — Identify the initial assignment
+
+The first instruction associates the recorded value of 3750 with `mass`.
+
+#### Step 2 — Identify the first display
+
+The next instruction displays the value currently associated with `mass`.
+
+The display instruction does not change that association.
+
+#### Step 3 — Evaluate the reassignment
+
+The instruction `mass = mass + 250` uses the current value to calculate:
+
+$$
+3750+250=4000
+$$
+
+The new calculated value becomes associated with the name `mass`.
+
+#### Step 4 — Identify the second display
+
+The final display instruction uses the current value, not the initial value.
+
+#### Step 5 — Check the expected output
+
+Reveal the two output lines in the registered example.
+
+The earlier displayed value remains unchanged when the variable is reassigned.
+
+The program demonstrates a constructed change in a variable, not a new measured penguin mass.
+
+### Example 3 — Connect a list position to an observation
+
+Return to py12-filtered-list-positions in Section 5.5.
+
+The selected list represents original observations 1, 5 and 6.
+
+#### Step 1 — Inspect the list construction
+
+The list contains one recorded flipper length from each selected observation.
+
+Their original relative order is preserved.
+
+#### Step 2 — Identify the current positions
+
+The three elements have Python indices zero, one and two.
+
+Their original observation IDs are one, five and six.
+
+#### Step 3 — Trace the selection instructions
+
+The first display instruction selects the first element.
+
+The second selects the second element.
+
+The third selects the third element.
+
+None of these instructions uses an original observation ID as a list position.
+
+#### Step 4 — Check the exact output
+
+Reveal the registered example's Expected output.
+
+Use the source information to connect each displayed value to its original observation.
+
+The output values alone do not establish their original IDs.
+
+That connection comes from knowing how the list was constructed.
+
+### Example 4 — Read a complete repeated calculation
+
+Return to py10-applying-the-model-repeatedly in Section 5.8.
+
+We want to explain the complete program without performing its calculations again.
+
+#### Step 1 — Identify the collection
+
+The initial assignment creates an ordered list containing three available flipper lengths.
+
+#### Step 2 — Identify the loop structure
+
+The for loop selects one element at a time.
+
+The selected value becomes associated with `length`.
+
+The instructions belonging to the loop are identified by indentation.
+
+#### Step 3 — Identify the calculation
+
+The arithmetic expression inside the display instruction evaluates the reference-based penguin model.
+
+#### Step 4 — Predict the repetition
+
+There are three list elements.
+
+There is one model calculation and one display instruction per iteration.
+
+Therefore, the calculation is performed three times.
+
+#### Step 5 — Interpret the result
+
+The registered example displays three model estimates in the order of their supplied inputs.
+
+It does not display the original observed masses.
+
+It does not create a new list containing the estimates.
+
+It does not modify the original penguin observations.
+
+We have read the complete program by understanding the purpose of each instruction and the order in which those instructions are performed.
+
+---
+
+## Practice — Build independence
+
+Try each question without hints first.
+
+When an exercise contains a program example, predict its output before revealing Expected output.
+
+For exact-output questions, compare your prediction with the complete verified text in the example, including decimal points, spaces, brackets and line breaks.
+
+For paper-based questions, attempt your own explanation before revealing the supplied solution.
+
+### P1 — Identify Python value types
+
+**Automatically checked**
+
+Match the following values to their Python types.
+
+| Value | Type |
+|---|---|
+| `-27` | ? |
+| `18.625` | ? |
+| `"Male"` | ? |
+
+**Hint 1:** Identify the text value first.
+
+**Hint 2:** Distinguish the integer from the floating-point representation.
+
+**Answer:**
+
+- `-27`: integer (`int`).
+- `18.625`: floating-point number (`float`).
+- `"Male"`: string (`str`).
+
+### P2 — Predict arithmetic output
+
+**Automatically checked**
+
+Read the following program and predict its complete displayed output.
+
+<Example name="py14-practice-arithmetic" />
+
+**Hint 1:** There are three display instructions, so predict one line for each.
+
+**Hint 2:** Evaluate the power in the first instruction and remember the numerical representation produced by ordinary division in the second.
+
+**Hint 3:** In the final instruction, multiply before adding.
+
+**Answer:**
+
+Reveal the example's Expected output and compare all three lines character for character.
+
+The underlying calculations are:
+
+$$
+4^2=16
+$$
+
+$$
+\frac{21}{3}=7
+$$
+
+$$
+2+5\times3=17
+$$
+
+The division result must be represented as a floating-point value in the predicted output.
+
+### P3 — Match mathematical notation
+
+**Automatically checked**
+
+Which Python expression represents:
+
+$$
+3(x+5)^2
+$$
+
+A. `3(x + 5)^2`
+
+B. `3 * (x + 5)**2`
+
+C. `3 * x + 5**2`
+
+D. `3 + (x + 5)**2`
+
+Assume `x` has a numerical value.
+
+**Hint 1:** The power applies to the grouped expression.
+
+**Hint 2:** Python requires explicit multiplication and uses `**` for powers.
+
+**Answer:** B.
+
+### P4 — Trace reassignment
+
+**Automatically checked**
+
+Read the following program.
+
+Predict the value associated with `temperature` after each assignment and predict the complete displayed output.
+
+<Example name="py15-practice-reassignment" />
+
+**Hint 1:** The first assignment establishes the initial value.
+
+**Hint 2:** The later assignment evaluates the subtraction using the current value.
+
+**Answer:**
+
+The initial variable state represents 28.
+
+The reassignment calculates:
+
+$$
+28-6=22
+$$
+
+The new variable state represents 22.
+
+Each display instruction uses the variable's value at that moment.
+
+Reveal the example's Expected output to check the two exact displayed lines.
+
+### P5 — Count and retrieve list elements
+
+**Automatically checked**
+
+Read the following program and predict its complete output.
+
+<Example name="py16-practice-list" />
+
+**Hint 1:** The `len` function counts the elements in the list.
+
+**Hint 2:** Python index one selects the second element.
+
+**Answer:**
+
+The list contains four elements.
+
+Its second element is 57.
+
+The first display instruction reports the collection size.
+
+The second reports the selected element.
+
+Reveal Expected output to compare the two displayed lines in their correct order.
+
+### P6 — Distinguish index and original ID
+
+**Automatically checked**
+
+A selected collection of measurements has the following relationship with its source records.
+
+| Python index | Original ID | Recorded value |
+|---:|---:|---:|
+| 0 | 6 | 83 |
+| 1 | 13 | 97 |
+| 2 | 18 | 74 |
+| 3 | 25 | 106 |
+
+What is the Python index of original observation 18?
+
+What value will be retrieved using that index?
+
+**Hint 1:** Locate the original identifier rather than assuming it equals the current position.
+
+**Hint 2:** Read the Python index and measurement from the same row.
+
+**Answer:**
+
+- Python index: 2.
+- Recorded value: 74.
+
+### P7 — Explain the meaning of print
+
+**Paper · Self-marked**
+
+A learner claims that calculating a value in a Python script automatically causes the value to appear on the screen.
+
+Explain why this claim is incorrect, referring to py03-calculation-versus-display.
+
+**Hint 1:** Identify which expression is supplied to a display instruction.
+
+**Hint 2:** Distinguish calculation from displayed output.
+
+**Full solution:**
+
+An arithmetic expression written on its own in an ordinary Python script can be evaluated without its result being displayed.
+
+The registered example evaluates its first arithmetic expression but does not print or store its result.
+
+Its second expression is supplied to `print`, so that result is displayed.
+
+The presence of an arithmetic calculation does not automatically establish that the script produces a corresponding output line.
+
+**Self-marking checklist:**
+
+- I distinguished evaluating an expression from displaying it.
+- I identified the role of `print`.
+- I explained the behaviour of an ordinary script.
+
+### P8 — Trace the number of repeated instructions
+
+**Automatically checked**
+
+A for loop processes a list containing eleven numerical values.
+
+Its body contains one calculation and one display instruction.
+
+After the loop, one additional display instruction is performed.
+
+How many times is the calculation inside the loop performed?
+
+How many output lines does the complete program produce?
+
+**Hint 1:** Count the number of iterations using the number of list elements.
+
+**Hint 2:** Include the additional display instruction once, after the loop finishes.
+
+**Answer:**
+
+- Repeated calculations: Eleven.
+- Total output lines: Twelve.
+
+### P9 — Evaluate an indexed model input
+
+**Automatically checked**
+
+A selected list contains the recorded flipper lengths of original penguin observations 7, 2 and 8, in that order.
+
+The program applies our rounded penguin model to the element at Python index two.
+
+Which original observation supplies the input?
+
+What is the resulting estimate?
+
+**Hint 1:** Index two identifies the third element of the selected list.
+
+**Hint 2:** Original observation 8 has a recorded flipper length of 195 millimetres; evaluate the model using that numerical value.
+
+**Answer:**
+
+The selected original observation ID is eight.
+
+Its recorded flipper length is 195 millimetres.
+
+The model estimate is:
+
+$$
+f(195)=50\times195-5800
+=9750-5800
+=3950
+$$
+
+The calculated result is 3950 grams.
+
+Original observation 8's recorded body mass remains 4675 grams.
+
+### P10 — Explain the limits of floating-point output
+
+**Paper · Self-marked**
+
+A learner sees the verified output of py11-decimal-limitation and concludes that Python cannot perform useful arithmetic.
+
+Explain why that conclusion is not justified.
+
+**Hint 1:** Distinguish a small numerical representation difference from the mathematical operation itself.
+
+**Hint 2:** Consider whether every number must be represented exactly for approximate numerical calculations to remain useful.
+
+**Full solution:**
+
+Python's floating-point type represents many decimal values approximately.
+
+Arithmetic using those representations can produce small differences from exact mathematical decimal results.
+
+This does not mean that Python cannot perform useful numerical calculations.
+
+It means that we must understand the representation and interpret numerical precision appropriately.
+
+The particular verified output illustrates a limitation of floating-point representation rather than establishing that Python's arithmetic is generally unusable.
+
+We will study those numerical limitations more deeply later.
+
+**Self-marking checklist:**
+
+- I recognised that floating-point representation can be approximate.
+- I distinguished that limitation from the usefulness of numerical calculations.
+- I avoided claiming that the exact mathematical equality was incorrect.
+
+### P11 — Distinguish stored values from displayed results
+
+**Paper · Self-marked**
+
+A learner claims that py10-applying-the-model-repeatedly creates a new Python list containing the calculated model estimates.
+
+Explain whether the program actually does this.
+
+**Hint 1:** Identify which collection is created by the initial assignment.
+
+**Hint 2:** Examine whether the calculated estimates are assigned to a result collection or supplied to a display instruction.
+
+**Full solution:**
+
+The initial assignment creates a list containing recorded flipper lengths.
+
+The loop selects those lengths one at a time.
+
+For each selected length, the model expression is calculated and its result is displayed.
+
+The program does not create or update a separate list containing the model estimates.
+
+Although the results appear together as displayed output, this does not mean that they have been stored together as a Python list.
+
+**Self-marking checklist:**
+
+- I identified the actual stored collection.
+- I explained the repeated calculation.
+- I distinguished displayed output from a stored result collection.
+
+---
+
+## Transfer — Convert a collection of measurements
+
+Imagine that you are helping an equipment installation team prepare its measurement records.
+
+The team records the lengths of three cable sections in metres.
+
+For this constructed teaching example, the measurements are:
+
+| Original observation ID | Length (m) |
+|---:|---:|
+| 1 | 1.5 |
+| 2 | 2.75 |
+| 3 | 4.25 |
+
+The team needs these lengths expressed in centimetres.
+
+We know from earlier lessons that one metre equals 100 centimetres.
+
+Let $x$ represent length in metres.
+
+Let $f(x)$ represent its corresponding length in centimetres.
+
+The mathematical rule is:
+
+$$
+f(x)=100x
+$$
+
+Unlike our penguin model, this rule performs a unit conversion rather than estimating a separate physical quantity.
+
+The program below applies the conversion to all three recorded values.
+
+Read its instructions, but do not reveal the expected output yet.
+
+<Example name="py17-unit-conversion" />
+
+### Task A — Identify the stored collection
+
+**Automatically checked**
+
+What does the variable named `metres` represent?
+
+A. The number of cable sections.
+
+B. One converted length in centimetres.
+
+C. An ordered list of the three original lengths in metres.
+
+D. The conversion rule itself.
+
+**Hint 1:** Examine the initial assignment.
+
+**Hint 2:** The square brackets enclose several numerical values.
+
+**Answer:** C.
+
+The variable represents the ordered collection of three measurements expressed in metres.
+
+### Task B — Identify the loop variable
+
+**Automatically checked**
+
+During the second iteration, what numerical value is associated with `length`?
+
+Give its measurement unit.
+
+**Hint 1:** The loop processes the elements in their stored order.
+
+**Hint 2:** Locate the second recorded cable length.
+
+**Answer:** 2.75 metres.
+
+The loop variable represents the selected measurement, not its original observation ID or Python list index.
+
+### Task C — Explain the calculation
+
+**Paper · Self-marked**
+
+Explain why the expression `100 * length` performs the required unit conversion.
+
+**Hint 1:** Recall the relationship between metres and centimetres.
+
+**Hint 2:** Each metre corresponds to 100 centimetres.
+
+**Full solution:**
+
+The current value associated with `length` represents a measurement in metres.
+
+Each metre corresponds to 100 centimetres.
+
+Multiplying the current numerical value by 100 therefore gives the corresponding numerical length in centimetres.
+
+The Python multiplication expression represents the mathematical rule:
+
+$$
+f(x)=100x
+$$
+
+The physical length remains the same.
+
+Only its numerical representation and measurement unit change.
+
+**Self-marking checklist:**
+
+- I identified the input unit.
+- I identified the output unit.
+- I explained the multiplication factor.
+- I distinguished unit conversion from changing the physical length.
+
+### Task D — Trace all three iterations
+
+**Paper · Self-marked**
+
+Complete an iteration table containing:
+
+- The iteration number.
+- The original measurement in metres.
+- The corresponding calculated length in centimetres.
+
+**Hint 1:** Use the values in their stored order.
+
+**Hint 2:** Multiply each selected length by 100.
+
+**Full solution:**
+
+| Iteration | Input (m) | Calculated length (cm) |
+|---:|---:|---:|
+| 1 | 1.5 | 150 |
+| 2 | 2.75 | 275 |
+| 3 | 4.25 | 425 |
+
+For example, the second mathematical calculation is:
+
+$$
+2.75\times100=275
+$$
+
+These are the numerical results of the unit conversions.
+
+The program's exact displayed representations must also account for the floating-point types of the supplied values.
+
+**Self-marking checklist:**
+
+- I preserved the original measurement order.
+- I applied the same conversion factor during each iteration.
+- I calculated all three corresponding numerical lengths.
+- I included the correct measurement units.
+
+### Task E — Predict the exact displayed output
+
+**Automatically checked**
+
+Predict the complete output of the registered transfer program.
+
+Pay attention to the number of lines and the numerical formatting.
+
+**Hint 1:** The loop performs three iterations and contains one call to `print` per iteration.
+
+**Hint 2:** The supplied lengths are floating-point values, so multiplication by the integer 100 still produces floating-point values in this example.
+
+**Answer:**
+
+Reveal Expected output in py17-unit-conversion.
+
+Compare the complete displayed text with your prediction.
+
+There must be three separate output lines in the original measurement order.
+
+Each displayed result includes its floating-point representation, even though its numerical amount is a whole number of centimetres.
+
+The program does not display measurement-unit labels because no such strings were supplied to its display instruction.
+
+### Task F — Predict a different conversion
+
+**Automatically checked**
+
+Suppose the team later wants to express the same lengths in millimetres instead of centimetres.
+
+One metre equals 1000 millimetres.
+
+Which arithmetic expression would represent the appropriate conversion for the current loop variable?
+
+A. `100 * length`
+
+B. `length / 1000`
+
+C. `1000 * length`
+
+D. `length + 1000`
+
+**Hint 1:** Identify how many millimetres correspond to one metre.
+
+**Hint 2:** Multiply the number of metres by the appropriate conversion factor.
+
+**Answer:** C.
+
+For the second original measurement, the corresponding mathematical calculation would be:
+
+$$
+2.75\times1000=2750
+$$
+
+The length would be 2750 millimetres.
+
+The conversion rule changes, but the collection of original measurements does not.
+
+We are identifying the appropriate mathematical expression, not writing a new program.
+
+### Task G — Explain what the program has and has not done
+
+**Paper · Self-marked**
+
+A colleague claims that the converted values are three new independent physical measurements and that the program has stored them in a new list.
+
+Explain both mistakes.
+
+**Hint 1:** Distinguish measuring a physical object from calculating an equivalent value in another unit.
+
+**Hint 2:** Identify whether the loop stores each result in a collection or displays it.
+
+**Full solution:**
+
+The original values describe lengths recorded in metres.
+
+The calculated values represent the same lengths expressed in centimetres.
+
+The conversion does not establish that the cable sections were physically measured again.
+
+The program also does not create a new collection of converted measurements.
+
+It stores the original numerical lengths in a list, performs the conversion separately for each element and displays each result.
+
+The displayed output is not itself a stored Python list.
+
+**Self-marking checklist:**
+
+- I distinguished original measurements from converted numerical values.
+- I explained that changing units does not change the physical length.
+- I distinguished displayed output from a stored result collection.
+- I accurately described the program's repeated calculation.
+
+### What this problem teaches
+
+The same programming structure can support different mathematical purposes.
+
+Our penguin example repeatedly estimates body mass from flipper length.
+
+Our equipment example repeatedly converts measurements from one unit to another.
+
+Both involve selecting a value, evaluating a rule and displaying the result.
+
+However, their mathematical interpretations differ.
+
+A unit conversion expresses an existing quantity in different units.
+
+A model estimate attempts to approximate a quantity using a mathematical relationship.
+
+Python can perform both calculations, but we must understand what the calculations mean.
+
+---
+
+## Exit retrieval
+
+Without returning to the earlier explanations, try to recover the main ideas of this lesson.
+
+These questions are retrieval practice, not a replacement for the independent assessment.
+
+### E1 — Distinguish multiplication and exponentiation
+
+**Automatically checked**
+
+Match each mathematical expression to its valid Python equivalent.
+
+| Mathematical expression | Python expression to identify |
+|---|---|
+| $9x$ | ? |
+| $x^4$ | ? |
+| $5(x-2)$ | ? |
+
+Choose from:
+
+A. `x**4`
+
+B. `5 * (x - 2)`
+
+C. `9 * x`
+
+**Hint 1:** Python requires explicit multiplication.
+
+**Hint 2:** Two consecutive asterisks represent exponentiation.
+
+**Answer:**
+
+- $9x$: C.
+- $x^4$: A.
+- $5(x-2)$: B.
+
+### E2 — Predict calculation and display
+
+**Automatically checked**
+
+Read the following program.
+
+Predict its exact displayed output.
+
+<Example name="py18-exit-calculation-and-display" />
+
+**Hint 1:** Not every expression in an ordinary script produces displayed output.
+
+**Hint 2:** Identify the expression supplied to `print` and calculate its power.
+
+**Answer:**
+
+The first expression does not produce an output line.
+
+The expression supplied to the display instruction calculates:
+
+$$
+2^4=16
+$$
+
+Reveal Expected output to check the single displayed line character for character.
+
+### E3 — Explain reassignment
+
+**Paper · Self-marked**
+
+A Python variable named `distance` currently represents 91.
+
+A later assignment associates the result of subtracting 23 from its current value with the same variable name.
+
+Explain the order of the two main assignment actions and calculate the new value.
+
+**Hint 1:** Determine the right-hand expression's value before changing the name's association.
+
+**Hint 2:** Subtract 23 from the current value of 91.
+
+**Full solution:**
+
+Python first evaluates the right-hand expression using the current value associated with `distance`.
+
+The calculation gives:
+
+$$
+91-23=68
+$$
+
+Python then associates the calculated value with `distance`.
+
+The new value is 68.
+
+The instruction does not assert that 91 and 68 are mathematically equal.
+
+It changes the value associated with the variable name.
+
+**Self-marking checklist:**
+
+- I identified the current value.
+- I evaluated the right-hand expression first.
+- I calculated the correct new value.
+- I distinguished reassignment from mathematical equality.
+
+### E4 — Retrieve elements from a list
+
+**Automatically checked**
+
+The following constructed list contains measurements from original observations 2, 5 and 8, in that order.
+
+Read the program and predict its complete output.
+
+<Example name="py19-exit-list-positions" />
+
+Which original observation IDs correspond to the two displayed values?
+
+**Hint 1:** Python's first index is zero.
+
+**Hint 2:** The first and third elements correspond to the first and third original IDs in the stated selected collection.
+
+**Answer:**
+
+The two display instructions select the first and third list elements.
+
+Those elements correspond to original observation IDs 2 and 8 respectively.
+
+Reveal the example's Expected output to check their exact numerical representations and display order.
+
+### E5 — Distinguish the original ID from a list index
+
+**Automatically checked**
+
+A filtered collection contains measurements from original observations 10, 16 and 23, in that order.
+
+What Python list index corresponds to original observation 23?
+
+**Hint 1:** Locate its position in the current filtered collection.
+
+**Hint 2:** The third element of a Python list has index two.
+
+**Answer:** Index 2.
+
+The original observation ID remains 23.
+
+### E6 — Identify the loop body
+
+**Automatically checked**
+
+A for loop processes six elements.
+
+One display instruction is indented inside the loop body.
+
+Another display instruction is outside the loop body.
+
+How many times is each instruction performed?
+
+**Hint 1:** Identify which instruction belongs to the repeated block.
+
+**Hint 2:** The instruction outside the loop is reached after the six iterations finish.
+
+**Answer:**
+
+- Instruction inside the loop body: Six times.
+- Instruction outside the loop body: Once.
+
+The indentation determines which instruction is repeated.
+
+### E7 — Predict a complete model calculation
+
+**Automatically checked**
+
+A constructed model is:
+
+$$
+f(x)=3x+8
+$$
+
+The following program evaluates this model for three numerical inputs.
+
+Predict the complete displayed output before revealing the expected result.
+
+<Example name="py20-exit-model-loop" />
+
+How many iterations occur?
+
+**Hint 1:** The loop processes the three elements in their stored order.
+
+**Hint 2:** Multiply each selected input by three and add eight.
+
+**Answer:**
+
+The loop performs three iterations.
+
+The mathematical evaluations are:
+
+$$
+f(4)=3\times4+8=20
+$$
+
+$$
+f(7)=3\times7+8=29
+$$
+
+$$
+f(11)=3\times11+8=41
+$$
+
+Reveal the registered example's Expected output and check the three displayed lines character for character.
+
+The calculated values are model outputs, not independently recorded observations.
+
+### E8 — Explain expected output and numerical precision
+
+**Paper · Self-marked**
+
+Explain the following two statements:
+
+1. Selecting Run on this lesson page does not execute a Python program on the page.
+2. A verified floating-point output can differ slightly from an exact mathematical decimal result.
+
+**Hint 1:** Distinguish revealing a checked result from performing a calculation in a Python environment.
+
+**Hint 2:** Recall that floating-point values cannot represent every decimal number exactly.
+
+**Full solution:**
+
+The Run button reveals the verified expected output associated with the displayed program.
+
+It does not execute the Python instructions on this lesson page.
+
+A real Python environment can execute those instructions.
+
+When Python performs floating-point calculations, the numerical representations used may contain small approximations.
+
+A verified output can therefore differ slightly from the exact mathematical decimal without establishing that the mathematical calculation is incorrect.
+
+**Self-marking checklist:**
+
+- I explained the website's expected-output behaviour accurately.
+- I distinguished disclosure from execution.
+- I distinguished floating-point representation from exact mathematical arithmetic.
+
+---
+
+### What you have learned
+
+You can now:
+
+- Distinguish Python integers, floating-point numbers and strings.
+- Read Python's arithmetic operators.
+- Recognise explicit multiplication and exponentiation syntax.
+- Apply the familiar order of operations to Python expressions.
+- Distinguish calculated values from displayed output.
+- Recognise basic limitations of floating-point representation.
+- Trace assignment and reassignment.
+- Interpret an ordered list of values.
+- Use `len` to understand the number of elements in a list.
+- Read zero-based list indices.
+- Distinguish Python positions from original observation IDs.
+- Translate mathematical calculations into Python arithmetic expressions.
+- Trace a for loop through individual list elements.
+- Identify loop instructions through indentation.
+- Predict the output of short Python programs.
+- Recognise the difference between original measurements and calculated model estimates.
+
+### What comes next?
+
+You have reached the end of Chapter 1's five lessons.
+
+We began with arithmetic, formulas and equations.
+
+We learned how functions connect inputs to outputs, how straight lines describe constant rates of change and how indexed notation identifies individual observations.
+
+We then expressed those same mathematical relationships using short Python programs.
+
+In the next chapter, we will build on these tools as we begin working with calculations involving entire collections of indexed values.
