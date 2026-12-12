@@ -1,58 +1,16 @@
 ---
 title: Functions and graphs
 description: Discover how a mathematical rule connects inputs to outputs and how formulas, tables and graphs represent that same relationship.
-status: draft
+status: ai-reviewed
 ---
+
+import Interactive from "../../../interactives/Interactive.astro";
+import Gate from "../../../interactives/Gate.astro";
+import Example from "../../../snippets/Example.astro";
 
 ## The story — One rule, many penguins
 
-> **Animation: the opening story**
->
-> Objective: Discover why a reusable mathematical rule is more useful than a separate calculation for every measurement.
->
-> What the learner sees and does: Six frames accompany the six story sentences, with one picture per sentence; the learner advances manually and completes the retrieval opener after Frame 1.
->
-> Frame 1: Three penguins appear beside recorded mass values of 3.75 kg, 3.8 kg and 3.25 kg, which are conversions of the first three recorded body masses in our dataset.
->
-> Frame 2: Three separate conversion cards appear, one for each penguin, showing that the same calculation must be performed repeatedly.
->
-> Frame 3: A single reusable conversion machine appears, accepting a mass in kilograms and displaying the instruction "Multiply by 1000".
->
-> Frame 4: A table fills with the three input masses and their corresponding output masses.
->
-> Frame 5: Each input-output pair becomes a point on a graph, with the horizontal axis labelled "Mass in kilograms" and the vertical axis labelled "Mass in grams".
->
-> Frame 6: The conversion machine receives a mathematical name, and the symbolic formula appears for the first time.
->
-> Prediction asked first: Pause after Frame 3 and before revealing Frame 4: "If we give the machine 3.75 kilograms, what mass should it return in grams, and will we need a different conversion instruction for the next penguin?"
->
-> Feedback for right and wrong answers: The expected output is 3750 grams, and the instruction remains unchanged for the next penguin; if the learner divides instead of multiplying, show the conversion direction and offer retrieval of Lesson 1.7; if the learner expects a different instruction for every penguin, demonstrate that changing the input does not require changing the rule.
->
-> Accessible alternative (no dragging or pointing needed): Provide the six story sentences with textual descriptions of their pictures, preserving the retrieval opener and prediction pause; provide keyboard-operable navigation, replay and a pause control, with no autoplay and static frame transitions when reduced motion is preferred.
-
-### Step 1
-
-A researcher wants to convert several penguins' masses from kilograms to grams.
-
-### Step 2
-
-Each conversion uses the same calculation.
-
-### Step 3
-
-We multiply the input mass by 1000 to obtain the output mass.
-
-### Step 4
-
-We can organise the inputs and outputs in a table.
-
-### Step 5
-
-Plotting those pairs makes the conversion relationship visible.
-
-### Step 6
-
-Calling the input $x$ and the conversion rule $f$, we write $f(x)=1000x$.
+<Interactive lesson="2" name="story" />
 
 Here, $x$ is the mass value in kilograms, $f$ names our conversion rule, and $f(x)$ is the corresponding mass value in grams.
 
@@ -68,8 +26,6 @@ Before exploring our conversion rule, recall three skills from Lesson 1.
 
 ### Retrieval A — Substitution
 
-**Automatically checked**
-
 Evaluate:
 
 $$
@@ -78,11 +34,22 @@ $$
 
 when $x=3$.
 
-**Hint 1:** Replace the variable with its supplied value.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Multiply four by three before adding two.
+Replace the variable with its supplied value.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Multiply four by three before adding two.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 $$
 4\times3+2
@@ -98,9 +65,9 @@ $$
 
 If you need a reminder, revisit Lesson 1.3.
 
-### Retrieval B — Variables and constants
+</details>
 
-**Automatically checked**
+### Retrieval B — Variables and constants
 
 In the expression
 
@@ -110,11 +77,22 @@ $$
 
 identify the variable, its coefficient and the constant term.
 
-**Hint 1:** Which symbol can represent different values?
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** One number multiplies the variable, while the other is added independently.
+Which symbol can represent different values?
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+One number multiplies the variable, while the other is added independently.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 - Variable: $x$.
 - Coefficient: $6$.
@@ -122,9 +100,9 @@ identify the variable, its coefficient and the constant term.
 
 If you need a reminder, revisit Lesson 1.3.
 
-### Retrieval C — Order of operations
+</details>
 
-**Automatically checked**
+### Retrieval C — Order of operations
 
 Evaluate:
 
@@ -132,11 +110,22 @@ $$
 2+5\times3
 $$
 
-**Hint 1:** Multiplication and addition have different precedence.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Multiply five by three first.
+Multiplication and addition have different precedence.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Multiply five by three first.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 $$
 2+5\times3
@@ -151,6 +140,8 @@ $$
 $$
 
 If you need a reminder, revisit Lesson 1.2.
+
+</details>
 
 ---
 
@@ -216,17 +207,7 @@ Think about these possibilities:
 
 Which changes are necessary?
 
-> **Interaction I2.1: One machine, many inputs**
->
-> Objective: Discover that a reusable rule can produce different outputs without changing its calculation instruction.
->
-> What the learner sees and does: Display a conversion machine with an input slider labelled "Mass in kilograms", a fixed instruction labelled "Multiply by 1000", and an initially hidden output labelled "Mass in grams"; start at 3 kg, with an input range from 0 to 6 kg in steps of 0.25 kg, and allow the learner to enter a predicted output before revealing the calculation; when the input changes, hide the new output until the learner predicts again. Include quick selections for the dataset-derived inputs 3.75, 3.8 and 3.25 kg, with an editable number field accepting those values exactly even when they fall between slider steps.
->
-> Prediction asked first: For the starting input of 3 kg, what output do you expect, and when the input changes to 4 kg, will the machine need a different instruction?
->
-> Feedback for right and wrong answers, naming the misconception a wrong answer suggests: Correct predictions reveal 3000 g and 4000 g respectively, with the multiplication instruction unchanged; dividing by 1000 reveals confusion about conversion direction; expecting the instruction to change reveals confusion between a reusable rule and its inputs; treating the calculated gram value as a new independent physical measurement reveals confusion between measurement and calculation. Provide feedback after each prediction, not while the input is being selected.
->
-> Accessible alternative (no dragging or pointing needed): Provide a labelled numerical input field, increment and decrement controls, a predicted-output field and a textual sequence showing the input, unchanged instruction and revealed output; retain a record of previously revealed input-output pairs.
+<Interactive lesson="2" name="I2.1" />
 
 ### What did the machine reveal?
 
@@ -251,6 +232,10 @@ The instruction did not.
 We have separated the rule from the particular numbers on which it operates.
 
 This distinction is useful whenever we want to repeat a calculation.
+
+The same reusable rule in Python: one instruction, applied to every mass in a list.
+
+<Example name="opening-2a-one-rule-many-masses" />
 
 ### An observation is not the same as a calculation
 
@@ -310,35 +295,57 @@ The rule remains unchanged.
 
 #### L2.1-A — Identify the parts
 
-**Automatically checked · Supported practice**
+**Supported practice**
 
 A rule accepts a length in metres and multiplies it by 100 to produce a length in centimetres.
 
 For a length of two metres, identify the input, rule and output.
 
-**Hint 1:** The input is the number supplied before the calculation.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Apply the multiplication instruction to that number.
+The input is the number supplied before the calculation.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Apply the multiplication instruction to that number.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 - Input: 2 metres.
 - Rule: Multiply by 100.
 - Output: 200 centimetres.
 
-#### L2.1-B — Reuse a rule
+</details>
 
-**Automatically checked**
+#### L2.1-B — Reuse a rule
 
 A researcher converts durations from minutes to seconds by multiplying by 60.
 
 What outputs correspond to inputs of 1.5 minutes and 3 minutes?
 
-**Hint 1:** Use the same instruction for both inputs.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Multiply each input separately by 60.
+Use the same instruction for both inputs.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Multiply each input separately by 60.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 $$
 1.5\times60=90
@@ -350,9 +357,11 @@ $$
 
 The outputs are 90 seconds and 180 seconds respectively.
 
+</details>
+
 #### L2.1-C — Observation or calculation?
 
-**Automatically checked · Independent practice**
+**Independent practice**
 
 A measuring device records a length of 250 centimetres.
 
@@ -366,13 +375,28 @@ B. The centimetre value is recorded, and the metre value is calculated from it.
 
 C. The conversion changes the physical length.
 
-**Hint 1:** Identify which quantity came directly from the measuring device.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Changing the measurement unit does not change the object.
+Identify which quantity came directly from the measuring device.
 
-**Answer:** B.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Changing the measurement unit does not change the object.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+B.
 
 The calculated metre value represents the same physical length as the recorded centimetre value.
+
+</details>
 
 ---
 
@@ -448,17 +472,7 @@ Does giving one input two different outputs cause a problem?
 
 Make your predictions before revealing the explanations.
 
-> **Interaction I2.2: Build the connections**
->
-> Objective: Discover the defining requirement of a function and distinguish repeated outputs from conflicting outputs for the same input.
->
-> What the learner sees and does: Display input cards 1, 2 and 3 on the left and output cards numbered from 0 to 6 in steps of 1 on the right; initially show Mapping A, with each input connected to one output. The learner classifies the mapping, then changes the connections to create Mapping B and Mapping C, and finally constructs new mappings by adding or removing connections; include a case where one specified input has no output and a case where the same output is assigned to all three inputs.
->
-> Prediction asked first: Before checking each mapping, decide whether every specified input has exactly one output; predict whether changing two inputs to share an output makes the mapping invalid.
->
-> Feedback for right and wrong answers, naming the misconception a wrong answer suggests: Mapping A and Mapping B both satisfy the requirement; rejecting Mapping B reveals M2.2, the misconception that different inputs must have different outputs; accepting Mapping C reveals M2.3, the misconception that one input may have several outputs; accepting a mapping with an unassigned required input reveals that "exactly one" has been interpreted as "at most one". Highlight the particular input whose connections explain the result, without relying on colour alone.
->
-> Accessible alternative (no dragging or pointing needed): Provide an editable two-column mapping table, keyboard-operable output selectors for every input, controls for adding or removing connections and a textual explanation of each input's assigned outputs.
+<Interactive lesson="2" name="I2.2" />
 
 ### The definition of a function
 
@@ -547,6 +561,8 @@ Its recorded mapping is:
 
 Does this satisfy our definition?
 
+<Gate label="the explanation">
+
 ### Explanation
 
 No.
@@ -564,6 +580,8 @@ That does not make the underlying rule invalid.
 If we know a complete rule, we may be able to calculate the missing values even when they have not been written in the table.
 
 We will explore this distinction in Section 2.4.
+
+</Gate>
 
 ### Worked example
 
@@ -592,7 +610,7 @@ Therefore, the rule defines a constant function.
 
 #### L2.2-A — Identify a valid mapping
 
-**Automatically checked · Supported practice**
+**Supported practice**
 
 The allowed inputs are 1, 2 and 3.
 
@@ -604,17 +622,30 @@ B. Input 1 gives 4; input 2 gives both 5 and 6; input 3 gives 7.
 
 C. Input 1 gives 4; input 2 gives 5; input 3 has no assigned output.
 
-**Hint 1:** Examine each input separately.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Every allowed input must have exactly one output.
+Examine each input separately.
 
-**Answer:** A.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Every allowed input must have exactly one output.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+A.
 
 Mapping B assigns two outputs to input 2. Mapping C does not assign an output to input 3.
 
-#### L2.2-B — Shared outputs
+</details>
 
-**Automatically checked**
+#### L2.2-B — Shared outputs
 
 Consider:
 
@@ -628,17 +659,32 @@ These are all the allowed inputs.
 
 Does this mapping define a function?
 
-**Hint 1:** Focus on the number of outputs associated with each input.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Sharing an output is permitted.
+Focus on the number of outputs associated with each input.
 
-**Answer:** Yes.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Sharing an output is permitted.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+Yes.
 
 Every allowed input has exactly one output.
 
+</details>
+
 #### L2.2-C — Choose meaningful inputs
 
-**Automatically checked · Independent practice**
+**Independent practice**
 
 A rule accepts the number of complete boxes being shipped and calculates their total shipping charge.
 
@@ -656,13 +702,28 @@ D. Two and a half boxes.
 
 Assume the rule allows a shipment containing no boxes for the purpose of calculating the charge.
 
-**Hint 1:** We are counting complete objects.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** GetMath includes zero among the natural numbers, and the question explicitly allows an empty shipment.
+We are counting complete objects.
 
-**Answer:** A and B.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+GetMath includes zero among the natural numbers, and the question explicitly allows an empty shipment.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+A and B.
 
 The other values do not represent counts of complete boxes.
+
+</details>
 
 ---
 
@@ -708,6 +769,8 @@ If the input is five, what will it return?
 
 Are these two different functions, or two uses of the same function?
 
+<Gate label="the experiment">
+
 ### Experiment
 
 For the first input, calculate:
@@ -727,6 +790,8 @@ The results are eleven and thirteen.
 The instruction is unchanged.
 
 We have used the same function with two different inputs.
+
+</Gate>
 
 ### Introducing function notation
 
@@ -805,6 +870,10 @@ $$
 
 The function's output for input three is nine.
 
+In Python, `def` gives a rule a name, just as we named it $f$. Calling `f(3)` evaluates it.
+
+<Example name="opening-2b-naming-a-rule" />
+
 ### Is it multiplication?
 
 Consider these two expressions:
@@ -841,6 +910,8 @@ C. Replace the function's instruction with the number five.
 
 Choose before revealing the answer.
 
+<Gate label="the explanation">
+
 ### Explanation
 
 The correct answer is B.
@@ -866,6 +937,8 @@ $$
 $$
 
 This activity checks whether you are reading function notation as an instruction to evaluate a rule rather than as multiplication.
+
+</Gate>
 
 ### Giving the output a variable name
 
@@ -941,7 +1014,7 @@ Whether negative inputs make sense in a physical situation depends on what the i
 
 #### L2.3-A — Read function notation
 
-**Automatically checked · Supported practice**
+**Supported practice**
 
 What does $f(4)$ mean?
 
@@ -951,15 +1024,28 @@ B. The output of function $f$ for input four.
 
 C. A function with four different outputs.
 
-**Hint 1:** The letter $f$ names a rule.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** The number inside the parentheses is the supplied input.
+The letter $f$ names a rule.
 
-**Answer:** B.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+The number inside the parentheses is the supplied input.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+B.
+
+</details>
 
 #### L2.3-B — Evaluate a function
-
-**Automatically checked**
 
 Define a function by:
 
@@ -969,11 +1055,22 @@ $$
 
 Calculate $f(4)$.
 
-**Hint 1:** Substitute four for $x$.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Multiply three by four, then add two.
+Substitute four for $x$.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Multiply three by four, then add two.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 $$
 f(4)=3\times4+2
@@ -987,9 +1084,11 @@ $$
 =14
 $$
 
+</details>
+
 #### L2.3-C — Evaluate a fractional input
 
-**Automatically checked · Independent practice**
+**Independent practice**
 
 Given:
 
@@ -999,11 +1098,22 @@ $$
 
 calculate $f(0.625)$.
 
-**Hint 1:** Replace $x$ with the supplied decimal.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Four multiplied by 0.625 is 2.5.
+Replace $x$ with the supplied decimal.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Four multiplied by 0.625 is 2.5.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 $$
 f(0.625)=4\times0.625-1
@@ -1019,11 +1129,11 @@ $$
 
 Accept equivalent answers, including $\frac{3}{2}$.
 
-Decimal tolerance: $\pm 0.000001$.
+</details>
 
 #### L2.3-D — Explain the two notations
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 For the function
 
@@ -1033,11 +1143,22 @@ $$
 
 explain the difference between the expressions $5x$ and $f(x)$.
 
-**Hint 1:** Identify the role of the number five.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Identify the calculation represented by the complete function notation.
+Identify the role of the number five.
 
-**Full solution:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Identify the calculation represented by the complete function notation.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 The expression $5x$ means five multiplied by the input $x$.
 
@@ -1047,12 +1168,17 @@ In this example, obtaining $f(x)$ requires multiplying $x$ by five and adding tw
 
 The notation $f(x)$ does not represent multiplication of $f$ by $x$.
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I correctly interpreted implicit multiplication in $5x$.
 - I identified $f$ as the function name.
 - I identified $x$ as the input.
 - I explained how the complete output is calculated.
+
+</details>
 
 ---
 
@@ -1119,6 +1245,8 @@ Before revealing the completed table, predict:
 
 Calculate the entries one at a time.
 
+<Gate label="the experiment">
+
 ### Experiment — Fill the table
 
 Begin with the first row.
@@ -1173,6 +1301,8 @@ $$
 
 Continue independently with the final two rows before revealing the complete table.
 
+</Gate>
+
 ### The completed table
 
 | Input $x$ | Output $f(x)$ |
@@ -1188,6 +1318,10 @@ Each output belongs to the input beside it.
 For example, the output seven belongs to input two, not input negative two.
 
 Keeping the pairings intact is essential.
+
+Python can build the same table, one input at a time:
+
+<Example name="opening-2c-a-table-of-values" />
 
 ### Does the table contain the entire function?
 
@@ -1327,7 +1461,7 @@ The completed table is:
 
 #### L2.4-A — Complete missing outputs
 
-**Automatically checked · Supported practice**
+**Supported practice**
 
 Given:
 
@@ -1343,11 +1477,22 @@ complete the table.
 | $0$ | ? |
 | $3$ | ? |
 
-**Hint 1:** Treat each row as a separate substitution.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Double the input and then add one.
+Treat each row as a separate substitution.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Double the input and then add one.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 | Input $x$ | Output $f(x)$ |
 |---:|---:|
@@ -1355,9 +1500,9 @@ complete the table.
 | $0$ | $1$ |
 | $3$ | $7$ |
 
-#### L2.4-B — An input outside the displayed table
+</details>
 
-**Automatically checked**
+#### L2.4-B — An input outside the displayed table
 
 A function is defined for all real inputs by:
 
@@ -1371,11 +1516,24 @@ Can we calculate its output when the input is 2.5?
 
 If so, calculate that output.
 
-**Hint 1:** A table of selected values does not necessarily list every allowed input.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Substitute 2.5 into the given rule.
+A table of selected values does not necessarily list every allowed input.
 
-**Answer:** Yes.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Substitute 2.5 into the given rule.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+Yes.
 
 $$
 f(2.5)=4\times2.5+2
@@ -1389,9 +1547,11 @@ $$
 =12
 $$
 
+</details>
+
 #### L2.4-C — Distinguish two tables
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 A researcher creates one table of temperatures recorded by a measuring device.
 
@@ -1399,11 +1559,22 @@ A second table contains those temperatures after conversion into a different mea
 
 Explain which table contains the original observations and which contains calculated outputs.
 
-**Hint 1:** Identify where each value came from.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Applying a conversion does not produce a new independent measurement.
+Identify where each value came from.
 
-**Full solution:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Applying a conversion does not produce a new independent measurement.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 The first table contains the original observations because its values were recorded by the measuring device.
 
@@ -1413,11 +1584,16 @@ The two tables can represent the same physical temperatures in different units.
 
 However, the calculated table is not evidence that the temperatures were measured again.
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I identified the original observations.
 - I identified the calculated outputs.
 - I explained that a unit conversion does not create an independent measurement.
+
+</details>
 
 ---
 
@@ -1602,6 +1778,8 @@ $$
 (0,0)
 $$
 
+<Interactive lesson="2" name="coords" />
+
 ### Axis labels and units
 
 Suppose the horizontal axis represents flipper length in millimetres.
@@ -1666,6 +1844,8 @@ A point lies at the second horizontal tick mark after zero and the third vertica
 
 What coordinates does it represent?
 
+<Gate label="the explanation">
+
 ### Explanation
 
 The horizontal tick marks increase by five minutes.
@@ -1685,6 +1865,10 @@ $$
 In this context, it represents a volume of six litres at a time of ten minutes.
 
 Counting grid spaces without reading their numerical scale would have produced the wrong answer.
+
+</Gate>
+
+<Interactive lesson="2" name="scale" />
 
 ### Worked example — Turn a row into a point
 
@@ -1730,7 +1914,7 @@ It represents the corresponding input and output together.
 
 #### L2.5-A — Read a coordinate pair
 
-**Automatically checked · Supported practice**
+**Supported practice**
 
 For the point
 
@@ -1740,20 +1924,31 @@ $$
 
 identify its horizontal coordinate and vertical coordinate.
 
-**Hint 1:** Read the coordinates in their written order.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** The first coordinate belongs to the horizontal axis.
+Read the coordinates in their written order.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+The first coordinate belongs to the horizontal axis.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 - Horizontal coordinate: 3.
 - Vertical coordinate: negative 2.
 
 The point lies to the right of the origin and below it.
 
-#### L2.5-B — Reverse the coordinates
+</details>
 
-**Automatically checked**
+#### L2.5-B — Reverse the coordinates
 
 Which point lies on the vertical axis above the origin?
 
@@ -1765,15 +1960,30 @@ C. $(0,-4)$
 
 D. $(-4,0)$
 
-**Hint 1:** A point on the vertical axis has no horizontal displacement.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Its horizontal coordinate is zero, and its vertical coordinate must be positive here.
+A point on the vertical axis has no horizontal displacement.
 
-**Answer:** B.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Its horizontal coordinate is zero, and its vertical coordinate must be positive here.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+B.
+
+</details>
 
 #### L2.5-C — Read a scaled grid
 
-**Automatically checked · Independent practice**
+**Independent practice**
 
 The horizontal axis shows time in seconds, with tick marks at 0, 10, 20 and 30.
 
@@ -1783,11 +1993,22 @@ A point lies at the third horizontal tick mark after zero and the first vertical
 
 Enter its two coordinates.
 
-**Hint 1:** The tick marks do not represent single numerical units on both axes.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Count three intervals of ten horizontally and one interval of 0.5 vertically.
+The tick marks do not represent single numerical units on both axes.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Count three intervals of ten horizontally and one interval of 0.5 vertically.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 $$
 (30,0.5)
@@ -1795,11 +2016,11 @@ $$
 
 The point represents a distance of 0.5 metres at a time of 30 seconds.
 
-Decimal tolerance for the vertical coordinate: $\pm 0.000001$.
+</details>
 
 #### L2.5-D — Interpret a penguin measurement
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 The horizontal axis represents flipper length in millimetres.
 
@@ -1813,11 +2034,22 @@ $$
 
 Explain why writing $(3800,186)$ would not represent the same observation on these axes.
 
-**Hint 1:** Match the first coordinate to the horizontal axis label.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Match the second coordinate to the vertical axis label and compare what happens when you reverse them.
+Match the first coordinate to the horizontal axis label.
 
-**Full solution:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Match the second coordinate to the vertical axis label and compare what happens when you reverse them.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 The point $(186,3800)$ represents a penguin with a recorded flipper length of 186 millimetres and a recorded body mass of 3800 grams.
 
@@ -1827,11 +2059,16 @@ Reversing the coordinates would represent a flipper length of 3800 millimetres a
 
 Those are different quantities from the original observation.
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I interpreted both coordinates correctly.
 - I included their units.
 - I explained why their order matters.
+
+</details>
 
 ---
 
@@ -1897,19 +2134,7 @@ What happens to the point's vertical position as we change the input from one to
 
 Can you predict the location for an input that is not currently in the table, such as 1.5?
 
-> **Interaction I2.3: From a rule to a moving point**
->
-> Objective: Connect function evaluation, numerical substitution, a table row and a plotted coordinate pair as four representations of the same input-output calculation.
->
-> What the learner sees and does: Display the rule $f(x)=2x+3$, a slider initially set to $x=0$, an initially empty input-output table and a coordinate grid with horizontal values from negative 3 to 3 and vertical values from negative 4 to 10, using tick intervals of 1 on both axes; allow slider changes in steps of 0.5. Before revealing each output, display only the selected input and its horizontal position, with the vertical position hidden; after prediction, reveal the substitution, calculated output, ordered pair and plotted point, and append the corresponding row to the table. Previously revealed points remain as labelled markers, with the currently selected point distinguished by shape and an explicit label. Repeated inputs highlight their existing rows instead of creating duplicate entries. Provide quick selections for negative 2, negative 1, zero, one, two and 1.5.
->
-> Prediction asked first: At $x=0$, what output do you expect and where should the point appear; before every subsequent change is revealed, predict the new output and whether the point will move left or right, up or down, relative to the previous revealed point?
->
-> Feedback for right and wrong answers, naming the misconception a wrong answer suggests: At the starting input, the correct output is 3 and the point is $(0,3)$ on the vertical axis; for input 1.5, the correct output is 6 and the point is $(1.5,6)$. A swapped point reveals M2.4; reading $f(x)$ as multiplication by a separate quantity reveals M2.1; changing the table row without changing the corresponding graph point reveals confusion about the representations of one pair. Explain incorrect arithmetic through the same substitution steps used in Lesson 1.3.
->
-> Accessible alternative (no dragging or pointing needed): Provide a numerical input field constrained to the same range and step size, keyboard-operable increment and decrement controls, output and coordinate prediction fields, a calculation history and an accumulating table with the current row identified in text; describe changes in horizontal and vertical position numerically after each reveal.
->
-> Content: Include an input of 1.5 to demonstrate that the original five-row table was only a sample of the function.
+<Interactive lesson="2" name="I2.3" />
 
 ### What the experiment shows
 
@@ -2047,17 +2272,7 @@ You can use those two values to construct the corresponding table row.
 
 Before we examine whether the points should be connected, practise moving between these two representations.
 
-> **Interaction I2.4: Find the matching point**
->
-> Objective: Read coordinates from a plotted point and preserve the order and pairing when matching it to a table entry.
->
-> What the learner sees and does: Display the five points from the table for $f(x)=2x+3$ on a grid with horizontal values from negative 3 to 3 and vertical values from negative 4 to 10, using tick intervals of 1; identify the points by neutral letters A through E rather than displaying their coordinates before prediction, beginning with point A at $(-2,-1)$. Show the five table rows in a changeable display order. The learner selects a point, predicts its horizontal and vertical coordinates and identifies its corresponding row before revealing the match; reverse the activity so that selecting a table row requires locating its graph point. Include a second view with horizontal tick intervals of 1 and vertical tick intervals of 2 to reinforce reading numerical values rather than counting unlabelled spaces.
->
-> Prediction asked first: Which coordinate comes from the horizontal axis, which comes from the vertical axis, and which table row contains that exact pair?
->
-> Feedback for right and wrong answers, naming the misconception a wrong answer suggests: A correct answer reveals the coordinate pair and its matching row together; reversing the coordinates reveals M2.4; pairing an input from one row with an output from another reveals a failure to preserve the original input-output relationship; counting grid intervals as numerical units despite a different axis scale triggers an explanation of the labelled tick values.
->
-> Accessible alternative (no dragging or pointing needed): Provide a keyboard-selectable list of point identifiers, textual descriptions of each selected point's position relative to the origin and labelled axis marks, coordinate prediction fields and a selectable table; reveal the coordinate values and matching row only after prediction.
+<Interactive lesson="2" name="I2.4" />
 
 ### Worked example — Read a point and reconstruct a row
 
@@ -2145,17 +2360,7 @@ In particular:
 - Is purchasing 2.5 complete items permitted?
 - Does drawing a line between two observations create evidence of measurements between them?
 
-> **Interaction I2.5: When does connecting points make sense?**
->
-> Objective: Distinguish a function defined for intermediate inputs, a function restricted to whole-item counts and a collection of observations; reveal why neither connecting every point nor treating every plotted relationship as a function is justified.
->
-> What the learner sees and does: Provide three views. In View A, display the kilogram-to-gram conversion rule with horizontal values from 0 to 5 kg and vertical values from 0 to 5000 g, using horizontal tick intervals of 1 kg and vertical tick intervals of 1000 g; initially reveal points at inputs 0, 1, 2, 3, 4 and 5, and let the learner investigate intermediate inputs using a slider starting at 2 kg, with steps of 0.25 kg. In View B, display a shop rule of four pounds per complete item, with horizontal values from 0 to 5 items and vertical values from 0 to 20 pounds, using tick intervals of 1 item and 4 pounds; the input-testing slider starts at 2 and also moves in steps of 0.25 so that the learner can deliberately test forbidden fractional inputs. In View C, display the three actual penguin observations from Section 2.4 on axes ranging from 175 to 200 mm horizontally, in steps of 5 mm, and 3000 to 4000 g vertically, in steps of 250 g. In every view, provide a control that previews either separate points or connected points, but require a prediction about the meaning of the connection before revealing feedback.
->
-> Prediction asked first: Will 2.5 be a meaningful input in Views A and B, and if we connect the actual penguin observations in View C, will every location along the connecting lines represent an observed measurement?
->
-> Feedback for right and wrong answers, naming the misconception a wrong answer suggests: In View A, 2.5 kg produces 2500 g and intermediate points belong to the conversion rule; in View B, two items cost eight pounds and three items cost twelve pounds, but 2.5 is not an allowed input, so a displayed arithmetic value of ten pounds must not be presented as an allowed purchase; connecting the observation points as if intermediate positions were measured reveals M2.6. Add a separate diagnostic comparison using constructed penguin-like observations $(180,3300)$, $(185,3500)$ and $(185,3700)$, labelled explicitly as hypothetical data and displayed on the same flipper-length and mass axes alongside a constructed constant rule returning 3500 g for every permitted input from 175 to 200 mm. Ask whether each display assigns exactly one output to each input; accepting the hypothetical observations as the graph of a function of flipper length reveals M2.5, while rejecting the constant rule because several inputs share an output reveals M2.2. The constant rule is a teaching example, not a fitted or recommended biological model.
->
-> Accessible alternative (no dragging or pointing needed): Provide view-selection controls, numerical input fields, separate-point and connected-point choices, complete observation tables and descriptions of the proposed connections; for the hypothetical repeated-input comparison, identify the two masses associated with 185 mm in text and allow the learner to classify the rule and the observations independently.
+<Interactive lesson="2" name="I2.5" />
 
 ### Situation A — Values between the marked points
 
@@ -2367,7 +2572,7 @@ Being a valid function and being a useful model are different properties.
 
 #### L2.6-A — Select a point on a graph
 
-**Automatically checked · Supported practice**
+**Supported practice**
 
 The function is:
 
@@ -2385,11 +2590,24 @@ C. $(7,2)$
 
 D. $(2,8)$
 
-**Hint 1:** The first coordinate represents the input.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Substitute two into the rule and compare the output with the second coordinate.
+The first coordinate represents the input.
 
-**Answer:** B.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Substitute two into the rule and compare the output with the second coordinate.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+B.
 
 $$
 f(2)=3\times2+1=7
@@ -2397,9 +2615,9 @@ $$
 
 The corresponding point is $(2,7)$.
 
-#### L2.6-B — Match a formula to a graph
+</details>
 
-**Automatically checked**
+#### L2.6-B — Match a formula to a graph
 
 Consider these three rules for abstract real-number inputs:
 
@@ -2415,11 +2633,24 @@ Which of the three displayed rules gives all three points?
 
 The graphical version must show the points on a labelled grid. The coordinate list provides an equivalent alternative.
 
-**Hint 1:** Begin by evaluating each candidate rule at zero.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Check the remaining inputs against the same candidate.
+Begin by evaluating each candidate rule at zero.
 
-**Answer:** B.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Check the remaining inputs against the same candidate.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+B.
 
 For this rule:
 
@@ -2439,9 +2670,9 @@ All three displayed points agree with Rule B.
 
 This establishes the match among the supplied choices. It does not establish that no other possible function could pass through those three points.
 
-#### L2.6-C — Connected points or separate points?
+</details>
 
-**Automatically checked**
+#### L2.6-C — Connected points or separate points?
 
 A rule accepts the number of complete storage crates and calculates a charge of 12 pounds per crate.
 
@@ -2451,17 +2682,32 @@ A. A graph containing separate points at permitted whole-number inputs.
 
 B. A graph containing every real-valued input between those points, including fractional crate counts.
 
-**Hint 1:** Consider what the input represents.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** The rule accepts counts of complete crates.
+Consider what the input represents.
 
-**Answer:** A.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+The rule accepts counts of complete crates.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+A.
 
 Fractional numbers of crates are not allowed inputs under the stated rule.
 
+</details>
+
 #### L2.6-D — Does this relationship define a function?
 
-**Automatically checked · Independent practice**
+**Independent practice**
 
 Consider the following constructed observations of a liquid's temperature.
 
@@ -2475,19 +2721,34 @@ The measurements come from separate containers.
 
 Does this collection represent the graph of a function assigning exactly one recorded temperature to each time, using time alone as its input?
 
-**Hint 1:** Look for repeated input values.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Compare the temperatures associated with time two.
+Look for repeated input values.
 
-**Answer:** No.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Compare the temperatures associated with time two.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+No.
 
 The input of two minutes is associated with both 22°C and 25°C.
 
 The observations can be valid, but time alone does not determine one recorded temperature across the containers.
 
+</details>
+
 #### L2.6-E — Explain why connecting points requires a reason
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 A researcher plots the measured masses of three penguins against their flipper lengths.
 
@@ -2495,11 +2756,22 @@ Another researcher connects the points and claims that every point along the con
 
 Explain why this conclusion is unjustified.
 
-**Hint 1:** Identify which points came from recorded observations.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Ask whether drawing a line creates new measurement evidence.
+Identify which points came from recorded observations.
 
-**Full solution:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Ask whether drawing a line creates new measurement evidence.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 Only the points corresponding to recorded flipper lengths and body masses represent the supplied observations.
 
@@ -2507,11 +2779,16 @@ Connecting these points creates additional locations on the graph, but those loc
 
 A mathematical rule might later be used to estimate intermediate values, but such estimates must be distinguished from observations.
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I distinguished recorded points from constructed connections.
 - I explained that connecting points does not create measurements.
 - I distinguished possible mathematical estimates from observed values.
+
+</details>
 
 ---
 
@@ -2561,6 +2838,8 @@ The displayed graph should have marked integer tick values and the point at $(2,
 
 After you have made your prediction, compare it with the calculation.
 
+<Gate label="the explanation">
+
 ### Explanation
 
 The graph gives the point:
@@ -2581,6 +2860,8 @@ In this example, we know that the marked graph point has exact coordinates.
 
 The graph and the formula provide the same exact value.
 
+</Gate>
+
 ### Read an input from an output
 
 Suppose instead that we know the desired output is five.
@@ -2598,6 +2879,8 @@ From this intersection, look vertically towards the horizontal axis.
 ### Prediction
 
 Which input appears to produce an output of five?
+
+<Gate label="the explanation">
 
 ### Explanation
 
@@ -2624,6 +2907,10 @@ For some functions, an output may correspond to several different inputs.
 For some desired outputs, there may be no matching allowed input.
 
 The graph can help us investigate which situation applies.
+
+<Interactive lesson="2" name="readback" />
+
+</Gate>
 
 ### Exact and approximate graph readings
 
@@ -2663,17 +2950,7 @@ Its output position lies between the vertical-axis marks for four and six, much 
 
 Without calculating the formula, estimate the output.
 
-> **Activity: Estimate from a coarse graph**
->
-> Objective: Distinguish an approximate graphical reading from an exact calculation.
->
-> What the learner sees and does: Display a cropped graph of $f(x)=2x+3$ with horizontal values from 0 to 2 and vertical values from 0 to 8; use horizontal tick intervals of 0.5 and vertical tick intervals of 2. Mark the input 1.4 with a labelled vertical guide, place its graph point at the correct position without displaying the vertical coordinate, and request an approximate output; after the prediction, reveal the exact coordinate and the formula calculation, then allow the learner to inspect a finer grid with vertical tick intervals of 0.2.
->
-> Prediction asked first: Estimate the vertical coordinate from the coarse graph, without evaluating the formula.
->
-> Feedback for right and wrong answers, naming the misconception a wrong answer suggests: Accept graphical estimates from 5.3 to 6.3 inclusive, including the suggested reading of approximately 6; the exact calculated output is 5.8. A learner who insists that the visual estimate must be exactly six reveals M2.7; distinguish acceptable estimation error from an incorrect exact evaluation. Switching to a finer grid changes the reading precision, not the function.
->
-> Accessible alternative (no dragging or pointing needed): Describe the marked point's position relative to the labelled vertical marks of 4 and 6, stating that it is close to but slightly below 6; provide an estimate field, then reveal the exact calculation and the equivalent finer-grid description.
+<Interactive lesson="2" name="estimate" />
 
 ### Compare the two answers
 
@@ -2758,6 +3035,8 @@ Predict which input produces matching outputs before revealing the completed tab
 | 3 | ? | ? |
 | 4 | ? | ? |
 
+<Gate label="the experiment">
+
 ### Experiment
 
 For input zero:
@@ -2794,6 +3073,10 @@ Their graphs meet at:
 $$
 (3,7)
 $$
+
+</Gate>
+
+<Interactive lesson="2" name="tworules" />
 
 ### Why do they meet there?
 
@@ -2892,7 +3175,7 @@ Both readings agree with the formula.
 
 #### L2.7-A — Read a marked output
 
-**Automatically checked · Supported practice**
+**Supported practice**
 
 A graph of a function contains the exact marked points:
 
@@ -2902,15 +3185,28 @@ $$
 
 What output corresponds to input one?
 
-**Hint 1:** Look for the point whose horizontal coordinate is one.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Read the second coordinate of that point.
+Look for the point whose horizontal coordinate is one.
 
-**Answer:** Six.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Read the second coordinate of that point.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+Six.
+
+</details>
 
 #### L2.7-B — Find a matching input
-
-**Automatically checked**
 
 A function's graph contains the exact marked points:
 
@@ -2920,15 +3216,30 @@ $$
 
 Which of these marked inputs produces output eleven?
 
-**Hint 1:** Begin with the desired vertical coordinate.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Find the point whose second coordinate is eleven.
+Begin with the desired vertical coordinate.
 
-**Answer:** Two.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Find the point whose second coordinate is eleven.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+Two.
+
+</details>
 
 #### L2.7-C — Estimate and verify
 
-**Automatically checked · Independent practice**
+**Independent practice**
 
 A function is defined by:
 
@@ -2944,13 +3255,29 @@ First estimate the output from the graph.
 
 Then calculate the exact output from the formula.
 
-**Hint 1:** Identify the two labelled values surrounding the point.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** The halfway value between six and eight is seven; the point lies slightly above it.
+Identify the two labelled values surrounding the point.
 
-**Hint 3:** For the exact value, multiply 2.1 by three and add one.
+</details>
 
-**Answer:**
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+The halfway value between six and eight is seven; the point lies slightly above it.
+
+</details>
+
+<details class="reveal">
+<summary>Show hint 3</summary>
+
+For the exact value, multiply 2.1 by three and add one.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 A reasonable visual estimate is approximately 7.3.
 
@@ -2970,13 +3297,13 @@ $$
 =7.3
 $$
 
-Decimal tolerance for the exact calculated value: $\pm 0.000001$.
-
 The graphical estimate and the exact calculation must be checked separately.
+
+</details>
 
 #### L2.7-D — Compare two rules
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 Two rules are:
 
@@ -2996,13 +3323,29 @@ Find the input at which the outputs are equal.
 
 Determine the coordinate pair at which their graphs meet.
 
-**Hint 1:** At a common point, the two expressions for the output must be equal.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Write $3x+2=x+10$ and subtract $x$ from both sides.
+At a common point, the two expressions for the output must be equal.
 
-**Hint 3:** After collecting like terms and subtracting two, divide both sides by two.
+</details>
 
-**Full solution:**
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Write $3x+2=x+10$ and subtract $x$ from both sides.
+
+</details>
+
+<details class="reveal">
+<summary>Show hint 3</summary>
+
+After collecting like terms and subtracting two, divide both sides by two.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 Set the two outputs equal:
 
@@ -3052,13 +3395,18 @@ $$
 (4,14)
 $$
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I equated the two output expressions.
 - I solved the equation using reversible operations.
 - I calculated the matching output.
 - I checked both rules.
 - I wrote the coordinate pair in the correct order.
+
+</details>
 
 ---
 
@@ -3335,8 +3683,6 @@ For paper-based questions, attempt the complete explanation before revealing the
 
 ### P1 — Identify a function
 
-**Automatically checked**
-
 The allowed inputs are zero, one and two.
 
 Which of the following rules define functions?
@@ -3351,15 +3697,28 @@ C. Zero produces one, one produces both three and four, and two produces five.
 
 D. Zero produces one, one produces three, and no output is assigned to two.
 
-**Hint 1:** Inspect each allowed input separately.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Shared outputs are permitted, but conflicting or absent outputs for an allowed input are not.
+Inspect each allowed input separately.
 
-**Answer:** A and B.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Shared outputs are permitted, but conflicting or absent outputs for an allowed input are not.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+A and B.
+
+</details>
 
 ### P2 — Evaluate a function
-
-**Automatically checked**
 
 Given:
 
@@ -3373,11 +3732,22 @@ $$
 f(-2)
 $$
 
-**Hint 1:** Replace $x$ with negative two.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Multiply five by negative two before subtracting three.
+Replace $x$ with negative two.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Multiply five by negative two before subtracting three.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 $$
 f(-2)=5\times(-2)-3
@@ -3391,9 +3761,9 @@ $$
 =-13
 $$
 
-### P3 — Interpret notation
+</details>
 
-**Automatically checked**
+### P3 — Interpret notation
 
 A function is defined by:
 
@@ -3409,15 +3779,28 @@ B. The function named $f$ is evaluated using six as its input.
 
 C. The function must produce six as its output.
 
-**Hint 1:** The symbol $f$ names the rule.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** The number inside the parentheses specifies the input.
+The symbol $f$ names the rule.
 
-**Answer:** B.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+The number inside the parentheses specifies the input.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+B.
+
+</details>
 
 ### P4 — Complete a table
-
-**Automatically checked**
 
 Given:
 
@@ -3434,11 +3817,22 @@ complete the table.
 | $2$ | ? |
 | $3.25$ | ? |
 
-**Hint 1:** Evaluate the rule separately for each input.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Multiply the input by two, then subtract four.
+Evaluate the rule separately for each input.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Multiply the input by two, then subtract four.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 | Input $x$ | Output $f(x)$ |
 |---:|---:|
@@ -3461,11 +3855,9 @@ $$
 =2.5
 $$
 
-Decimal tolerance for the final output: $\pm 0.000001$.
+</details>
 
 ### P5 — Match a table to a rule
-
-**Automatically checked**
 
 A table contains:
 
@@ -3485,11 +3877,24 @@ C. $y=4x+3$
 
 D. $y=7$
 
-**Hint 1:** Identify which rules give four when the input is zero.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Check those remaining rules at inputs one and two.
+Identify which rules give four when the input is zero.
 
-**Answer:** B.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Check those remaining rules at inputs one and two.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+B.
 
 $$
 3\times0+4=4
@@ -3505,9 +3910,9 @@ $$
 
 All three displayed pairs satisfy Rule B.
 
-### P6 — Construct a graph
+</details>
 
-**Automatically checked**
+### P6 — Construct a graph
 
 Given:
 
@@ -3523,11 +3928,22 @@ Use a horizontal axis ranging from negative three to three and a vertical axis r
 
 Enter ordered coordinate pairs instead if you prefer not to place points directly on the graph.
 
-**Hint 1:** Evaluate the function at each supplied input.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Each ordered pair begins with the input and ends with the calculated output.
+Evaluate the function at each supplied input.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Each ordered pair begins with the input and ends with the calculated output.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 $$
 f(-1)=2\times(-1)-1=-3
@@ -3549,9 +3965,9 @@ $$
 
 Graphical placement should snap to the integer grid. Accept the three exact coordinate pairs in any order.
 
-### P7 — Read a graph's scale
+</details>
 
-**Automatically checked**
+### P7 — Read a graph's scale
 
 The horizontal axis is labelled "Time in minutes", with marks at 0, 10, 20 and 30.
 
@@ -3561,11 +3977,22 @@ A marked point lies at the second horizontal mark after zero and the third verti
 
 What is its coordinate pair?
 
-**Hint 1:** Determine the numerical amount represented by each interval.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** The horizontal intervals represent ten minutes and the vertical intervals represent fifty litres.
+Determine the numerical amount represented by each interval.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+The horizontal intervals represent ten minutes and the vertical intervals represent fifty litres.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 $$
 (20,150)
@@ -3573,9 +4000,11 @@ $$
 
 The point represents 150 litres at 20 minutes.
 
+</details>
+
 ### P8 — Explain repeated observations
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 A researcher records the following hypothetical measurements of three different plant specimens:
 
@@ -3589,11 +4018,22 @@ Explain whether these observations form the graph of a function assigning record
 
 Explain whether the observations must be incorrect.
 
-**Hint 1:** Identify the repeated input.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Apply the requirement that each allowed input has exactly one output.
+Identify the repeated input.
 
-**Full solution:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Apply the requirement that each allowed input has exactly one output.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 The input of ten days is associated with both five centimetres and seven centimetres.
 
@@ -3605,16 +4045,19 @@ Different plant specimens of the same age may have different heights.
 
 A function that estimates height from age would be a separate mathematical rule, rather than a claim that all plants of the same age have identical heights.
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I identified the repeated input.
 - I identified the different corresponding outputs.
 - I correctly applied the function definition.
 - I recognised that the observations need not be erroneous.
 
-### P9 — Choose meaningful intermediate values
+</details>
 
-**Automatically checked**
+### P9 — Choose meaningful intermediate values
 
 Which situation permits an input of 2.5?
 
@@ -3626,15 +4069,28 @@ C. Counting completed examination papers.
 
 Assume the counting rules refer only to complete individual objects.
 
-**Hint 1:** Distinguish counting from measuring.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** A physical length may include a fractional part.
+Distinguish counting from measuring.
 
-**Answer:** B.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+A physical length may include a fractional part.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+B.
+
+</details>
 
 ### P10 — Read and verify an approximate value
-
-**Automatically checked**
 
 A graph represents:
 
@@ -3648,13 +4104,29 @@ On a coarse graph whose vertical tick marks are spaced two units apart, the poin
 
 Estimate its output from the graph, then calculate the exact value.
 
-**Hint 1:** Identify the labelled values immediately above and below the point.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** The halfway value between four and six is five; adjust your estimate slightly upwards.
+Identify the labelled values immediately above and below the point.
 
-**Hint 3:** Substitute 1.05 into the formula, multiply by four and add one.
+</details>
 
-**Answer:**
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+The halfway value between four and six is five; adjust your estimate slightly upwards.
+
+</details>
+
+<details class="reveal">
+<summary>Show hint 3</summary>
+
+Substitute 1.05 into the formula, multiply by four and add one.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 A reasonable visual estimate is approximately 5.2.
 
@@ -3674,11 +4146,11 @@ $$
 =5.2
 $$
 
-Decimal tolerance for the exact answer: $\pm 0.000001$.
+</details>
 
 ### P11 — Find where two rules agree
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 Two mathematical rules are defined by:
 
@@ -3698,13 +4170,29 @@ Determine the input at which the two rules produce the same output.
 
 Write the coordinate pair representing their common point.
 
-**Hint 1:** Equate the two output expressions.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Subtract $2x$ from both sides, then subtract one.
+Equate the two output expressions.
 
-**Hint 3:** Divide the resulting equation by two and substitute the input into either rule.
+</details>
 
-**Full solution:**
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Subtract $2x$ from both sides, then subtract one.
+
+</details>
+
+<details class="reveal">
+<summary>Show hint 3</summary>
+
+Divide the resulting equation by two and substitute the input into either rule.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 $$
 4x+1=2x+11
@@ -3752,7 +4240,10 @@ $$
 (5,21)
 $$
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I expressed the requirement that both outputs are equal.
 - I used reversible algebraic operations.
@@ -3760,9 +4251,11 @@ $$
 - I verified the matching output.
 - I wrote the common coordinate pair correctly.
 
+</details>
+
 ### P12 — Explain the limitations of a table
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 Two different rules produce the following displayed values:
 
@@ -3776,11 +4269,22 @@ A learner claims that, because the displayed values agree, the two functions mus
 
 Is this conclusion justified?
 
-**Hint 1:** How many inputs have actually been evaluated?
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Could two rules agree at those inputs but give different outputs for another input?
+How many inputs have actually been evaluated?
 
-**Full solution:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Could two rules agree at those inputs but give different outputs for another input?
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 The table establishes that both rules agree at the three displayed inputs.
 
@@ -3792,11 +4296,16 @@ Without further information about the rules or all their allowed inputs, we cann
 
 A table of selected evaluations is not necessarily a complete description of a function.
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I recognised that the table contains selected evaluations.
 - I distinguished agreement at particular inputs from agreement at every input.
 - I did not assume an unprovided rule for the remaining values.
+
+</details>
 
 ---
 
@@ -3826,7 +4335,7 @@ Unlike our earlier conversion examples, we now have two competing rules with dif
 
 ### Task A — Write the rules
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 Let $x$ represent delivery distance in kilometres.
 
@@ -3834,11 +4343,22 @@ Let $y$ represent the delivery charge in pounds.
 
 Write a formula for each service.
 
-**Hint 1:** Service A does not change its charge when the distance changes.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Service B adds a fixed charge of 20 to ten times the distance.
+Service A does not change its charge when the distance changes.
 
-**Full solution:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Service B adds a fixed charge of 20 to ten times the distance.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 Service A:
 
@@ -3856,16 +4376,19 @@ In Service A, the output is constant.
 
 In Service B, the output is calculated from a fixed initial charge and an additional distance-based charge.
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I identified distance as the input.
 - I identified the delivery charge as the output.
 - I included the fixed charge for each service.
 - I represented the distance-based calculation correctly.
 
-### Task B — Calculate the charges
+</details>
 
-**Automatically checked**
+### Task B — Calculate the charges
 
 Complete the table for both services.
 
@@ -3877,11 +4400,22 @@ Complete the table for both services.
 | 6 | ? | ? |
 | 8 | ? | ? |
 
-**Hint 1:** Service A always charges 60 pounds.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** For Service B, multiply each distance by ten and add twenty.
+Service A always charges 60 pounds.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+For Service B, multiply each distance by ten and add twenty.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 | Distance (km) | Service A (pounds) | Service B (pounds) |
 |---:|---:|---:|
@@ -3891,9 +4425,9 @@ Complete the table for both services.
 | 6 | 60 | 80 |
 | 8 | 60 | 100 |
 
-### Task C — Match the graphs
+</details>
 
-**Automatically checked**
+### Task C — Match the graphs
 
 Two graphs are displayed using the same coordinate system:
 
@@ -3908,30 +4442,54 @@ Match each graph to the correct delivery service.
 
 The descriptions of the marked points provide an accessible alternative to inspecting the displayed graphs.
 
-**Hint 1:** Identify which service's output remains unchanged.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Service B's charge increases as the delivery distance increases.
+Identify which service's output remains unchanged.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Service B's charge increases as the delivery distance increases.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 - Graph 1 represents Service A.
 - Graph 2 represents Service B.
 
 The two graphs describe different pricing relationships.
 
+</details>
+
 ### Task D — Explain the horizontal graph
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 Explain why Service A produces a horizontal graph.
 
 Does its constant output prevent it from being a function?
 
-**Hint 1:** Compare the outputs for several different distances.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Recall that a function may assign the same output to different inputs.
+Compare the outputs for several different distances.
 
-**Full solution:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Recall that a function may assign the same output to different inputs.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 Service A charges 60 pounds for every permitted delivery distance.
 
@@ -3943,25 +4501,39 @@ Service A is still a function because every permitted distance has exactly one c
 
 It is a constant function.
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I explained why the vertical coordinate remains unchanged.
 - I connected the constant output to the horizontal graph.
 - I correctly applied the function definition.
 
-### Task E — Identify when the charges agree
+</details>
 
-**Automatically checked**
+### Task E — Identify when the charges agree
 
 Use the graphs or the completed table to identify the distance at which both services charge the same amount.
 
 Give the distance and the shared charge.
 
-**Hint 1:** Find where the two graphs meet.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Look for the table row where the two charge columns contain the same value.
+Find where the two graphs meet.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Look for the table row where the two charge columns contain the same value.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 - Distance: 4 kilometres.
 - Shared charge: 60 pounds.
@@ -3980,17 +4552,28 @@ $$
 
 Service A also charges 60 pounds at that distance.
 
-### Task F — Make a decision at a fractional distance
+</details>
 
-**Automatically checked**
+### Task F — Make a decision at a fractional distance
 
 Which service is cheaper for a delivery distance of 3.5 kilometres, and by how much?
 
-**Hint 1:** Fractional kilometres are permitted under the stated pricing rules.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Compare 60 with the result of $20+10\times3.5$.
+Fractional kilometres are permitted under the stated pricing rules.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Compare 60 with the result of $20+10\times3.5$.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 Service A charges 60 pounds.
 
@@ -4010,19 +4593,32 @@ $$
 
 Service B is cheaper by five pounds.
 
+</details>
+
 ### Task G — Interpret the comparison
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 Using the graphs, explain which service is cheaper for distances shorter than four kilometres and which is cheaper for distances longer than four kilometres within the permitted range.
 
 Explain why the graphs are more informative than comparing the charges at only one distance.
 
-**Hint 1:** A lower vertical position represents a smaller delivery charge.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Compare which graph lies lower before and after their common point.
+A lower vertical position represents a smaller delivery charge.
 
-**Full solution:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Compare which graph lies lower before and after their common point.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 For distances shorter than four kilometres, Service B's graph lies below Service A's graph, so Service B is cheaper.
 
@@ -4036,13 +4632,20 @@ A comparison at only one distance might suggest that one service is always cheap
 
 The conclusion applies to the stated pricing rules and permitted distance range.
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I correctly identified the cheaper service on either side of four kilometres.
 - I recognised that both charges agree at four kilometres.
 - I connected lower vertical position to lower cost.
 - I restricted the conclusion to the permitted range.
 - I explained why comparing an entire relationship is useful.
+
+</details>
+
+<Interactive lesson="2" name="delivery" />
 
 ### What this problem teaches
 
@@ -4064,8 +4667,6 @@ These questions are retrieval practice, not a replacement for the independent as
 
 ### E1 — Interpret function notation
 
-**Automatically checked**
-
 What does $f(4)$ mean?
 
 A. Four multiplied by a separate numerical variable called $f$.
@@ -4074,15 +4675,28 @@ B. The output of function $f$ for input four.
 
 C. The fourth function in a collection.
 
-**Hint 1:** Identify the role of the letter $f$.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** The number inside the parentheses specifies the input.
+Identify the role of the letter $f$.
 
-**Answer:** B.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+The number inside the parentheses specifies the input.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+B.
+
+</details>
 
 ### E2 — Evaluate a rule
-
-**Automatically checked**
 
 Given:
 
@@ -4096,11 +4710,22 @@ $$
 f(-3)
 $$
 
-**Hint 1:** Substitute negative three for $x$.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Multiply three by negative three before adding one.
+Substitute negative three for $x$.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Multiply three by negative three before adding one.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 $$
 f(-3)=3\times(-3)+1
@@ -4114,9 +4739,9 @@ $$
 =-8
 $$
 
-### E3 — Recognise repeated outputs
+</details>
 
-**Automatically checked**
+### E3 — Recognise repeated outputs
 
 A function gives the following outputs for its three allowed inputs:
 
@@ -4128,17 +4753,30 @@ A function gives the following outputs for its three allowed inputs:
 
 Does sharing the output nine violate the definition of a function?
 
-**Hint 1:** Examine how many outputs belong to each input.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** A function may assign the same output to several different inputs.
+Examine how many outputs belong to each input.
 
-**Answer:** No.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+A function may assign the same output to several different inputs.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+No.
 
 Every allowed input has exactly one output.
 
-### E4 — Interpret an ordered pair
+</details>
 
-**Automatically checked**
+### E4 — Interpret an ordered pair
 
 A graph has a horizontal axis labelled "Flipper length in millimetres" and a vertical axis labelled "Body mass in grams".
 
@@ -4156,17 +4794,30 @@ B. A flipper length of 195 mm and a mass of 3250 g.
 
 C. Two measurements of flipper length.
 
-**Hint 1:** The horizontal coordinate appears first.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Match each coordinate to its axis label and unit.
+The horizontal coordinate appears first.
 
-**Answer:** B.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Match each coordinate to its axis label and unit.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+B.
 
 These are the recorded measurements of the third penguin in our dataset.
 
-### E5 — Connect the three representations
+</details>
 
-**Automatically checked**
+### E5 — Connect the three representations
 
 A function is defined by:
 
@@ -4176,11 +4827,22 @@ $$
 
 Calculate the output for input three and identify the corresponding graph point.
 
-**Hint 1:** Evaluate the formula using three as the input.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Write the input first and the output second.
+Evaluate the formula using three as the input.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Write the input first and the output second.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 $$
 f(3)=2\times3+4=10
@@ -4194,9 +4856,9 @@ $$
 (3,10)
 $$
 
-### E6 — Distinguish an estimate from an exact value
+</details>
 
-**Automatically checked**
+### E6 — Distinguish an estimate from an exact value
 
 A graph gives a visual reading of approximately seven.
 
@@ -4210,25 +4872,51 @@ B. Seven is an approximate graphical reading, while 6.8 is the exact mathematica
 
 C. The formula and graph must represent different functions.
 
-**Hint 1:** Consider the precision of a visual reading.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** An approximate value may differ slightly from an exact calculation.
+Consider the precision of a visual reading.
 
-**Answer:** B.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+An approximate value may differ slightly from an exact calculation.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+B.
+
+</details>
 
 ### E7 — Explain when points should remain separate
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 Explain why we should not automatically connect points representing recorded penguin measurements.
 
 Also explain how this differs from connecting points on the graph of a continuous conversion rule.
 
-**Hint 1:** Distinguish observed measurements from calculated values.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Ask whether intermediate points are established by a mathematical rule or merely created by drawing lines.
+Distinguish observed measurements from calculated values.
 
-**Full solution:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Ask whether intermediate points are established by a mathematical rule or merely created by drawing lines.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 Recorded penguin measurements describe individual observations.
 
@@ -4242,16 +4930,19 @@ The fact that the entire graph of this conversion rule is a straight line is a g
 
 We therefore need a justified mathematical relationship before treating a connection as a graph of additional input-output pairs.
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I distinguished recorded observations from rule-generated values.
 - I explained why connecting observations does not create evidence.
 - I recognised that intermediate points can belong to a continuous rule.
 - I did not claim that every collection of points should be connected.
 
-### E8 — Find where two rules agree
+</details>
 
-**Automatically checked**
+### E8 — Find where two rules agree
 
 Two rules are represented by:
 
@@ -4275,11 +4966,24 @@ B. 3.
 
 C. 4.
 
-**Hint 1:** At the common point, both output expressions equal nine.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Solve the equation $2x+3=9$ using the operations from Lesson 1.6.
+At the common point, both output expressions equal nine.
 
-**Answer:** B.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Solve the equation $2x+3=9$ using the operations from Lesson 1.6.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+B.
 
 Subtract three from both sides:
 
@@ -4300,6 +5004,8 @@ Their graphs share the point:
 $$
 (3,9)
 $$
+
+</details>
 
 ---
 

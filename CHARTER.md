@@ -2,7 +2,7 @@
 
 **An Open, Interactive Book on the Mathematics Behind Machine Learning**
 
-**Status:** approved by Ammar on 2026-11-24, including the changes of the same day to sections 3, 6, 8 (with the proof register), 9 and 10. Ammar left one further change, completing the square in Part I instead of Part II, to Claude's judgement. Changed on 2026-12-12 at Ammar's choice: ChatGPT writes and Claude reviews, and the pilot is chapter 1 (sections 8 and 10).
+**Status:** approved by Ammar on 2026-11-24, including the changes of the same day to sections 3, 6, 8 (with the proof register), 9 and 10. Ammar left one further change, completing the square in Part I instead of Part II, to Claude's judgement. Changed on 2026-12-12 at Ammar's choice: ChatGPT writes and Claude reviews, and the pilot is chapter 1 (sections 8 and 10). Changed again on 2026-12-12 at Ammar's choice: chapter 1 is published with its interactions while he tests it, without draft labels or planning notes, and the site opens on a home page with a contents menu (sections 6, 9 and 10).
 
 This is the project's only governing document. A change to it needs Ammar's approval and is made here; Git history records what changed and why.
 
@@ -96,7 +96,7 @@ Chapter order follows dependencies, not any reference text.
 
 | Area | Decision |
 | --- | --- |
-| Site | Static, computer-first site on GitHub Pages at its default address. No account, server or behavioural tracking. The host changes only if the proof of concept shows a concrete unmet need. |
+| Site | Static, computer-first site on GitHub Pages at its default address. No account, server or behavioural tracking. The host changes only if the proof of concept shows a concrete unmet need. It opens on a home page that lists the chapters, and every page has the contents and links to the previous and next lesson. |
 | Stack | Astro, MDX, TypeScript, Zod, Svelte islands, SVG and D3, with Three.js only where 3D helps learning. KaTeX. IndexedDB. Vitest, Playwright and axe-core in GitHub Actions. pnpm on a supported Node LTS. The proof of concept validates the stack. |
 | Python | Read-only; never executed on the site. **Run** reveals a verified output or a JavaScript-computed equivalent, visibly labelled **expected/simulated**. **Reset** restores the start. Every snippet and output is verified against real Python in development or CI. |
 | Colab | Optional matching notebooks for running real Python. Lessons and assessments never depend on them. The site explains that Colab is external, online and may need a Google account. |
@@ -168,15 +168,15 @@ The pilot is approved at each major stage. Later chapters may be approved in bat
 
 The retrieval check comes at least two weeks after the test, at Ammar's own pace. It does not delay acceptance or later chapters, but a failed check reopens the chapter, and 1.0 needs every check passed.
 
-Each published chapter says **"AI-reviewed, not expert-reviewed; tested by the owner"** until that changes. The project does not claim the book works for beginners in general. Unfinished content is labelled with its validation status.
+Each published chapter says **"AI-reviewed, not expert-reviewed; tested by the owner"** until that changes. The project does not claim the book works for beginners in general. Unfinished content is labelled with its validation status. Chapter 1 carries that label while Ammar tests it (section 10, step 5); the planning descriptions of its interactions stay in its specification, not on its pages.
 
 Releases use semantic versions and state their completion status, supported environments, known limitations and open issues: 0.x while incomplete, and 1.0 when the full book passes every gate.
 
 ## 10. Order of work
 
 1. Ammar approves this charter.
-2. Gap assessment, and in parallel a technical proof of concept: a GitHub Pages build, one accessible interaction (adding two draggable arrows), one Run/Reset Python example, one Colab notebook, the script that reproduces the dataset checks, and performance, accessibility and output-verification tests. Its page is public, labelled "technical test, not a lesson", and asks search engines not to list it. It is finished when every check passes or Ammar accepts the limitation, its results set the section 9 thresholds, and Ammar has used the page. Its machinery is kept; only its sample page is deleted.
+2. Gap assessment, and in parallel a technical proof of concept: a GitHub Pages build, one accessible interaction (adding two draggable arrows), one Run/Reset Python example, one Colab notebook, the script that reproduces the dataset checks, and performance, accessibility and output-verification tests. Its page is public, labelled "technical test, not a lesson", and asks search engines not to list it. It is finished when every check passes or Ammar accepts the limitation, its results set the section 9 thresholds, and Ammar has used the page. Its machinery is kept; its sample page moves to its own address, outside the contents, and is deleted when the proof of concept is finished.
 3. Ammar approves the gap assessment, then the table of contents. After the proof of concept, Ammar chooses the look from three prototypes and approves a short design specification covering components, notation, verification and accessibility.
-4. Pilot chapter: chapter 1, the opening, written by ChatGPT and reviewed by Claude. Its text may be written before the design specification is approved; its interactions are added only after.
+4. Pilot chapter: chapter 1, the opening, written by ChatGPT and reviewed by Claude. Its text may be written before the design specification is approved. At Ammar's choice, its interactions were built from the interactive pages that he tried, before the design specification.
 5. Ammar tests the pilot. Its method, meaning layout, tools and process, is revised and approved as the standard for later chapters. If Ammar accepts it, the pilot stays as chapter 1.
 6. All further chapters, written in reading order: Ready to Start ML, then Full Book.

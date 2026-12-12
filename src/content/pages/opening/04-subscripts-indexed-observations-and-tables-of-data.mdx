@@ -1,58 +1,15 @@
 ---
 title: Subscripts, indexed observations and tables of data
 description: Learn how subscripts identify individual measurements, keep observations together and distinguish recorded data from mathematical model estimates.
-status: draft
+status: ai-reviewed
 ---
+
+import Interactive from "../../../interactives/Interactive.astro";
+import Gate from "../../../interactives/Gate.astro";
 
 ## The story — Which penguin are we talking about?
 
-> **Animation: the opening story**
->
-> Objective: Discover why indexed notation is needed to distinguish measurements of different observations and preserve their relationships.
->
-> What the learner sees and does: Six frames accompany the six story sentences, with one picture per sentence; the learner advances manually and completes the retrieval opener after Frame 1.
->
-> Frame 1: A single penguin appears beside four labelled measurements: bill length, bill depth, flipper length and body mass.
->
-> Frame 2: The view expands to show a large collection of penguin observation cards, with a counter indicating the 344 original observations in our dataset.
->
-> Frame 3: A single variable label, $x$, points towards three different recorded flipper lengths of 181, 186 and 195 millimetres, with the question "$x=$ ?" illustrating the ambiguity.
->
-> Frame 4: The measurements are arranged into a table, with each row preserving the measurements belonging to one observation.
->
-> Frame 5: The numbers 1, 2 and 3 appear beside the first three observation rows, distinguishing the records without changing their measurements.
->
-> Frame 6: The letters $x$ and $y$ identify flipper length and observed body mass respectively, and the first observation's complete indexed coordinate pair appears for the first time.
->
-> Prediction asked first: Pause after Frame 4 and before Frame 5: "If the same letter represents several recorded flipper lengths, what could we add to distinguish one observation's measurement from another?"
->
-> Feedback for right and wrong answers: Attaching an observation number allows us to distinguish measurements while retaining the same variable name. Suggesting a different variable name for every penguin could distinguish the values, but would become inconvenient for hundreds of observations. Explain that adding observation numbers provides a consistent and reusable notation.
->
-> Accessible alternative (no dragging or pointing needed): Provide the six story sentences with textual descriptions of their pictures, preserving the retrieval opener and prediction pause; provide keyboard-operable navigation, replay and a pause control, with no autoplay and static frame transitions when reduced motion is preferred.
-
-### Step 1
-
-A penguin can be described by several measurements.
-
-### Step 2
-
-We have measurements for hundreds of penguins.
-
-### Step 3
-
-Reusing one variable name for every observation would make its value ambiguous.
-
-### Step 4
-
-A table keeps the measurements belonging to each observation together.
-
-### Step 5
-
-We attach an observation number to distinguish the entries.
-
-### Step 6
-
-Writing flipper length as $x$ and observed mass as $y$, the first observation is $(x_1,y_1)=(181,3750)$.
+<Interactive lesson="4" name="story" />
 
 ---
 
@@ -78,8 +35,6 @@ Before continuing beyond the first story frame, recall four skills from the prev
 
 ### Retrieval A — Interpret a coordinate pair
 
-**Automatically checked**
-
 A graph has elapsed time in minutes on its horizontal axis and temperature in degrees Celsius on its vertical axis.
 
 What does the point
@@ -96,19 +51,32 @@ B. A temperature of 28 degrees Celsius after 12 minutes.
 
 C. Two measurements of elapsed time.
 
-**Hint 1:** Read the horizontal coordinate first.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Match each coordinate to its axis label.
+Read the horizontal coordinate first.
 
-**Answer:** B.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Match each coordinate to its axis label.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+B.
 
 The point represents a temperature of 28 degrees Celsius after 12 minutes.
 
 If you need a reminder, revisit Lesson 2.5.
 
-### Retrieval B — Evaluate a power
+</details>
 
-**Automatically checked**
+### Retrieval B — Evaluate a power
 
 Calculate:
 
@@ -116,11 +84,22 @@ $$
 8^2
 $$
 
-**Hint 1:** The raised number is the exponent.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Squaring means multiplying the base by itself.
+The raised number is the exponent.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Squaring means multiplying the base by itself.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 $$
 8^2=8\times8=64
@@ -128,9 +107,9 @@ $$
 
 If you need a reminder, revisit Lesson 1.2.
 
-### Retrieval C — Recognise conflicting outputs
+</details>
 
-**Automatically checked**
+### Retrieval C — Recognise conflicting outputs
 
 A relationship contains the following pairs:
 
@@ -140,19 +119,32 @@ $$
 
 Can these pairs belong to the graph of one function of the horizontal coordinate?
 
-**Hint 1:** Examine any repeated horizontal coordinates.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** A function cannot assign two different outputs to the same allowed input.
+Examine any repeated horizontal coordinates.
 
-**Answer:** No.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+A function cannot assign two different outputs to the same allowed input.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+No.
 
 Input six is associated with two different outputs, fourteen and twenty-one.
 
 If you need a reminder, revisit Lesson 2.2.
 
-### Retrieval D — Evaluate a model
+</details>
 
-**Automatically checked**
+### Retrieval D — Evaluate a model
 
 Recall our rounded penguin model from Lesson 3:
 
@@ -166,11 +158,22 @@ This input is constructed for teaching rather than taken from one of our display
 
 Does the calculated result represent a recorded body mass or a model estimate?
 
-**Hint 1:** Substitute 188 for $x$.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Multiply 188 by 50, subtract 5800 and distinguish a calculation made using a model from a value recorded by a measuring device.
+Substitute 188 for $x$.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Multiply 188 by 50, subtract 5800 and distinguish a calculation made using a model from a value recorded by a measuring device.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 $$
 \begin{aligned}
@@ -185,6 +188,8 @@ The model estimates a body mass of 3600 grams.
 This is a calculated model estimate, not a recorded body mass.
 
 If you need a reminder, revisit Lesson 3.7.
+
+</details>
 
 ---
 
@@ -284,8 +289,6 @@ We will explore categorical data in more detail in later chapters.
 
 #### Quick check — Number or category?
 
-**Automatically checked**
-
 Which of the following entries is categorical?
 
 A. Bill length of 39.5 millimetres.
@@ -296,15 +299,30 @@ C. Species recorded as Adelie.
 
 D. Body mass of 3800 grams.
 
-**Hint 1:** Identify which entry describes membership of a group rather than a measured quantity.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Species names distinguish categories of penguins.
+Identify which entry describes membership of a group rather than a measured quantity.
 
-**Answer:** C.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Species names distinguish categories of penguins.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+C.
 
 Adelie is a categorical entry identifying the penguin's species.
 
 The other three entries are numerical measurements.
+
+</details>
 
 ### Prediction
 
@@ -336,6 +354,8 @@ Are the recorded pairs different?
 
 Could the new table produce a different graph?
 
+<Gate label="the answer">
+
 ### Experiment
 
 Compare the first rows of the two tables.
@@ -355,6 +375,8 @@ Their pairings have also changed.
 The problem is not that we invented new individual numbers.
 
 The problem is that we created new relationships between existing numbers.
+
+</Gate>
 
 ### A row is more than a collection of numbers
 
@@ -432,7 +454,7 @@ We do not include the observation ID as either coordinate because neither axis r
 
 #### L4.1-A — Identify a measurement
 
-**Automatically checked · Supported practice**
+**Supported practice**
 
 | Original observation ID | Bill depth (mm) | Body mass (g) |
 |---:|---:|---:|
@@ -442,17 +464,28 @@ We do not include the observation ID as either coordinate because neither axis r
 
 What is the recorded bill depth of original observation 7?
 
-**Hint 1:** Find the row identified by seven.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Read its bill depth rather than its body mass.
+Find the row identified by seven.
 
-**Answer:** 17.8 millimetres.
+</details>
 
-Decimal tolerance: $\pm 0.000001$ mm.
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Read its bill depth rather than its body mass.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+17.8 millimetres.
+
+</details>
 
 #### L4.1-B — Preserve the correct pair
-
-**Automatically checked**
 
 Original observation 8 has a flipper length of 195 millimetres and a body mass of 4675 grams.
 
@@ -466,11 +499,24 @@ C. $(195,4675)$
 
 D. $(8,4675)$
 
-**Hint 1:** Use the two measurements belonging to observation 8.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Flipper length comes first and body mass comes second.
+Use the two measurements belonging to observation 8.
 
-**Answer:** C.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Flipper length comes first and body mass comes second.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+C.
 
 The pair is:
 
@@ -478,9 +524,11 @@ $$
 (195,4675)
 $$
 
+</details>
+
 #### L4.1-C — Explain why independent sorting is incorrect
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 A constructed equipment dataset contains:
 
@@ -493,11 +541,22 @@ A researcher rearranges only the energy-use column so that the smaller temperatu
 
 Explain why this does not preserve the original observations.
 
-**Hint 1:** Identify which temperature and energy-use values originally belonged together.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Compare the original pairs with the pairs created by rearranging one column.
+Identify which temperature and energy-use values originally belonged together.
 
-**Full solution:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Compare the original pairs with the pairs created by rearranging one column.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 The original pairs are:
 
@@ -529,12 +588,17 @@ All four individual measurement values still appear, but their relationships hav
 
 To preserve the observations, we must move complete records rather than rearranging individual measurement columns independently.
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I identified the original pairs.
 - I identified the incorrectly rearranged pairs.
 - I explained why preserving individual numbers is not sufficient.
 - I recognised that complete records must remain together.
+
+</details>
 
 ---
 
@@ -633,17 +697,9 @@ What does the small number two tell us?
 
 Is it the flipper length, or does it tell us where to find the flipper length?
 
-> **Interaction I4.1: Find the measurement**
->
-> Objective: Distinguish variable names, observation indices, measured values and exponents.
->
-> What the learner sees and does: Display the first three original observations in a three-column table, with original observation ID, flipper length and body mass. Introduce $x$ as flipper length and $y$ as body mass before showing selectable expressions. Start with $x_2$ selected and ask the learner to predict its table cell and numerical value. After prediction, highlight the second observation and the flipper-length column, then reveal 186 mm. Allow the learner to select from $x_1$, $x_2$, $x_3$, $y_1$, $y_2$ and $y_3$, and reverse the activity so that selecting a measurement cell requires choosing the matching notation. Provide a comparison mode displaying $x_2$, $x^2$ and $2x$; for the latter two expressions, explicitly supply a separate constructed numerical value of $x=4$.
->
-> Prediction asked first: For $x_2$, which variable is requested, which observation does the subscript identify, and what measurement value will be revealed? Is $x_2$ equivalent to $x^2$?
->
-> Feedback for right and wrong answers, naming the misconception a wrong answer suggests: Selecting the second observation's flipper length correctly reveals 186 mm. Selecting a squared value reveals M4.1, confusing a subscript with an exponent. Reporting two millimetres reveals M4.3, confusing the observation index with its measurement value. Selecting the second observation's body mass reveals confusion between the variable name and the observation identifier. In comparison mode, explain that $x_2$ identifies a stored measurement, while $x^2$ squares a supplied numerical value and $2x$ multiplies a supplied value by two.
->
-> Accessible alternative (no dragging or pointing needed): Provide labelled table cells, keyboard-selectable expressions, observation-ID and variable selectors, numerical answer fields and textual feedback identifying the exact row, column, measurement and units.
+<Interactive lesson="4" name="I4.1" />
+
+<Gate label="the explanation">
 
 ### What the notation tells us
 
@@ -670,6 +726,8 @@ y_2=3800
 $$
 
 The shared subscript tells us that these measurements belong to the same original observation.
+
+</Gate>
 
 ### Subscripts and powers are different
 
@@ -786,17 +844,28 @@ The notation keeps the two related measurements together.
 
 #### L4.2-A — Read a subscript
 
-**Automatically checked · Supported practice**
+**Supported practice**
 
 Original observation 6 has a flipper length of 190 millimetres.
 
 What is $x_6$?
 
-**Hint 1:** The letter $x$ represents flipper length.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** The subscript six identifies the original observation.
+The letter $x$ represents flipper length.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+The subscript six identifies the original observation.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 $$
 x_6=190
@@ -804,9 +873,9 @@ $$
 
 The measurement is 190 millimetres.
 
-#### L4.2-B — Distinguish the index from the measurement
+</details>
 
-**Automatically checked**
+#### L4.2-B — Distinguish the index from the measurement
 
 Original observation 8 has a recorded body mass of 4675 grams.
 
@@ -822,19 +891,32 @@ identify:
 2. The observation index.
 3. The recorded measurement value.
 
-**Hint 1:** The letter identifies the variable and the subscript identifies the observation.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** The number on the right of the equals sign is the recorded value.
+The letter identifies the variable and the subscript identifies the observation.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+The number on the right of the equals sign is the recorded value.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 - Measurement variable: Body mass, represented by $y$.
 - Observation index: 8.
 - Recorded value: 4675 grams.
 
+</details>
+
 #### L4.2-C — Distinguish subscripts and exponents
 
-**Automatically checked · Independent practice**
+**Independent practice**
 
 In a constructed collection of temperature values, let $t$ represent temperature and let:
 
@@ -850,11 +932,22 @@ Calculate the numerical values of:
 2. $t^2$
 3. $(t_4)^2$
 
-**Hint 1:** A subscript identifies a recorded value, while an exponent specifies an operation.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** The first expression gives twelve; for the third expression, square twelve rather than the subscript.
+A subscript identifies a recorded value, while an exponent specifies an operation.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+The first expression gives twelve; for the third expression, square twelve rather than the subscript.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 $$
 t_4=12
@@ -869,6 +962,8 @@ $$
 $$
 
 The final two expressions are numerical calculations used to practise notation. They do not represent additional temperature observations.
+
+</details>
 
 ---
 
@@ -1000,17 +1095,9 @@ Now suppose someone constructs a pair using the first observation's flipper leng
 
 Would that necessarily be a valid recorded pair?
 
-> **Interaction I4.2: Build a matching pair**
->
-> Objective: Use a shared index to select measurements from the same observation and detect mismatched indexed pairs.
->
-> What the learner sees and does: Display the first three original observations and an index selector initially set to 3, with permitted values 1, 2 and 3. Provide separate selection slots for one flipper length and one body mass, each showing its source observation ID. Before revealing feedback, the learner predicts both measurements for the selected index and builds the corresponding pair. Include a second mode that deliberately presents mismatched pairs such as $(x_1,y_3)$ and $(x_2,y_1)$, alongside correctly matched pairs. Allow the learner to repair a mismatch by changing the selected measurement so that both values come from the intended observation. Keep the source IDs visible even when two observations happen to contain equal numerical measurements in later examples.
->
-> Prediction asked first: When $i=3$, which two measurements belong together? Does the pair $(x_1,y_3)$ preserve the measurements of one original observation?
->
-> Feedback for right and wrong answers, naming the misconception a wrong answer suggests: Correctly selecting $x_3=195$ and $y_3=3250$ reveals the matched pair $(195,3250)$. Accepting $(x_1,y_3)$ as a pair from one original observation reveals M4.2; highlight the two different source records and explain that having legitimate individual measurements does not guarantee a legitimate observation pair. Reporting three as either measurement reveals M4.3, confusing the index with the measurement value.
->
-> Accessible alternative (no dragging or pointing needed): Provide an index selector, labelled measurement choices showing their source IDs, keyboard-operable pair-building controls and textual feedback identifying the source of each selected measurement.
+<Interactive lesson="4" name="I4.2" />
+
+<Gate label="the explanation">
 
 ### What the shared index does
 
@@ -1057,6 +1144,8 @@ The first measurement comes from original observation 1.
 The second comes from original observation 3.
 
 The pair does not preserve the recorded measurements of either of those observations.
+
+</Gate>
 
 ### A general pair
 
@@ -1152,25 +1241,36 @@ The value identifies the recorded pressure.
 
 #### L4.3-A — Identify the collection size
 
-**Automatically checked · Supported practice**
+**Supported practice**
 
 A constructed dataset contains 27 observations and four measurement variables.
 
 What is $n$ when it refers to the number of observations?
 
-**Hint 1:** Count records rather than measurement columns.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Each observation may contain several variables.
+Count records rather than measurement columns.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Each observation may contain several variables.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 $$
 n=27
 $$
 
-#### L4.3-B — Identify the permitted indices
+</details>
 
-**Automatically checked**
+#### L4.3-B — Identify the permitted indices
 
 A collection contains nine observations.
 
@@ -1184,17 +1284,32 @@ C. One through eight.
 
 D. Nine through seventeen.
 
-**Hint 1:** Recall where our mathematical indexing starts.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** The final index equals the number of observations.
+Recall where our mathematical indexing starts.
 
-**Answer:** B.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+The final index equals the number of observations.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+B.
 
 The indices begin at one and end at nine.
 
+</details>
+
 #### L4.3-C — Detect a mismatched pair
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 A constructed monitoring dataset contains:
 
@@ -1216,11 +1331,22 @@ Explain what this pair contains and why it does not preserve an original observa
 
 Then write the correct indexed pair for observation 2.
 
-**Hint 1:** Read the two subscripts separately.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Obtain the operating time from observation 2 and the temperature from observation 3, then compare their sources.
+Read the two subscripts separately.
 
-**Full solution:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Obtain the operating time from observation 2 and the temperature from observation 3, then compare their sources.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 The first expression identifies:
 
@@ -1250,12 +1376,17 @@ $$
 
 This preserves the original operating-time and temperature measurements.
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I interpreted both subscripts correctly.
 - I obtained the mismatched numerical pair.
 - I recognised that its measurements came from different records.
 - I constructed the correct pair using a shared index.
+
+</details>
 
 ---
 
@@ -1387,17 +1518,9 @@ Now suppose we remove records with missing measurements from the displayed colle
 
 Will every remaining current position still equal its original observation ID?
 
-> **Interaction I4.6: Rearrange records without losing their identities**
->
-> Objective: Distinguish original observation IDs from current display positions after sorting or filtering, and preserve every record's measurement pairings.
->
-> What the learner sees and does: Display the eight supplied original observations, initially in original ID order, with separate linked tables for bill measurements and flipper-length/body-mass measurements. Provide sorting options for original ID, bill length, bill depth, flipper length and body mass, each with ascending and descending choices. Place missing values last for measurement-based sorting and resolve equal measured values using ascending original ID. Provide filtering options for all eight records, records with all four measurements available, and records whose flipper length is greater than 190 mm. Maintain an explicit current-position column separate from the original-ID column; when necessary, display bill measurements in a separate linked view to keep tables within four columns. Before applying a selected operation, ask the learner to predict the new position of a chosen original ID. Initially select original observation 6 and the ascending flipper-length sort. After prediction, reveal the new order and highlight the selected record across both measurement views. Provide a reset-to-original-order control. Include a comparison mode that illustrates the incorrect result of rearranging a single measurement column without its associated records.
->
-> Prediction asked first: After sorting by ascending flipper length, what will happen to the position, original ID and body mass of observation 6? If we filter out the record with missing measurements, will the remaining original IDs be renumbered?
->
-> Feedback for right and wrong answers, naming the misconception a wrong answer suggests: Observation 6 moves from position 6 to position 4 under the stated ascending sort, but retains original ID 6 and body mass 3650 g. Changing its original ID to four reveals M4.6. Renumbering original IDs after filtering also reveals M4.6. Changing its body mass because another record now occupies its previous position reveals confusion between position and identity. Rearranging a single measurement column independently reveals M4.2; show how this creates incorrect pairings.
->
-> Accessible alternative (no dragging or pointing needed): Provide labelled sorting and filtering selectors, original-ID and position fields, keyboard-operable controls and tables reporting each record's original ID, current position and unchanged measurements; provide a textual summary describing the movement of the selected record after every operation.
+<Interactive lesson="4" name="I4.6" />
+
+<Gate label="the explanation">
 
 ### What sorting changes
 
@@ -1423,6 +1546,8 @@ Their measurement values have not changed.
 Their original IDs have not changed.
 
 Only their positions in the displayed table have changed.
+
+</Gate>
 
 ### What happens when we filter?
 
@@ -1522,31 +1647,57 @@ The sorting operation has not changed that relationship.
 
 #### L4.4-A — Find a new position
 
-**Automatically checked · Supported practice**
+**Supported practice**
 
 After sorting the eight original records by ascending flipper length, with missing values last and equal lengths ordered by original ID, what is the new position of original observation 2?
 
-**Hint 1:** Locate the record with original ID 2.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** The two records with flipper length 181 millimetres appear before it.
+Locate the record with original ID 2.
 
-**Answer:** Position 3.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+The two records with flipper length 181 millimetres appear before it.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+Position 3.
 
 Its original observation ID remains two.
 
-#### L4.4-B — Filter the records
+</details>
 
-**Automatically checked**
+#### L4.4-B — Filter the records
 
 Select the original IDs of all records among our first eight observations whose flipper length is greater than 190 millimetres.
 
 Records without a flipper-length measurement cannot satisfy this numerical comparison.
 
-**Hint 1:** Examine the recorded flipper lengths.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** A length of exactly 190 millimetres is not greater than 190 millimetres.
+Examine the recorded flipper lengths.
 
-**Answer:** Original observation IDs 3, 5 and 8.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+A length of exactly 190 millimetres is not greater than 190 millimetres.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+Original observation IDs 3, 5 and 8.
 
 Their flipper lengths are 195, 193 and 195 millimetres respectively.
 
@@ -1556,9 +1707,11 @@ $$
 n=3
 $$
 
+</details>
+
 #### L4.4-C — Preserve identifiers after filtering
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 A constructed collection contains:
 
@@ -1575,11 +1728,22 @@ Construct a new table containing current positions, original IDs and temperature
 
 Explain why the original IDs should not be renumbered.
 
-**Hint 1:** Identify the records with temperatures greater than forty.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Assign current positions to the selected records while retaining their original IDs.
+Identify the records with temperatures greater than forty.
 
-**Full solution:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Assign current positions to the selected records while retaining their original IDs.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 | Current position | Original ID | Temperature (°C) |
 |---:|---:|---:|
@@ -1596,12 +1760,17 @@ Renumbering their original IDs would remove the direct link to the source record
 
 The current positions may change, but the identifiers should remain attached to their original records.
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I selected the correct records.
 - I assigned the new positions correctly.
 - I preserved the original IDs.
 - I preserved the original measurement values.
+
+</details>
 
 ---
 
@@ -1674,17 +1843,9 @@ Predict what happens to:
 
 Would replacing missing values with zeros create new genuine observations?
 
-> **Interaction I4.4: What happens if missing becomes zero?**
->
-> Objective: Discover how incorrect zero substitution changes apparent data completeness and graphical representations without adding genuine measurement evidence.
->
-> What the learner sees and does: Display the eight supplied records, with all four measurements of original observation 4 explicitly marked as missing. Begin in the correct state, with missing values preserved. Show counters for total original records in the displayed collection, records with all four genuine measurements available, records containing four numerical entries and plottable flipper-length/body-mass pairs. Initially display values of eight, seven, seven and seven respectively. Provide a toggle labelled "Demonstrate incorrect replacement of missing values with zero". Before activating it, require predictions about all four counters and the plotted points. After prediction, show a temporary copy of the display in which observation 4's four missing values appear as zeros, clearly marked as artificial replacements. Reveal a new artificial point at $(0,0)$, while retaining the original seven genuine observation points in their unchanged numerical positions. Update the numerical-entry and plottable-pair counters to eight, but keep the genuine-measurement completeness count at seven and the original-record count at eight. Offer a zoomed graph with horizontal values from 175 to 200 mm and vertical values from 3000 to 5000 g, using tick intervals of 5 mm and 500 g, and a full-range graph extending horizontally from 0 to 200 mm and vertically from 0 to 5000 g. Demonstrate how including the artificial zero point compresses the genuine points into a smaller portion of the expanded display. Provide a comparison card for the complete original file: 344 original observations, of which 342 have all four measurements available. Explain that the demonstration changes only a temporary copy of the displayed eight records, not the full source file.
->
-> Prediction asked first: If we replace missing values in observation 4 with zeros, will we have more genuine measurements, or only more cells containing numbers? Where will the artificial flipper-length/body-mass point appear?
->
-> Feedback for right and wrong answers, naming the misconception a wrong answer suggests: The original-record count remains eight and the genuine complete-record count remains seven. The number of rows containing four numerical entries and the number of plottable pairs rise from seven to eight, but the additional numerical values were invented. Treating those values as genuine zero measurements reveals M4.4. Reporting that the full dataset originally contained only 342 observations reveals M4.5; display the distinction between 344 original records and 342 records with all four measurements available. Explain that changing the graph's displayed range changes the appearance of the genuine points, not their numerical coordinates.
->
-> Accessible alternative (no dragging or pointing needed): Provide a keyboard-operable demonstration toggle, accessible before-and-after tables, labelled count summaries and a textual comparison of the graphical views. Explicitly identify the artificial point at zero and distinguish genuine recorded values from demonstration replacements in text as well as visually.
+<Interactive lesson="4" name="I4.4" />
+
+<Gate label="the result">
 
 ### What the experiment reveals
 
@@ -1707,6 +1868,8 @@ But neither was recorded as a measurement for this observation.
 The zeros were introduced by the replacement operation.
 
 They are not genuine observations.
+
+</Gate>
 
 ### What happens to the graph?
 
@@ -1888,7 +2051,7 @@ The genuine zero does not make observation 3 incomplete.
 
 #### L4.5-A — Identify the correct dataset count
 
-**Automatically checked · Supported practice**
+**Supported practice**
 
 Which statement correctly describes the full curated Palmer Penguins file?
 
@@ -1898,15 +2061,28 @@ B. It contains 344 original observations, of which 342 have all four measurement
 
 C. It contains 344 observations with complete measurements and two additional incomplete observations.
 
-**Hint 1:** Distinguish original records from complete records.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** The incomplete records are already included in the original total of 344.
+Distinguish original records from complete records.
 
-**Answer:** B.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+The incomplete records are already included in the original total of 344.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+B.
+
+</details>
 
 #### L4.5-B — Decide whether an observation is plottable
-
-**Automatically checked**
 
 Consider these constructed observations.
 
@@ -1919,11 +2095,24 @@ Consider these constructed observations.
 
 Select all records that can be plotted using their genuine recorded distance and duration values.
 
-**Hint 1:** Both numerical coordinates must be available.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** A recorded zero is a valid numerical value; a missing measurement is not.
+Both numerical coordinates must be available.
 
-**Answer:** Original IDs 1 and 3.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+A recorded zero is a valid numerical value; a missing measurement is not.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+Original IDs 1 and 3.
 
 Their coordinate pairs are:
 
@@ -1937,9 +2126,11 @@ $$
 (26,14)
 $$
 
+</details>
+
 #### L4.5-C — Calculate the different counts
 
-**Automatically checked · Independent practice**
+**Independent practice**
 
 A constructed dataset contains 92 original observations.
 
@@ -1947,11 +2138,22 @@ Of those, 87 have all three required measurement values available.
 
 How many original observations lack at least one of the required measurements?
 
-**Hint 1:** The complete observations form part of the original collection.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Subtract the complete-record count from the original-record count.
+The complete observations form part of the original collection.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Subtract the complete-record count from the original-record count.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 $$
 92-87=5
@@ -1959,9 +2161,11 @@ $$
 
 Five original observations are incomplete with respect to the three required variables.
 
+</details>
+
 #### L4.5-D — Explain an incorrect replacement
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 A researcher has a record with a missing temperature measurement and a recorded energy use of 31 kilowatt-hours.
 
@@ -1973,11 +2177,22 @@ $$
 
 Explain why the point cannot be described as a genuine observed temperature/energy-use pair.
 
-**Hint 1:** Identify which coordinate came from a recorded measurement.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Identify which coordinate was introduced by the replacement operation.
+Identify which coordinate came from a recorded measurement.
 
-**Full solution:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Identify which coordinate was introduced by the replacement operation.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 The energy-use value of 31 kilowatt-hours came from the original record.
 
@@ -1991,12 +2206,17 @@ It cannot be presented as a genuine recorded pair.
 
 The original record should retain the distinction between the unavailable temperature and the available energy-use measurement.
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I identified the genuine recorded measurement.
 - I identified the artificial replacement.
 - I distinguished missing from zero.
 - I explained why the plotted pair is not a genuine observation.
+
+</details>
 
 ---
 
@@ -2089,17 +2309,9 @@ Predict:
 - Whether the observations with length 195 millimetres will produce the same body-mass coordinate.
 - Whether these observations can all belong to the graph of one function assigning recorded body mass to flipper length alone.
 
-> **Interaction I4.3: Link the table and the scatter plot**
->
-> Objective: Connect original records to their plotted coordinate pairs, preserve their identities and recognise that equal flipper lengths can have different recorded body masses.
->
-> What the learner sees and does: Display the eight original records alongside a scatter plot of their available flipper-length/body-mass pairs. Use horizontal values from 175 to 200 mm with tick intervals of 5 mm, and vertical values from 3000 to 5000 g with tick intervals of 500 g. Initially select original observation 7 but leave its highlighted point and coordinate readout unrevealed until the learner predicts its position. After prediction, highlight the point $(181,3625)$ and its matching table row. Allow selection in either direction: selecting a row or one of its measurement cells highlights its point, and selecting a point highlights its source record. Provide selectable original IDs 1 through 8; choosing ID 4 produces an explanation that its coordinates are unavailable rather than displaying a point. Include comparison presets for observations 1 and 7, observations 3 and 8, and observations 5 and 6. In the equal-flipper-length comparisons, reveal a vertical guide passing through the shared horizontal coordinate. Provide a separate, explicitly incorrect pair-building mode in which the learner can combine measurements from different original IDs and inspect why that pair is not a genuine recorded point. Do not connect the observations with a line.
->
-> Prediction asked first: Where will observation 7 appear relative to observation 1, and where will observation 8 appear relative to observation 3? Does sharing a flipper length require two penguins to have the same recorded body mass?
->
-> Feedback for right and wrong answers, naming the misconception a wrong answer suggests: Observation 7 appears directly below observation 1 because they share the horizontal coordinate 181 but have masses of 3625 g and 3750 g. Observation 8 appears directly above observation 3 because they share horizontal coordinate 195 but have masses of 4675 g and 3250 g. Treating either pair as one identical point reveals confusion about ordered coordinates. Claiming that these recorded masses form a function of flipper length alone reveals M4.7; refer back to the exactly-one-output definition from Lesson 2.2. Combining measurements from different IDs reveals M4.2. Trying to plot original observation 4 at zero reveals M4.4.
->
-> Accessible alternative (no dragging or pointing needed): Provide a keyboard-selectable observation list, accessible table cells, coordinate readouts and textual descriptions of the selected point's location; allow two original IDs to be compared using fields that report their horizontal and vertical coordinates and whether either coordinate is shared. Provide textual explanations for unavailable points and mismatched pairs.
+<Interactive lesson="4" name="I4.3" />
+
+<Gate label="the result">
 
 ### What the scatter plot reveals
 
@@ -2138,6 +2350,8 @@ These points have the same horizontal coordinate but different vertical coordina
 Observation 1 appears above observation 7.
 
 The observations remain distinct even though one of their measurements is equal.
+
+</Gate>
 
 ### Compare the second shared length
 
@@ -2274,7 +2488,7 @@ The original identifier allowed us to recover an additional measurement that was
 
 #### L4.6-A — Identify a plotted observation
 
-**Automatically checked · Supported practice**
+**Supported practice**
 
 Which coordinate pair represents original observation 7?
 
@@ -2286,19 +2500,32 @@ C. $(195,3625)$
 
 D. $(3625,181)$
 
-**Hint 1:** Identify the two measurements belonging to original ID 7.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Flipper length is the horizontal coordinate and body mass is the vertical coordinate.
+Identify the two measurements belonging to original ID 7.
 
-**Answer:** B.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Flipper length is the horizontal coordinate and body mass is the vertical coordinate.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+B.
 
 $$
 (x_7,y_7)=(181,3625)
 $$
 
-#### L4.6-B — Compare graphical positions
+</details>
 
-**Automatically checked**
+#### L4.6-B — Compare graphical positions
 
 Original observation 2 has the coordinate pair $(186,3800)$.
 
@@ -2314,27 +2541,53 @@ C. To the right and below.
 
 D. Directly below, with the same horizontal coordinate.
 
-**Hint 1:** Compare the two flipper lengths.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Compare the two body masses separately.
+Compare the two flipper lengths.
 
-**Answer:** C.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Compare the two body masses separately.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+C.
 
 Observation 5 has a larger horizontal coordinate but a smaller vertical coordinate.
 
+</details>
+
 #### L4.6-C — Apply the function requirement
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 Consider the actual recorded measurements of original observations 1 and 7.
 
 Explain why they prevent recorded body mass from being described by one exact function of flipper length alone across all these observations.
 
-**Hint 1:** Compare their recorded flipper lengths.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Compare their body masses and recall the requirement for a function.
+Compare their recorded flipper lengths.
 
-**Full solution:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Compare their body masses and recall the requirement for a function.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 Both observations have recorded flipper length 181 millimetres.
 
@@ -2348,12 +2601,17 @@ Consequently, a single function of flipper length alone cannot reproduce both of
 
 The observations themselves need not be incorrect.
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I identified the shared flipper length.
 - I identified the two different recorded masses.
 - I applied the function definition correctly.
 - I distinguished the validity of the observations from the limitations of an exact function.
+
+</details>
 
 ---
 
@@ -2454,17 +2712,9 @@ Does that mean they must have the same model output?
 
 Does it also mean that they must have the same observed mass?
 
-> **Interaction I4.5: One observation, two mass values**
->
-> Objective: Distinguish $y_i$ from $f(x_i)$ and recognise that a function returns the same model estimate for equal inputs even when observed measurements differ.
->
-> What the learner sees and does: Display the rounded model $f(x)=50x-5800$, a linked observation table and a scatter plot containing the seven genuine plottable observations from the supplied eight-record collection. Use horizontal values from 175 to 200 mm with tick intervals of 5 mm and vertical values from 2800 to 5000 g with tick intervals of 200 g. Display the mathematical model line separately from the observation markers using distinct shapes, line styles and labels. Initially select original observation 8 and show its recorded flipper length and body mass while withholding its calculated estimate. Require the learner to predict $f(x_8)$ before revealing the substitution, model point and comparison with $y_8$. Provide an original-ID selector containing values 1 through 8 and paired comparison presets for original observations 1 and 7, and original observations 3 and 8. When two selected observations share the same recorded flipper length, reveal their distinct observed points and one shared model location after prediction. Update a table containing original ID, recorded flipper length, recorded body mass and model estimate. Allow the learner to sort the display without changing the selected original record or its calculated estimate. Selecting observation 4 must display that the model cannot be evaluated numerically using its unavailable flipper length.
->
-> Prediction asked first: Will $f(x_8)$ equal $y_8$? Will $f(x_3)$ equal $f(x_8)$, even though $y_3$ and $y_8$ differ? What will happen if the selected observation has no recorded flipper length?
->
-> Feedback for right and wrong answers, naming the misconception a wrong answer suggests: The model gives $f(x_8)=3950$ g, while $y_8=4675$ g. Original observations 3 and 8 receive the same model estimate of 3950 g because both inputs are 195 mm; their observed masses remain different. Reporting the recorded mass as the function's output, or replacing the recorded mass with the estimate, reveals M4.8. Expecting different model outputs for equal inputs reveals confusion about the function definition. Substituting zero for the unavailable flipper length of observation 4 reveals M4.4. Renumbering a selected observation when the table order changes reveals M4.6.
->
-> Accessible alternative (no dragging or pointing needed): Provide an original-ID selector, prediction fields, accessible comparison tables and complete textual calculations. For paired comparisons, report both original IDs, their input values, their observed masses and their calculated estimates. Describe whether each estimate is above, below or equal to its corresponding observation without relying on colour or graphical position.
+<Interactive lesson="4" name="I4.5" />
+
+<Gate label="the calculation">
 
 ### Evaluate the model for one observation
 
@@ -2519,6 +2769,8 @@ The model underestimates the recorded mass by 725 grams.
 We have calculated the model output correctly.
 
 But the model does not reproduce this particular observation exactly.
+
+</Gate>
 
 ### Same input, same model output
 
@@ -2748,7 +3000,7 @@ The other is the model's estimate calculated from its recorded flipper length.
 
 #### L4.7-A — Interpret model notation
 
-**Automatically checked · Supported practice**
+**Supported practice**
 
 What does the expression
 
@@ -2766,15 +3018,28 @@ C. The model estimate obtained using original observation 6's recorded flipper l
 
 D. The sixth power of a flipper-length measurement.
 
-**Hint 1:** The subscript identifies the observation.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** The surrounding function notation tells us to evaluate the model at that observation's recorded flipper length.
+The subscript identifies the observation.
 
-**Answer:** C.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+The surrounding function notation tells us to evaluate the model at that observation's recorded flipper length.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+C.
+
+</details>
 
 #### L4.7-B — Calculate a model estimate
-
-**Automatically checked**
 
 Original observation 5 has:
 
@@ -2790,11 +3055,22 @@ Calculate $f(x_5)$ using our rounded penguin model.
 
 Then determine whether the estimate is above or below $y_5$.
 
-**Hint 1:** Use the recorded flipper length as the model's input.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Multiply 193 by 50, subtract 5800 and compare the result with 3450.
+Use the recorded flipper length as the model's input.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Multiply 193 by 50, subtract 5800 and compare the result with 3450.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 $$
 \begin{aligned}
@@ -2814,9 +3090,11 @@ $$
 
 The model overestimates the observed mass by 400 grams.
 
+</details>
+
 #### L4.7-C — Explain a shared estimate
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 A constructed dataset contains two observations:
 
@@ -2835,11 +3113,22 @@ Calculate both model estimates.
 
 Explain how the two estimates can be equal while the observed outputs differ.
 
-**Hint 1:** Both observations have the same numerical input.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Evaluate the same model at input seven and compare its result with the two recorded outputs.
+Both observations have the same numerical input.
 
-**Full solution:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Evaluate the same model at input seven and compare its result with the two recorded outputs.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 Both observations have input seven.
 
@@ -2876,12 +3165,17 @@ The observed outputs come from separate original records and need not be equal.
 
 The model overestimates the first observed output by four units and underestimates the second by four units.
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I calculated both model estimates.
 - I recognised that equal inputs give equal outputs for the same function.
 - I preserved both original observed values.
 - I explained the distinction between observations and model estimates.
+
+</details>
 
 ---
 
@@ -3114,8 +3408,6 @@ For paper-based questions, complete your own solution before comparing it with t
 
 ### P1 — Interpret indexed notation
 
-**Automatically checked**
-
 A constructed collection contains recorded lengths.
 
 Let $d_i$ represent the recorded length of observation $i$, measured in centimetres.
@@ -3128,20 +3420,29 @@ $$
 
 identify the observation index and recorded measurement value.
 
-**Hint 1:** Separate the subscript from the number on the right of the equals sign.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** The subscript identifies the record, not the length.
+Separate the subscript from the number on the right of the equals sign.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+The subscript identifies the record, not the length.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 - Observation index: 9.
 - Recorded length: 24.6 centimetres.
 
-Decimal tolerance for the measurement: $\pm 0.000001$ cm.
+</details>
 
 ### P2 — Distinguish a subscript from a power
-
-**Automatically checked**
 
 In a constructed collection:
 
@@ -3157,11 +3458,22 @@ Evaluate:
 2. $x^2$
 3. $(x_5)^2$
 
-**Hint 1:** Locate indexed values before applying any operations.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Square six for the second expression and eleven for the third expression.
+Locate indexed values before applying any operations.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Square six for the second expression and eleven for the third expression.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 $$
 x_5=11
@@ -3175,9 +3487,9 @@ $$
 (x_5)^2=11^2=121
 $$
 
-### P3 — Identify a matched pair
+</details>
 
-**Automatically checked**
+### P3 — Identify a matched pair
 
 A constructed table contains:
 
@@ -3197,19 +3509,34 @@ C. $(x_3,y_3)$
 
 D. $(x_1,y_2)$
 
-**Hint 1:** Both values must belong to the same observation.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Both subscripts must identify original observation 3.
+Both values must belong to the same observation.
 
-**Answer:** C.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Both subscripts must identify original observation 3.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+C.
 
 $$
 (x_3,y_3)=(23,61)
 $$
 
+</details>
+
 ### P4 — Preserve a complete record when sorting
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 A constructed monitoring collection contains:
 
@@ -3223,11 +3550,22 @@ Sort the records by ascending temperature.
 
 Construct a table containing the new position, original ID, temperature and energy use.
 
-**Hint 1:** Arrange the temperature values from smallest to largest.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Move each complete record together with its original ID and energy-use value.
+Arrange the temperature values from smallest to largest.
 
-**Full solution:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Move each complete record together with its original ID and energy-use value.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 | Current position | Original ID | Temperature (°C) | Energy use (kWh) |
 |---:|---:|---:|---:|
@@ -3241,16 +3579,19 @@ Each temperature remains paired with its original energy-use measurement.
 
 Only the display order changes.
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I sorted the temperature values correctly.
 - I moved complete records.
 - I retained the original IDs.
 - I labelled current positions separately.
 
-### P5 — Distinguish complete and original observations
+</details>
 
-**Automatically checked**
+### P5 — Distinguish complete and original observations
 
 A constructed collection contains 156 original observations.
 
@@ -3258,11 +3599,22 @@ Twelve records lack at least one required measurement.
 
 How many observations have all the required measurements available?
 
-**Hint 1:** The incomplete records are already included in the original total.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Subtract twelve from 156.
+The incomplete records are already included in the original total.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Subtract twelve from 156.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 $$
 156-12=144
@@ -3270,9 +3622,9 @@ $$
 
 The complete-record count is 144.
 
-### P6 — Identify available coordinate pairs
+</details>
 
-**Automatically checked**
+### P6 — Identify available coordinate pairs
 
 A constructed dataset contains:
 
@@ -3285,11 +3637,24 @@ A constructed dataset contains:
 
 Select the original IDs that can be plotted using their recorded numerical coordinate pairs.
 
-**Hint 1:** Both coordinates must be available.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** The recorded zero in observation 2 is a valid numerical value.
+Both coordinates must be available.
 
-**Answer:** Original IDs 2 and 3.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+The recorded zero in observation 2 is a valid numerical value.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+Original IDs 2 and 3.
 
 Their pairs are:
 
@@ -3303,9 +3668,11 @@ $$
 (22,39)
 $$
 
+</details>
+
 ### P7 — Explain equal inputs and different observations
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 A constructed collection contains these measurements of three different machines:
 
@@ -3317,11 +3684,22 @@ A constructed collection contains these measurements of three different machines
 
 Explain whether these observations can all belong to the graph of one exact function assigning recorded temperature to operating time alone.
 
-**Hint 1:** Identify any repeated operating-time values.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Compare the recorded temperatures associated with eight hours.
+Identify any repeated operating-time values.
 
-**Full solution:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Compare the recorded temperatures associated with eight hours.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 Original observations 1 and 2 both have an operating time of eight hours.
 
@@ -3335,16 +3713,19 @@ Different machines may have different temperatures after operating for the same 
 
 The existence of different outputs does not establish that either observation is incorrect.
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I identified the repeated input.
 - I identified the differing observed outputs.
 - I applied the function requirement.
 - I distinguished recorded data from an exact mathematical rule.
 
-### P8 — Read a scatter point and recover its source
+</details>
 
-**Automatically checked**
+### P8 — Read a scatter point and recover its source
 
 A constructed table contains:
 
@@ -3362,15 +3743,28 @@ $$
 (38,9)
 $$
 
-**Hint 1:** Match the first coordinate to distance.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Check that the duration belongs to the same record.
+Match the first coordinate to distance.
 
-**Answer:** Original observation 3.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Check that the duration belongs to the same record.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+Original observation 3.
+
+</details>
 
 ### P9 — Calculate an indexed model output
-
-**Automatically checked**
 
 A constructed model is:
 
@@ -3392,11 +3786,22 @@ Calculate $f(x_4)$.
 
 Determine whether the estimate is above or below the observed output, and by how much.
 
-**Hint 1:** Substitute thirteen into the model.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Compare the calculated output with 44.
+Substitute thirteen into the model.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Compare the calculated output with 44.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 $$
 \begin{aligned}
@@ -3412,11 +3817,11 @@ $$
 44-39.5=4.5
 $$
 
-Decimal tolerance for each numerical answer: $\pm 0.000001$.
+</details>
 
 ### P10 — Recognise an unavailable model input
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 A constructed model estimates energy use from temperature.
 
@@ -3424,11 +3829,22 @@ A particular original record contains a recorded energy-use value but no recorde
 
 Explain whether we can calculate the model estimate for that record directly from its available measurements.
 
-**Hint 1:** Identify the input required by the model.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Distinguish an unavailable input from a recorded input of zero.
+Identify the input required by the model.
 
-**Full solution:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Distinguish an unavailable input from a recorded input of zero.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 The model requires a numerical temperature value as its input.
 
@@ -3442,16 +3858,19 @@ Replacing the missing temperature with zero would introduce an artificial input 
 
 A separate, justified method would be required to estimate an unavailable input.
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I identified the model's required input.
 - I recognised that the input is missing.
 - I did not substitute zero without justification.
 - I distinguished the available observed output from the unavailable model input.
 
-### P11 — Distinguish the model point from the observed point
+</details>
 
-**Automatically checked**
+### P11 — Distinguish the model point from the observed point
 
 A constructed observation has:
 
@@ -3474,11 +3893,22 @@ Calculate the two coordinate pairs:
 1. The observed point.
 2. The model point.
 
-**Hint 1:** The observed point uses the original recorded output.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** The model point uses the same input but replaces the vertical coordinate with the calculated model estimate.
+The observed point uses the original recorded output.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+The model point uses the same input but replaces the vertical coordinate with the calculated model estimate.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 The observed point is:
 
@@ -3503,6 +3933,8 @@ $$
 $$
 
 The two points share their horizontal coordinate but have different vertical coordinates.
+
+</details>
 
 ---
 
@@ -3551,17 +3983,28 @@ Your task is to preserve the recorded values, prepare a scatter plot, organise t
 
 ### Task A — Define the indexed variables
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 Introduce indexed notation for recorded operating temperature and recorded energy use.
 
 State the total number of original observations and explain what the index identifies.
 
-**Hint 1:** Use one variable for temperature and another for energy use.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** A shared subscript should identify measurements from the same original observation.
+Use one variable for temperature and another for energy use.
 
-**Full solution:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+A shared subscript should identify measurements from the same original observation.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 Let:
 
@@ -3586,16 +4029,19 @@ $$
 
 Observation 4 remains part of the original collection even though one measurement is missing.
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I defined both measurement variables.
 - I included their units.
 - I defined the role of the observation index.
 - I counted all original records, including the incomplete record.
 
-### Task B — Recover a recorded pair
+</details>
 
-**Automatically checked**
+### Task B — Recover a recorded pair
 
 Write the numerical pair represented by:
 
@@ -3603,11 +4049,22 @@ $$
 (x_3,y_3)
 $$
 
-**Hint 1:** Both measurements belong to original observation 3.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Read its temperature first and its energy use second.
+Both measurements belong to original observation 3.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Read its temperature first and its energy use second.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 $$
 (x_3,y_3)=(52,43)
@@ -3615,27 +4072,40 @@ $$
 
 This represents 52 degrees Celsius and 43 kilowatt-hours.
 
-### Task C — Identify complete observations
+</details>
 
-**Automatically checked**
+### Task C — Identify complete observations
 
 Which original record cannot be plotted as a genuine temperature/energy-use pair?
 
 How many original records contain both required measurements?
 
-**Hint 1:** A plotted observation requires both coordinates.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** One original record has an unavailable temperature measurement.
+A plotted observation requires both coordinates.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+One original record has an unavailable temperature measurement.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 Original observation 4 cannot be plotted using a genuine numerical coordinate pair.
 
 The original collection contains six records, of which five have both required measurements available.
 
+</details>
+
 ### Task D — Sort the available observations
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 Select the records with both measurements available.
 
@@ -3645,13 +4115,29 @@ When temperatures are equal, place the record with the smaller original ID first
 
 Construct a table showing current position, original ID, temperature and energy use.
 
-**Hint 1:** Exclude original observation 4 from this selected complete-record view.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Arrange the recorded temperatures from smallest to largest.
+Exclude original observation 4 from this selected complete-record view.
 
-**Hint 3:** Move each complete record together with its original identifier.
+</details>
 
-**Full solution:**
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Arrange the recorded temperatures from smallest to largest.
+
+</details>
+
+<details class="reveal">
+<summary>Show hint 3</summary>
+
+Move each complete record together with its original identifier.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 | Current position | Original ID | Temperature (°C) | Energy use (kWh) |
 |---:|---:|---:|---:|
@@ -3673,7 +4159,10 @@ We have not deleted original observation 4 from the source data.
 
 We have excluded it only from this selected complete-record display.
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I selected records with both measurements available.
 - I sorted the temperatures correctly.
@@ -3681,9 +4170,9 @@ We have excluded it only from this selected complete-record display.
 - I preserved all original identifiers.
 - I preserved the measurement pairs.
 
-### Task E — Construct a scatter plot
+</details>
 
-**Automatically checked**
+### Task E — Construct a scatter plot
 
 Plot the genuine temperature/energy-use pairs.
 
@@ -3696,11 +4185,22 @@ Each point should retain its original observation ID.
 
 Enter the coordinate pairs and original IDs instead if you prefer not to place points directly on the graph.
 
-**Hint 1:** Use temperature as the horizontal coordinate and energy use as the vertical coordinate.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Include only records with both numerical coordinates available.
+Use temperature as the horizontal coordinate and energy use as the vertical coordinate.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Include only records with both numerical coordinates available.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 | Original ID | Coordinate pair |
 |---:|---|
@@ -3718,9 +4218,11 @@ Original observation 4 is not plotted because its horizontal coordinate is unava
 
 The points should remain separate rather than being connected as though intermediate observations were recorded.
 
+</details>
+
 ### Task F — Investigate the repeated temperature
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 Original observations 1 and 5 have the same recorded temperature.
 
@@ -3728,11 +4230,22 @@ Explain what happens to their points on the scatter plot.
 
 Can one exact function of temperature alone reproduce both observed energy-use values?
 
-**Hint 1:** Compare their horizontal coordinates.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Compare their vertical coordinates and recall the function definition.
+Compare their horizontal coordinates.
 
-**Full solution:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Compare their vertical coordinates and recall the function definition.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 The two observations have coordinate pairs:
 
@@ -3756,16 +4269,19 @@ The observations may still be valid.
 
 Other circumstances not represented by temperature alone may affect energy use, but the supplied data do not establish which circumstances caused the difference.
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I identified the shared temperature.
 - I described the two graphical positions.
 - I applied the function requirement.
 - I avoided claiming an unverified cause for the different energy-use values.
 
-### Task G — Calculate model estimates
+</details>
 
-**Automatically checked**
+### Task G — Calculate model estimates
 
 Use the constructed model:
 
@@ -3786,13 +4302,29 @@ Complete the following table.
 | 5 | 46 | 37 | ? |
 | 6 | 34 | 20 | ? |
 
-**Hint 1:** Evaluate the same model using each available recorded temperature.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Multiply each available temperature by 0.75 and subtract four.
+Evaluate the same model using each available recorded temperature.
 
-**Hint 3:** Observations 1 and 5 share an input, while observation 4 has no numerical input available.
+</details>
 
-**Answer:**
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Multiply each available temperature by 0.75 and subtract four.
+
+</details>
+
+<details class="reveal">
+<summary>Show hint 3</summary>
+
+Observations 1 and 5 share an input, while observation 4 has no numerical input available.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 | Original ID | $x_i$ (°C) | $y_i$ (kWh) | $f(x_i)$ (kWh) |
 |---:|---:|---:|---:|
@@ -3817,21 +4349,30 @@ Original observations 1 and 5 receive equal estimates because they have equal in
 
 Original observation 4 receives no numerical estimate from this model evaluation because its temperature is missing.
 
-Decimal tolerance for each calculated estimate: $\pm 0.000001$ kWh.
+</details>
 
 ### Task H — Compare an estimate with its observation
-
-**Automatically checked**
 
 For original observation 3, determine whether the model overestimates or underestimates recorded energy use.
 
 Calculate the amount of the difference.
 
-**Hint 1:** Compare $f(x_3)$ with $y_3$.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** The estimated energy use is 35 kilowatt-hours, while the recorded energy use is 43 kilowatt-hours.
+Compare $f(x_3)$ with $y_3$.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+The estimated energy use is 35 kilowatt-hours, while the recorded energy use is 43 kilowatt-hours.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 $$
 f(x_3)=35
@@ -3851,9 +4392,11 @@ $$
 
 The estimate is eight kilowatt-hours below the observation.
 
+</details>
+
 ### Task I — Identify what the calculations do not establish
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 A colleague notices that several model estimates differ from the recorded energy-use measurements.
 
@@ -3861,11 +4404,22 @@ They suggest replacing the observed values with the model estimates to make the 
 
 Explain why this is not an appropriate way to prepare the data.
 
-**Hint 1:** Identify the different sources of $y_i$ and $f(x_i)$.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Consider what information would be lost if the original observed values were overwritten.
+Identify the different sources of $y_i$ and $f(x_i)$.
 
-**Full solution:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Consider what information would be lost if the original observed values were overwritten.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 The values $y_i$ are the original recorded energy-use measurements.
 
@@ -3881,12 +4435,17 @@ We should preserve the original observations and store the calculated estimates 
 
 Further analysis would be needed to determine whether this proposed model is useful for equipment monitoring.
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I distinguished the sources of observed and estimated values.
 - I explained why their differences contain information.
 - I recognised the problem with overwriting observations.
 - I did not claim that correct model calculations establish model accuracy.
+
+</details>
 
 ### What this problem teaches
 
@@ -3912,8 +4471,6 @@ These questions are retrieval practice, not a replacement for the independent as
 
 ### E1 — Interpret a subscript and an exponent
 
-**Automatically checked**
-
 In a constructed collection, let:
 
 $$
@@ -3930,15 +4487,28 @@ C. $x_3$ identifies the third recorded value, while $x^3$ raises a numerical val
 
 D. Both necessarily equal 14.
 
-**Hint 1:** Notice whether the small number appears above or below the variable.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** A subscript identifies a position; an exponent specifies a calculation.
+Notice whether the small number appears above or below the variable.
 
-**Answer:** C.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+A subscript identifies a position; an exponent specifies a calculation.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+C.
+
+</details>
 
 ### E2 — Identify the index and value
-
-**Automatically checked**
 
 A constructed collection contains recorded distances.
 
@@ -3952,20 +4522,29 @@ identify the observation index and recorded distance in metres.
 
 Assume $d_i$ represents distance measured in metres.
 
-**Hint 1:** The subscript identifies the position.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** The numerical value on the right of the equals sign is the measurement.
+The subscript identifies the position.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+The numerical value on the right of the equals sign is the measurement.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 - Observation index: 12.
 - Recorded distance: 84.7 metres.
 
-Decimal tolerance for the measurement: $\pm 0.000001$ m.
+</details>
 
 ### E3 — Preserve an observation pair
-
-**Automatically checked**
 
 A constructed table contains:
 
@@ -3985,19 +4564,34 @@ C. $(x_1,y_1)$
 
 D. $(x_3,y_1)$
 
-**Hint 1:** Both subscripts must refer to the same original record.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Locate original observation 1 in both measurement columns.
+Both subscripts must refer to the same original record.
 
-**Answer:** C.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Locate original observation 1 in both measurement columns.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+C.
 
 $$
 (x_1,y_1)=(17,82)
 $$
 
+</details>
+
 ### E4 — Interpret a missing measurement
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 In a constructed dataset, original observation 11 has a recorded body mass but no recorded length.
 
@@ -4005,11 +4599,22 @@ Can we plot its genuine length/body-mass pair by using zero as the length?
 
 Explain your answer.
 
-**Hint 1:** A missing measurement does not establish its numerical value.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Identify what would happen if an artificial zero were introduced into the pair.
+A missing measurement does not establish its numerical value.
 
-**Full solution:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Identify what would happen if an artificial zero were introduced into the pair.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 The recorded body mass is available.
 
@@ -4021,15 +4626,18 @@ The resulting point would therefore not represent a genuine observed length/body
 
 We cannot locate the complete observed point without both measurement values.
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I distinguished a missing measurement from a recorded zero.
 - I recognised that both coordinates are required.
 - I explained why an artificial replacement does not create a genuine observation.
 
-### E5 — Distinguish original and complete observation counts
+</details>
 
-**Automatically checked**
+### E5 — Distinguish original and complete observation counts
 
 A constructed dataset contains 218 original observation records.
 
@@ -4042,11 +4650,22 @@ What are the values of $n$ for:
 
 How many original observations are incomplete with respect to those four measurements?
 
-**Hint 1:** State which collection each count describes.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Subtract the complete-record count from the original-record count.
+State which collection each count describes.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Subtract the complete-record count from the original-record count.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 For the original collection:
 
@@ -4066,9 +4685,9 @@ $$
 218-211=7
 $$
 
-### E6 — Preserve an original identifier
+</details>
 
-**Automatically checked**
+### E6 — Preserve an original identifier
 
 After sorting a table, the record with original observation ID 19 appears in current position 4.
 
@@ -4080,15 +4699,30 @@ B. Its measurements must be replaced with those originally recorded in position 
 
 C. Its original ID remains nineteen, while its current position is four.
 
-**Hint 1:** Sorting changes the display order.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** An original identifier remains attached to its record.
+Sorting changes the display order.
 
-**Answer:** C.
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+An original identifier remains attached to its record.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
+
+C.
+
+</details>
 
 ### E7 — Recognise observations that are not an exact function
 
-**Paper · Self-marked**
+**On paper, then check yourself**
 
 Consider the actual measurements of original penguin observations 3 and 8.
 
@@ -4100,11 +4734,22 @@ Explain why their observed points have the same horizontal coordinate but do not
 
 Explain whether one exact function of flipper length alone can reproduce both recorded masses.
 
-**Hint 1:** Compare the horizontal and vertical coordinates separately.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Recall the requirement that one allowed input has exactly one function output.
+Compare the horizontal and vertical coordinates separately.
 
-**Full solution:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Recall the requirement that one allowed input has exactly one function output.
+
+</details>
+
+<details class="reveal">
+<summary>Show full solution</summary>
 
 The two coordinate pairs are:
 
@@ -4124,16 +4769,19 @@ A single function of flipper length alone cannot return both recorded masses for
 
 The observations can both be valid even though one exact function cannot reproduce them simultaneously.
 
-**Self-marking checklist:**
+</details>
+
+<details class="reveal">
+<summary>Show check your work</summary>
 
 - I identified the shared horizontal coordinate.
 - I identified the differing vertical coordinates.
 - I applied the function definition.
 - I recognised that the observations need not be incorrect.
 
-### E8 — Distinguish an observation from a model estimate
+</details>
 
-**Automatically checked**
+### E8 — Distinguish an observation from a model estimate
 
 A constructed model is:
 
@@ -4159,11 +4807,22 @@ B. The model estimate and recorded output describe different quantities and shou
 
 C. The model calculation must be incorrect whenever it differs from the recorded output.
 
-**Hint 1:** Substitute the recorded input into the mathematical rule.
+<details class="reveal">
+<summary>Show hint 1</summary>
 
-**Hint 2:** Compare the calculated value with the separately recorded output.
+Substitute the recorded input into the mathematical rule.
 
-**Answer:**
+</details>
+
+<details class="reveal">
+<summary>Show hint 2</summary>
+
+Compare the calculated value with the separately recorded output.
+
+</details>
+
+<details class="reveal">
+<summary>Show answer</summary>
 
 $$
 \begin{aligned}
@@ -4178,6 +4837,8 @@ The model estimate is 53.
 The observed output remains 57.
 
 The correct interpretation is B.
+
+</details>
 
 ---
 

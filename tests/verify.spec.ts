@@ -48,7 +48,7 @@ test("an output file that differs from what Python prints fails, and both are sh
   const copy = await setUp(testInfo.outputPath("copy"));
   await writeFile(copy.path("src/snippets/add-vectors.txt"), "[4, 4]\n");
   // The page shows the same wrong output, so that only Python can tell.
-  await copy.change("dist/index.html", (text) =>
+  await copy.change("dist/technical-test/index.html", (text) =>
     text.replace("<samp>[4, 3]", "<samp>[4, 4]").replace("[0,&quot;[4, 3]", "[0,&quot;[4, 4]"),
   );
   const result = await copy.verify(["--no-build"]);
@@ -75,7 +75,7 @@ test("every problem is listed in one run", async ({}, testInfo) => {
   await writeFile(copy.path("src/snippets/add-vectors.txt"), "[4, 4]\n");
   await writeFile(copy.path("src/snippets/orphan.txt"), "text\n");
   await copy.change("docs/table-of-contents.md", (text) => text.replace("- **Needs:**", "- **Neds:**"));
-  await copy.change("dist/index.html", (text) => text.replace("</main>", "<pre>stray text</pre></main>"));
+  await copy.change("dist/technical-test/index.html", (text) => text.replace("</main>", "<pre>stray text</pre></main>"));
   const result = await copy.verify(["--no-build"]);
   expect(result.output).toContain("[4, 4]");
   expect(result.output).toContain("orphan");
@@ -86,7 +86,7 @@ test("every problem is listed in one run", async ({}, testInfo) => {
 
 test("a displayed output that differs from its file fails", async ({}, testInfo) => {
   const copy = await setUp(testInfo.outputPath("copy"));
-  await copy.change("dist/index.html", (text) => text.replace("<samp>[4, 3]", "<samp>[4, 5]"));
+  await copy.change("dist/technical-test/index.html", (text) => text.replace("<samp>[4, 3]", "<samp>[4, 5]"));
   const result = await copy.verify(["--no-build"]);
   expect(result.output).toContain("index.html");
   expect(result.output).toContain("[4, 5]");
@@ -99,7 +99,7 @@ for (const [where, edit] of [
 ] as const) {
   test(`an output inside ${where} fails`, async ({}, testInfo) => {
     const copy = await setUp(testInfo.outputPath("copy"));
-    await copy.change("dist/index.html", edit);
+    await copy.change("dist/technical-test/index.html", edit);
     const result = await copy.verify(["--no-build"]);
     expect(result.output).toContain("no source");
     expect(result.passed).toBe(false);
@@ -108,7 +108,7 @@ for (const [where, edit] of [
 
 test("a displayed program that differs from its file fails", async ({}, testInfo) => {
   const copy = await setUp(testInfo.outputPath("copy"));
-  await copy.change("dist/index.html", (text) => text.replace("u = [3, 1]\nv", "u = [3, 9]\nv"));
+  await copy.change("dist/technical-test/index.html", (text) => text.replace("u = [3, 1]\nv", "u = [3, 9]\nv"));
   const result = await copy.verify(["--no-build"]);
   expect(result.output).toContain("u = [3, 9]");
   expect(result.passed).toBe(false);
@@ -116,7 +116,7 @@ test("a displayed program that differs from its file fails", async ({}, testInfo
 
 test("an output in the data of the island that differs from its file fails", async ({}, testInfo) => {
   const copy = await setUp(testInfo.outputPath("copy"));
-  await copy.change("dist/index.html", (text) => text.replace("&quot;output&quot;:[0,&quot;[4, 3]", "&quot;output&quot;:[0,&quot;[9, 9]"));
+  await copy.change("dist/technical-test/index.html", (text) => text.replace("&quot;output&quot;:[0,&quot;[4, 3]", "&quot;output&quot;:[0,&quot;[9, 9]"));
   const result = await copy.verify(["--no-build"]);
   expect(result.output).toContain("[9, 9]");
   expect(result.passed).toBe(false);
@@ -245,7 +245,7 @@ test("a notebook that differs from its program fails", async ({}, testInfo) => {
 test("a notebook that is not JSON is listed, and the other checks still run", async ({}, testInfo) => {
   const copy = await setUp(testInfo.outputPath("copy"));
   await writeFile(copy.path("notebooks/add-vectors.ipynb"), "{");
-  await copy.change("dist/index.html", (text) => text.replace("/blob/main/", "/blob/dev/"));
+  await copy.change("dist/technical-test/index.html", (text) => text.replace("/blob/main/", "/blob/dev/"));
   const result = await copy.verify(["--no-build"]);
   expect(result.output).toContain("add-vectors: the notebook cannot be read");
   expect(result.output).toContain("a link to Colab that is not exactly");
@@ -290,7 +290,7 @@ test("a program that runs as a file but not in a notebook fails", async ({}, tes
 
 test("a page that links to a notebook that does not exist fails", async ({}, testInfo) => {
   const copy = await setUp(testInfo.outputPath("copy"));
-  await copy.change("dist/index.html", (text) => text.replace("notebooks/add-vectors.ipynb", "notebooks/ghost.ipynb"));
+  await copy.change("dist/technical-test/index.html", (text) => text.replace("notebooks/add-vectors.ipynb", "notebooks/ghost.ipynb"));
   const result = await copy.verify(["--no-build"]);
   expect(result.output).toContain("a link to Colab that is not exactly");
   expect(result.output).toContain("ghost.ipynb");
@@ -312,7 +312,7 @@ for (const [what, edit] of [
 ] as const) {
   test(`a page that links to Colab ${what} fails`, async ({}, testInfo) => {
     const copy = await setUp(testInfo.outputPath("copy"));
-    await copy.change("dist/index.html", (text) => text.replace(/(<a href=")(https:\/\/colab[^"]*)/, (_, tag, url) => tag + edit(url)));
+    await copy.change("dist/technical-test/index.html", (text) => text.replace(/(<a href=")(https:\/\/colab[^"]*)/, (_, tag, url) => tag + edit(url)));
     const result = await copy.verify(["--no-build"]);
     expect(result.output).toContain("a link to Colab that is not exactly");
     expect(result.passed).toBe(false);

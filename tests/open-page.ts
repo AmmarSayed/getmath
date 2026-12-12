@@ -6,4 +6,6 @@ export async function openPage(page: Page, path = "", hasScript = true) {
   if (!hasScript) return;
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   await expect(page.locator("astro-island[ssr]")).toHaveCount(0);
+  // The interactions of a lesson replace the note that they need JavaScript once they start.
+  await expect(page.locator(".w .w-off")).toHaveCount(0);
 }

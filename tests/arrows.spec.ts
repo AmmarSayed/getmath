@@ -68,7 +68,7 @@ async function expectViews(page: Page, a: Pair, b: Pair, sum?: Pair) {
   expect(await columns(page)).toEqual([a.map(minus), b.map(minus), ...result]);
 }
 
-test.beforeEach(({ page, javaScriptEnabled }) => openPage(page, "", javaScriptEnabled));
+test.beforeEach(({ page, javaScriptEnabled }) => openPage(page, "technical-test/", javaScriptEnabled));
 
 test("the sum is hidden everywhere until a prediction is submitted", async ({ page }) => {
   await expectViews(page, [3, 2], [-1, 2]);
@@ -919,7 +919,7 @@ async function expectStillFigure(page: Page) {
 
 test("the link to the still figure does not flash while the page loads", async ({ page }) => {
   await page.route("**/*.js", (route) => route.abort());
-  await page.goto("./");
+  await page.goto("./technical-test/");
   await expect(page.getByText("The controls are not working.")).toBeHidden();
 });
 
@@ -934,7 +934,7 @@ test.describe("without JavaScript", () => {
 
 test("if the scripts fail to load, a link leads to the still figure", async ({ page }) => {
   await page.route("**/*.js", (route) => route.abort());
-  await page.goto("./");
+  await page.goto("./technical-test/");
   await expect(still(page)).toBeHidden();
   await expect(reset(page)).toBeDisabled();
   await page.getByRole("link", { name: "See a still figure" }).click({ timeout: 10_000 });

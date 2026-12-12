@@ -122,3 +122,93 @@ table {
   outline: 3px solid;
   outline-offset: 2px;
 }
+
+/* The header, and the contents: below the page on a small screen, beside it on a wide one. */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+}
+
+header .status {
+  flex-basis: 100%;
+  margin: 0.25rem 0 0;
+}
+
+.contents {
+  margin: 2rem 0 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid;
+}
+
+.contents-title {
+  margin: 0 0 0.5rem;
+  font-weight: bold;
+}
+
+.contents ul,
+.contents ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.contents li {
+  margin: 0.35rem 0;
+}
+
+.contents [aria-current="page"] {
+  font-weight: bold;
+}
+
+.chapter {
+  display: block;
+  margin-top: 0.75rem;
+  font-weight: bold;
+}
+
+.turn {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2.5rem 0 1rem;
+}
+
+.turn a[rel="next"] {
+  margin-left: auto;
+  text-align: end;
+}
+
+@media (min-width: 64rem) {
+  body {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 40rem);
+    column-gap: 3rem;
+    max-width: 58rem;
+  }
+
+  header,
+  footer {
+    grid-column: 1 / -1;
+  }
+
+  main {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .contents {
+    grid-column: 1;
+    grid-row: 2;
+    position: sticky;
+    top: 1rem;
+    align-self: start;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 1rem;
+  }
+}

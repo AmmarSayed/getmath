@@ -1,0 +1,14 @@
+---
+interface Props {
+  /** The lesson whose `lessonN.js` holds the interaction. */
+  lesson: string;
+  /** The interaction's name in that file. */
+  name: string;
+}
+
+const { lesson, name } = Astro.props;
+---
+
+<div class="w" data-lesson={lesson} data-w={name}>
+  <p class="w-off">This activity needs JavaScript. The text around it explains the same idea.</p>
+</div>

@@ -2,7 +2,7 @@
 
 An open, interactive book on the mathematics behind machine learning. `CHARTER.md` says what it is for and how it is made.
 
-**Status: unfinished.** There are no lessons yet. The repository holds the plan and a technical proof of concept. Its sample page is labelled "technical test, not a lesson" and is not approved instruction.
+**Status: unfinished.** Chapter 1 is published at <https://ammarsayed.github.io/getmath/>, labelled "AI-reviewed, not expert-reviewed; tested by the owner". The technical proof of concept's sample page is at `/technical-test/`, outside the contents.
 
 ## Working on it
 
@@ -38,7 +38,9 @@ The status sets the label that readers see. The allowed statuses are in `src/sta
 
 A formula is LaTeX between dollar signs: `$3 + 4 = 7$` inside a sentence, or between `$$` lines on its own line. KaTeX draws it during the build, and a formula that it cannot draw, or that has a link, an image or HTML, fails the build. A dollar sign that is not a formula is written `\$`. Inside a formula on its own line, a line that holds only `=` is read as a Markdown heading underline and breaks the page, so put the `=` at the start of the next line instead.
 
-An interaction is a Svelte component, such as `src/arrows/AddArrows.svelte`. One plain module holds the mathematical state and its arithmetic, and the drawing, numbers, words and formula are calculated from that. In the component, the element with the class `interaction` is replaced, without JavaScript, by the still figure with the class `still`.
+The interactions of chapter 1 are in `src/interactives/`: `<Interactive lesson="1" name="I1.1" />` places one from `lesson1.js`, which loads only on that lesson's page, and `<Gate label="the explanation">` holds an explanation behind a prediction button. Without JavaScript, the explanation is shown and the interaction is replaced by a note. Hints and answers are `<details class="reveal">`.
+
+An interaction can also be a Svelte component, such as `src/arrows/AddArrows.svelte`. One plain module holds the mathematical state and its arithmetic, and the drawing, numbers, words and formula are calculated from that. In the component, the element with the class `interaction` is replaced, without JavaScript, by the still figure with the class `still`.
 
 A Python example is two files in `src/snippets/`, `name.py` with the program and `name.txt` with exactly what it prints, and `<Example name="name" />` in the page, after `import Example from "../../snippets/Example.astro";`. The page shows both files as they are, and `pnpm verify` runs the program and fails if its output differs from the `.txt`. To change an example, change the files and run `pnpm verify`. Nothing runs on the site: Run only reveals the expected output. The example also links to a Colab notebook, `notebooks/name.ipynb`, which `uv run --locked scripts/make_notebook.py` makes from the same two files; commit the result, and `pnpm verify` fails if it differs. A code block (`<pre>`) or output (`<samp>`) written by hand in a page has no source, so `pnpm verify` fails on it. It cannot recognise an output that is written in a sentence or drawn in another way, so outputs are shown only with `<Example>`.
 

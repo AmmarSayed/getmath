@@ -1,0 +1,28 @@
+---
+import { getCollection } from "astro:content";
+import { chapters } from "../chapters";
+
+const base = import.meta.env.BASE_URL;
+const pages = await getCollection("pages");
+---
+
+{
+  chapters.map((chapter) => (
+    <section class="chapter-list" aria-labelledby={`chapter-${chapter.number}`}>
+      <h2 id={`chapter-${chapter.number}`}>
+        Chapter {chapter.number}: {chapter.title}
+      </h2>
+      <ol>
+        {pages
+          .filter((page) => page.id.startsWith(`${chapter.id}/`))
+          .sort((a, b) => a.id.localeCompare(b.id))
+          .map((page) => (
+            <li>
+              <a href={`${base}${page.id}/`}>{page.data.title}</a>
+              <p>{page.data.description}</p>
+            </li>
+          ))}
+      </ol>
+    </section>
+  ))
+}

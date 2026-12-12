@@ -115,7 +115,7 @@ test.describe("formulas without JavaScript", () => {
   const written = "main > :is(p, .formula)";
 
   test("are reachable as mathematics, and drawn once", async ({ page }) => {
-    await page.goto("./");
+    await page.goto("./technical-test/");
     // The accessible form is MathML. The drawn form is hidden from assistive technology.
     const formulas = page.locator(written).getByRole("math");
     const count = await page.locator(written).locator(".katex").count();
@@ -135,7 +135,7 @@ test.describe("formulas without JavaScript", () => {
     page.on("request", (sent) => {
       if (sent.resourceType() === "font") fonts.push(sent.url());
     });
-    await page.goto("./");
+    await page.goto("./technical-test/");
     await expect(page.locator(".katex").first()).toHaveCSS("font-family", /KaTeX_Main/);
     await expect.poll(() => fonts.join()).toContain(`${baseURL}_astro/KaTeX_Main-Regular`);
   });
@@ -190,7 +190,7 @@ for (const forcedColors of ["none", "active"] as const) {
     test(`text and formulas are visible in ${look}`, async ({ page, browserName }) => {
       test.skip(forcedColors === "active" && browserName === "webkit", "Playwright's WebKit has no forced colours");
       await page.emulateMedia({ colorScheme, forcedColors });
-      await openPage(page);
+      await openPage(page, "technical-test/");
       const emulated = await page.evaluate(
         (queries) => queries.map((query) => matchMedia(query).matches),
         [`(forced-colors: ${forcedColors})`, `(prefers-color-scheme: ${colorScheme})`],
@@ -221,6 +221,11 @@ for (const width of [320, 390, 1280]) {
   for (const path of pages) {
     test(`page /${path} loses nothing and scrolls only wide formulas and code at ${width} px`, async ({ page }) => {
       await openPage(page, path);
+      // Hints, answers and the explanations that wait for a prediction are measured open, as a reader who opens them sees them.
+      await page.evaluate(() => {
+        for (const details of document.querySelectorAll("details")) details.open = true;
+        for (const button of document.querySelectorAll<HTMLButtonElement>(".gatebtn")) button.click();
+      });
       const content = () => page.evaluate(() => document.body.innerText.replace(/\s+/g, ""));
       const wideContent = await content();
       await page.setViewportSize({ width, height: 800 });
@@ -291,7 +296,7 @@ for (const width of [320, 390, 1280]) {
 
 test("a wide formula can be scrolled with the keyboard", async ({ page, browserName }) => {
   await page.setViewportSize({ width: 320, height: 800 });
-  await page.goto("./");
+  await page.goto("./technical-test/");
   const formula = page.locator("main > .formula").last();
   for (let i = 0; i < 10 && !(await formula.evaluate((element) => element === document.activeElement)); i++) {
     await page.keyboard.press("Tab");
