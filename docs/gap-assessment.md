@@ -251,3 +251,30 @@ Gemini's second review raised nine blocking points. Accepted: G7's missing norma
 - The read-through used extracted text. Most figures, matrices and numerical examples were not checked.
 - All five assessors are AI models, and their agreement does not prove correctness. Luna and Gemini read only the extracted text. ChatGPT inspected six pages as images and did not check every citation. None checked the external curricula.
 - Codex, the reviewer the charter names, has not reviewed this.
+
+
+## 10. Supplemental coverage review: Nield (proposed, 2026-12-12)
+
+The second coverage benchmark is Thomas Nield, *Essential Math for Data Science* (O’Reilly, 2022), [publisher contents](https://www.oreilly.com/library/view/essential-math-for/9781098102920/). This is a syllabus-level comparison, not a full-text assessment. The supplied full PDFs could not be opened during this pass. The publisher's contents and the distributor's contents PDF, including visual inspection of its first three pages, were available. The original MML audit remains unchanged. This supplement proposes clarifications within existing scope, not additional topic rows for the automated coverage check. Approval is pending.
+
+| Existing chapter | Clarification | Assessment evidence |
+| --- | --- | --- |
+| `opening` | Number sets and operation precedence | Classify numbers and evaluate an ambiguous-looking expression with parentheses |
+| `matrices` | Recognise common matrix structures | Identify structures and calculate a small product |
+| `probability` | Probability versus statistical inference; reversed conditionals | Explain direction of reasoning and compute both conditionals |
+| `variance` | Weighted mean, mode and standard deviation | Compare unweighted and weighted summaries and interpret units |
+| `law-of-large-numbers` | Sampling frame, selection and nonresponse bias | Explain why a larger biased sample does not remove systematic error |
+| `densities`, `gaussian` | Quantiles, inverse CDF in the strictly increasing continuous case, z-scores | Locate a percentile, invert a probability and interpret a standardised value |
+| `linear-regression` | Residuals, R² and baseline comparison | Calculate R²; recognise undefined and negative cases |
+| `logistic-regression` | Interpret odds multipliers | Compare conditional odds while holding other features fixed |
+| `classification-metrics` | Prevalence and predictive values | Calculate precision when base rates differ |
+| `intervals` | Mean-response versus new-observation uncertainty | Derive and compare known-variance intervals under the stated fixed-design Gaussian assumptions |
+| `tests` | Effect size, repeated testing, post-hoc selection | Explain why a small p-value need not mean a large effect and why unplanned repeated testing can mislead |
+| `probability` | Natural frequencies as the first route into Bayes’ theorem | Turn a test’s sensitivity, specificity and base rate into counts in an imagined population and recover the conditional probability |
+| `evaluation` | Stratified splits; dataset shift | Explain what stratification preserves, and why a test score need not hold after the population changes |
+| `classification-metrics` | Majority-class baseline; label, proxy and feedback-loop caution | Compare an accuracy with the majority-class rate; identify how a label definition or a proxy feature could mislead a threshold decision |
+| `training-networks` | Majority-class baseline for a trained network | Judge a network’s accuracy against the majority-class rate rather than chance |
+
+Retain binomial as optional; retain the existing exclusions of Beta/Gamma distributions, linear programming, and naive Bayes as a separate algorithm. Nield's Beta distribution coverage makes Beta–Bernoulli conjugacy a candidate for a later separately approved scope change, not an implicit requirement. Inverse CDF lookup is distinct from inverse-transform sampling (still excluded). Logistic pseudo-R² and coefficient significance tests are candidates for later review, not required by the current models. No career-advice chapter or library-specific programming syllabus is added. No source text, figures, exercises or code are reused. See the source-by-source crosswalk in the references document.
+
+The last four rows come from the full-text review of Nield's chapters 5 (end) to 8 and both appendices (references section 7.2).

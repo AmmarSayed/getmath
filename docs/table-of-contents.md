@@ -2,6 +2,8 @@
 
 **Status:** approved by Ammar on 2026-11-24. ChatGPT, run by Ammar, reviewed the first and second drafts ("approve with listed fixes") and checked the third ("not closed", with a short list) and the changes in the fourth ("closed"). Its findings are applied here or answered in section 9. Required by `CHARTER.md` section 10.
 
+**Proposed amendment (2026-12-12, pending Ammar’s approval):** the Nield coverage review clarifies the required content of existing lessons. No chapter IDs, order, prerequisites, lesson counts, competence levels or milestones change. See `references/curricula-comparison.md` section 7 and `docs/gap-assessment.md` section 10.
+
 Parts 0 to IV (chapters 1 to 46, 229 lessons) are Ready to Start ML. Part V (chapters 47 to 59) completes the Full Book. Terms are defined in `GLOSSARY.md`.
 
 ## 1. How to read this
@@ -48,7 +50,7 @@ Parts 0 to IV (chapters 1 to 46, 229 lessons) are Ready to Start ML. Part V (cha
 - **Outcome:** Rearrange a formula, read a graph and a table of data, and predict what a short Python program prints.
 - **Needs:** secondary-school algebra
 - **Level:** 2
-- **Must include:** readiness check on fractions, negative numbers, powers and roots; notation introduced from lesson 1; the different meanings of = in an equation, a definition and Python; Python values, arithmetic, assignment, lists, indexing, loops, function calls and printed output
+- **Must include:** readiness check on fractions, negative numbers, powers and roots; natural numbers, integers, rational and real numbers as useful number sets, and order of operations including parentheses, powers and unary minus; notation introduced from lesson 1; the different meanings of = in an equation, a definition and Python; Python values, arithmetic, assignment, lists, indexing, loops, function calls and printed output
 - **Lessons:**
   1. Formulas and equations: rearranging and solving
   2. Functions as rules, and their graphs
@@ -98,7 +100,7 @@ Parts 0 to IV (chapters 1 to 46, 229 lessons) are Ready to Start ML. Part V (cha
 - **Outcome:** Calculate with matrices, check every shape, and find an inverse by elimination.
 - **Needs:** `systems`
 - **Level:** 3
-- **Must include:** proofs of associativity, distributivity and (AB)ᵀ = BᵀAᵀ; uniqueness of an inverse, and when it exists; row operations as elementary matrices; converting between data orientations
+- **Must include:** proofs of associativity, distributivity and (AB)ᵀ = BᵀAᵀ; uniqueness of an inverse, and when it exists; row operations as elementary matrices; converting between data orientations; recognise square, diagonal, triangular and sparse matrices, with examples of zero entries and identity matrices (no specialised sparse algorithms)
 - **Lessons:**
   1. Matrices and tables: rows as examples, columns as features
   2. Matrix times vector
@@ -462,7 +464,7 @@ Parts 0 to IV (chapters 1 to 46, 229 lessons) are Ready to Start ML. Part V (cha
 - **Outcome:** Calculate probabilities from the axioms, and derive and use Bayes’ theorem.
 - **Needs:** `subspaces`
 - **Level:** 3
-- **Must include:** unions, intersections and complements; frequency is an estimate, not a definition; nonzero conditioning events; independent is not mutually exclusive
+- **Must include:** unions, intersections and complements; frequency is an estimate, not a definition; nonzero conditioning events; independent is not mutually exclusive; probability models reason from assumptions to observations, whereas statistical inference reasons from observations under assumptions; distinguish a conditional probability from its reverse; Bayes’ theorem first reached through natural frequencies (counts in an imagined population), the same frame reused for predictive values in `classification-metrics`
 - **Lessons:**
   1. Outcomes and events
   2. The axioms, and what follows from them
@@ -495,7 +497,7 @@ Parts 0 to IV (chapters 1 to 46, 229 lessons) are Ready to Start ML. Part V (cha
 - **Outcome:** Measure spread and association, and prove the bounds on correlation.
 - **Needs:** `random-variables`, `spectral-theorem`
 - **Level:** 3
-- **Must include:** nonzero variances in the bound; covariance matrices are symmetric and positive semidefinite, proved; association that reverses within species
+- **Must include:** nonzero variances in the bound; covariance matrices are symmetric and positive semidefinite, proved; association that reverses within species; arithmetic and weighted means (nonnegative weights with positive total), mode including ties, standard deviation as the nonnegative square root of variance, and units of each summary
 - **Lessons:**
   1. Mean, median, histograms and outliers
   2. Variance
@@ -511,7 +513,7 @@ Parts 0 to IV (chapters 1 to 46, 229 lessons) are Ready to Start ML. Part V (cha
 - **Outcome:** Derive the N − 1 correction and the standard error, and prove the weak law.
 - **Needs:** `variance`, `limits`
 - **Level:** 3
-- **Must include:** assumptions stated each time; dividing by N to describe, by N − 1 to estimate; failing assumptions need not mean a failing law
+- **Must include:** assumptions stated each time; dividing by N to describe, by N − 1 to estimate; failing assumptions need not mean a failing law; sampling frame, selection and nonresponse bias, representative versus merely large samples; simulated precision around a biased target
 - **Lessons:**
   1. Population, sample and independent observations
   2. The variance of an average, and standard error
@@ -528,7 +530,7 @@ Parts 0 to IV (chapters 1 to 46, 229 lessons) are Ready to Start ML. Part V (cha
 - **Outcome:** Find probabilities, means and variances from a density, and change variables linearly.
 - **Needs:** `integrals`, `variance`
 - **Level:** 3
-- **Must include:** a density can exceed 1; negative factors, and why zero is excluded; the discrete results, linearity included, for one continuous variable
+- **Must include:** a density can exceed 1; negative factors, and why zero is excluded; the discrete results, linearity included, for one continuous variable; quantiles as inverse CDF for continuous strictly increasing CDFs on their support, with a graphical definition and numerical lookup (no inverse-transform sampling)
 - **Lessons:**
   1. From histograms to densities
   2. Cumulative distribution
@@ -561,7 +563,7 @@ Parts 0 to IV (chapters 1 to 46, 229 lessons) are Ready to Start ML. Part V (cha
 - **Outcome:** Derive the Gaussian’s mean and variance, and use it for approximate intervals.
 - **Needs:** `joint-densities`, `law-of-large-numbers`, `functions`
 - **Level:** 3
-- **Must include:** tail limits before integration by parts; independent observations with finite variance; an interval for an average is not one for a single observation; known and estimated spread; no general density in two dimensions
+- **Must include:** tail limits before integration by parts; independent observations with finite variance; an interval for an average is not one for a single observation; known and estimated spread; no general density in two dimensions; standard normal z-score, sign and units, percentiles and inverse-CDF lookup; a z-score alone does not imply normality
 - **Stated:** the Gaussian integral; the central limit theorem, for independent identically distributed observations with finite positive variance, also with a consistent estimate of the standard deviation
 - **Lessons:**
   1. The Gaussian curve
@@ -628,7 +630,7 @@ Parts 0 to IV (chapters 1 to 46, 229 lessons) are Ready to Start ML. Part V (cha
 - **Outcome:** Fit and interpret linear regression in three ways, and identify its failures.
 - **Needs:** `line-by-likelihood`, `line-by-projection`
 - **Level:** 3
-- **Must include:** no learned preprocessing yet; which failure harms prediction, interpretation or inference; linear in the coefficients
+- **Must include:** no learned preprocessing yet; which failure harms prediction, interpretation or inference; linear in the coefficients; residual versus unobserved error, residual standard deviation with its assumptions deferred to `intervals`, and R² relative to the mean baseline (undefined for a constant target, may be negative on held-out data)
 - **Lessons:**
   1. Features, targets, units and missing data
   2. Three views of one fit
@@ -644,7 +646,7 @@ Parts 0 to IV (chapters 1 to 46, 229 lessons) are Ready to Start ML. Part V (cha
 - **Outcome:** Estimate error on new data honestly, with its uncertainty.
 - **Needs:** `linear-regression`
 - **Level:** 3
-- **Must include:** preprocessing fitted on training data only; choosing a model is not measuring it; the interval is for one fitted model and independent, representative test data; random and grouped splits compared
+- **Must include:** preprocessing fitted on training data only; choosing a model is not measuring it; the interval is for one fitted model and independent, representative test data; random and grouped splits compared; stratified splits keep each class’s proportion in every split, which is not balancing the classes; a test score predicts performance only on data like the test data, and dataset shift between test and deployment data breaks that estimate
 - **Stated:** the central limit theorem
 - **Lessons:**
   1. Risk, and why training error misleads
@@ -708,7 +710,7 @@ Parts 0 to IV (chapters 1 to 46, 229 lessons) are Ready to Start ML. Part V (cha
 - **Outcome:** Derive, fit and interpret logistic regression, and prove when a finite fit exists.
 - **Needs:** `regularisation`, `cross-entropy`, `gradient-descent`
 - **Level:** 3
-- **Must include:** complete and quasi-complete separation; existence proved on the row space of the features: without separation, the stated fact on its unit sphere gives one bound that makes the loss grow in every direction; dependent features treated apart; separation concerns the unpenalised fit; loss reported at every step
+- **Must include:** complete and quasi-complete separation; existence proved on the row space of the features: without separation, the stated fact on its unit sphere gives one bound that makes the loss grow in every direction; dependent features treated apart; separation concerns the unpenalised fit; loss reported at every step; odds and log-odds, exp(coefficient) as a conditional odds multiplier for a one-unit feature increase holding other features fixed, not a probability multiplier or a causal effect
 - **Lessons:**
   1. From odds to a probability
   2. The loss and its gradient, computed stably
@@ -725,7 +727,7 @@ Parts 0 to IV (chapters 1 to 46, 229 lessons) are Ready to Start ML. Part V (cha
 - **Outcome:** Choose and defend a metric and a threshold, using ROC and precision–recall curves.
 - **Needs:** `logistic-regression`, `evaluation`
 - **Level:** 3
-- **Must include:** specificity, balanced accuracy and F1; area under the ROC curve; undefined ratios; thresholds chosen on validation data; when accuracy is the right metric
+- **Must include:** specificity, balanced accuracy and F1; area under the ROC curve; undefined ratios; thresholds chosen on validation data; when accuracy is the right metric; prevalence and Bayes’ theorem: compute positive predictive value from sensitivity, specificity and base rate, with nonzero denominator; distinguish prevalence shift from changing sensitivity or specificity; every reported accuracy set beside the majority-class baseline; stratified splits for unbalanced data; a short caution, not a fairness unit, that labels are someone’s definition, a feature can stand in for a protected trait, and a model’s decisions can change the data it is later trained on
 - **Lessons:**
   1. The confusion matrix
   2. Precision, recall and their relatives
@@ -789,7 +791,7 @@ Parts 0 to IV (chapters 1 to 46, 229 lessons) are Ready to Start ML. Part V (cha
 - **Outcome:** Derive unbiased stochastic gradients, and explain and demonstrate training failures.
 - **Needs:** `backpropagation`, `random-variables`, `classification-metrics`, `pca`
 - **Level:** 3
-- **Must include:** sampling rules for unbiasedness; unbiased does not mean convergent; hidden units with the same activation stay equal when incoming weights, biases and outgoing weights all start equal and every update treats them alike, not merely when incoming weights are equal
+- **Must include:** sampling rules for unbiasedness; unbiased does not mean convergent; hidden units with the same activation stay equal when incoming weights, biases and outgoing weights all start equal and every update treats them alike, not merely when incoming weights are equal; a trained network’s accuracy judged against the majority-class baseline, not against chance
 - **Lessons:**
   1. Stochastic gradient descent
   2. Starting weights and symmetry
@@ -838,7 +840,7 @@ Parts 0 to IV (chapters 1 to 46, 229 lessons) are Ready to Start ML. Part V (cha
 - **Outcome:** Derive the sampling distribution of regression coefficients with known variance, and build exact, large-sample and bootstrap intervals.
 - **Needs:** `multivariate-gaussian`, `linear-regression`, `evaluation`
 - **Level:** 3
-- **Must include:** fixed full-rank design and Gaussian errors; residual degrees of freedom derived; when the bootstrap fails
+- **Must include:** fixed full-rank design and Gaussian errors; residual degrees of freedom derived; when the bootstrap fails; distinguish coefficient intervals, mean-response intervals and prediction intervals for a new independent observation at a fixed feature vector; derive the known-variance Gaussian case using the existing fixed-design assumptions and independent new noise, with estimated-variance cases identified as such, not asserted without proof or an approved stated result
 - **Stated:** (1) the central limit theorem. (2) Take a fixed number of coefficients, a sequence of full-column-rank designs with an intercept, independent identically distributed errors with mean zero and finite positive variance, and largest leverage tending to zero. Then a coefficient or fixed nonzero linear combination of coefficients, minus its true value and divided by its standard error, converges in distribution to the standard Gaussian, also when the standard error uses a consistent estimate of the variance, as the residual variance is. (3) The same for an average, and for the difference of averages of two independent samples, each of independent identically distributed observations with finite positive variance, as every sample grows. (4) Percentile bootstrap intervals have coverage tending to the nominal level: for (3), resampling within each sample; for (2), refitting after resampling centred residuals, with the design fixed. (5) With a fixed full-column-rank design of p coefficients including the intercept, N > p, and independent Gaussian errors with mean zero and one positive variance, (estimate − true value) / (estimated standard error) has exactly Student’s t distribution with N − p degrees of freedom
 
 ### 51. Tests, p-values and A/B tests
@@ -849,7 +851,7 @@ Parts 0 to IV (chapters 1 to 46, 229 lessons) are Ready to Start ML. Part V (cha
 - **Outcome:** Run and interpret permutation, large-sample and t-tests, explain both kinds of error and power, and plan an A/B test’s size.
 - **Needs:** `intervals`
 - **Level:** 3
-- **Must include:** exchangeability under the null hypothesis, which equal means alone do not give; the Welch–Satterthwaite degrees of freedom calculated; experiments and observations; one-sample before two-sample; finite-permutation correction
+- **Must include:** exchangeability under the null hypothesis, which equal means alone do not give; the Welch–Satterthwaite degrees of freedom calculated; experiments and observations; one-sample before two-sample; finite-permutation correction; distinguish effect size from statistical significance; illustrate false positives from repeated testing and post-hoc hypothesis selection, without adding a formal multiple-testing correction method
 - **Stated:** the results of `intervals`, with their conditions; for two independent samples, each of at least two independent Gaussian observations with one mean and one positive variance per sample, which may differ between samples, Welch’s standardised difference of averages is approximately Student’s t with the Welch–Satterthwaite degrees of freedom when the population means are equal
 
 ### 52. Bayesian linear regression
