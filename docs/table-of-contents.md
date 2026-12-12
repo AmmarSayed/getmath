@@ -464,7 +464,7 @@ Parts 0 to IV (chapters 1 to 46, 229 lessons) are Ready to Start ML. Part V (cha
 - **Outcome:** Calculate probabilities from the axioms, and derive and use Bayes’ theorem.
 - **Needs:** `subspaces`
 - **Level:** 3
-- **Must include:** unions, intersections and complements; frequency is an estimate, not a definition; nonzero conditioning events; independent is not mutually exclusive; probability models reason from assumptions to observations, whereas statistical inference reasons from observations under assumptions; distinguish a conditional probability from its reverse
+- **Must include:** unions, intersections and complements; frequency is an estimate, not a definition; nonzero conditioning events; independent is not mutually exclusive; probability models reason from assumptions to observations, whereas statistical inference reasons from observations under assumptions; distinguish a conditional probability from its reverse; Bayes’ theorem first reached through natural frequencies (counts in an imagined population), the same frame reused for predictive values in `classification-metrics`
 - **Lessons:**
   1. Outcomes and events
   2. The axioms, and what follows from them
@@ -646,7 +646,7 @@ Parts 0 to IV (chapters 1 to 46, 229 lessons) are Ready to Start ML. Part V (cha
 - **Outcome:** Estimate error on new data honestly, with its uncertainty.
 - **Needs:** `linear-regression`
 - **Level:** 3
-- **Must include:** preprocessing fitted on training data only; choosing a model is not measuring it; the interval is for one fitted model and independent, representative test data; random and grouped splits compared
+- **Must include:** preprocessing fitted on training data only; choosing a model is not measuring it; the interval is for one fitted model and independent, representative test data; random and grouped splits compared; stratified splits keep each class’s proportion in every split, which is not balancing the classes; a test score predicts performance only on data like the test data, and dataset shift between test and deployment data breaks that estimate
 - **Stated:** the central limit theorem
 - **Lessons:**
   1. Risk, and why training error misleads
@@ -727,7 +727,7 @@ Parts 0 to IV (chapters 1 to 46, 229 lessons) are Ready to Start ML. Part V (cha
 - **Outcome:** Choose and defend a metric and a threshold, using ROC and precision–recall curves.
 - **Needs:** `logistic-regression`, `evaluation`
 - **Level:** 3
-- **Must include:** specificity, balanced accuracy and F1; area under the ROC curve; undefined ratios; thresholds chosen on validation data; when accuracy is the right metric; prevalence and Bayes’ theorem: compute positive predictive value from sensitivity, specificity and base rate, with nonzero denominator; distinguish prevalence shift from changing sensitivity or specificity
+- **Must include:** specificity, balanced accuracy and F1; area under the ROC curve; undefined ratios; thresholds chosen on validation data; when accuracy is the right metric; prevalence and Bayes’ theorem: compute positive predictive value from sensitivity, specificity and base rate, with nonzero denominator; distinguish prevalence shift from changing sensitivity or specificity; every reported accuracy set beside the majority-class baseline; stratified splits for unbalanced data; a short caution, not a fairness unit, that labels are someone’s definition, a feature can stand in for a protected trait, and a model’s decisions can change the data it is later trained on
 - **Lessons:**
   1. The confusion matrix
   2. Precision, recall and their relatives
@@ -791,7 +791,7 @@ Parts 0 to IV (chapters 1 to 46, 229 lessons) are Ready to Start ML. Part V (cha
 - **Outcome:** Derive unbiased stochastic gradients, and explain and demonstrate training failures.
 - **Needs:** `backpropagation`, `random-variables`, `classification-metrics`, `pca`
 - **Level:** 3
-- **Must include:** sampling rules for unbiasedness; unbiased does not mean convergent; hidden units with the same activation stay equal when incoming weights, biases and outgoing weights all start equal and every update treats them alike, not merely when incoming weights are equal
+- **Must include:** sampling rules for unbiasedness; unbiased does not mean convergent; hidden units with the same activation stay equal when incoming weights, biases and outgoing weights all start equal and every update treats them alike, not merely when incoming weights are equal; a trained network’s accuracy judged against the majority-class baseline, not against chance
 - **Lessons:**
   1. Stochastic gradient descent
   2. Starting weights and symmetry

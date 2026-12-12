@@ -270,5 +270,11 @@ The second coverage benchmark is Thomas Nield, *Essential Math for Data Science*
 | `classification-metrics` | Prevalence and predictive values | Calculate precision when base rates differ |
 | `intervals` | Mean-response versus new-observation uncertainty | Derive and compare known-variance intervals under the stated fixed-design Gaussian assumptions |
 | `tests` | Effect size, repeated testing, post-hoc selection | Explain why a small p-value need not mean a large effect and why unplanned repeated testing can mislead |
+| `probability` | Natural frequencies as the first route into Bayes’ theorem | Turn a test’s sensitivity, specificity and base rate into counts in an imagined population and recover the conditional probability |
+| `evaluation` | Stratified splits; dataset shift | Explain what stratification preserves, and why a test score need not hold after the population changes |
+| `classification-metrics` | Majority-class baseline; label, proxy and feedback-loop caution | Compare an accuracy with the majority-class rate; identify how a label definition or a proxy feature could mislead a threshold decision |
+| `training-networks` | Majority-class baseline for a trained network | Judge a network’s accuracy against the majority-class rate rather than chance |
 
 Retain binomial as optional; retain the existing exclusions of Beta/Gamma distributions, linear programming, and naive Bayes as a separate algorithm. Nield's Beta distribution coverage makes Beta–Bernoulli conjugacy a candidate for a later separately approved scope change, not an implicit requirement. Inverse CDF lookup is distinct from inverse-transform sampling (still excluded). Logistic pseudo-R² and coefficient significance tests are candidates for later review, not required by the current models. No career-advice chapter or library-specific programming syllabus is added. No source text, figures, exercises or code are reused. See the source-by-source crosswalk in the references document.
+
+The last four rows come from the full-text review of Nield's chapters 5 (end) to 8 and both appendices (references section 7.2).

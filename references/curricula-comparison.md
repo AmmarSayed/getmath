@@ -213,3 +213,19 @@ The complete MML January 2024 draft (417 PDF pages) was recovered from Ammar's p
 | MML pp. 320–322 | PCA derives maximum projected variance from centred data and a unit-length direction. | Begin with a compression problem; predict a direction, measure projected variance, then derive the constrained quadratic form. Variance is not synonymous with predictive usefulness. |
 
 These are proposed chapter-specification acceptance requirements, not a mandate to replicate source organisation or examples. Retain original text, examples and illustrations. The earlier contents-level crosswalk must not be described as a completed full-text audit. Complete the remaining source review before freezing the curriculum. The PR remains a draft; the governing charter is unchanged.
+
+### 7.2 Follow-up: Nield chapters 5 (end) to 8 and appendices (2026-12-12)
+
+The rest of Nield was read in Ammar's O'Reilly account: the end of chapter 5, chapters 6 to 8, Appendix A and Appendix B. MML was cross-checked from knowledge, not re-read. This completes the source review that 7.1 left open. Notes are in the reviewer's own words; no source text, figures, exercises or code are kept or committed.
+
+GetMath already covers this material more deeply (evaluation, logistic regression, classifier metrics, networks). Five requirements were missing and are now added to existing chapters, with no change to chapter IDs, order, prerequisites, lesson counts or milestones:
+
+| Gap | Chapter | Proposed GetMath requirement |
+| --- | --- | --- |
+| Stratified splits (Nield uses them but says they balance classes) | `evaluation`, reminder in `classification-metrics` | Stratification keeps each class's proportion in every split |
+| Dataset shift (Nield's deployment example is labelled overfitting) | `evaluation` | A test score holds only for data like the test data |
+| Labels, proxies and feedback loops (Nield's ethics sidebar) | `classification-metrics` | One short caution, not a fairness unit |
+| Natural frequencies for Bayes (Nield's appendix) | `probability`, reused in `classification-metrics` | Opening route into Bayes' theorem |
+| Majority-class baseline (Nield calls an untrained network near the majority rate a coin flip) | `classification-metrics`, `training-networks` | Every accuracy set beside the majority-class rate |
+
+Errors met in these chapters, to keep out of GetMath and to use only as original "spot the mistake" material: a chi-square p-value taken from the density instead of the tail; a confusion-matrix layout that does not match scikit-learn's; a Bayes example that mixes a sample positive rate with a population prior; predictive value confused with sensitivity; ROC points described as test cases rather than thresholds; oversampling before the split; squared error on a sigmoid output; a rate treated as a yearly probability in 1 − e^(−λT); a "sample" standard deviation that divides by N; and a cross-validation score labelled MSE that is R². Optional candidates (McFadden pseudo-R² in `logistic-regression`, random search in the `line-by-descent` capstone, a linear-programming pointer) and the earlier binomial-to-core recommendation are left for separate approval. Career advice stays out of scope.
