@@ -87,7 +87,9 @@ for (const path of pages) {
       context.on("request", (sent) => requests.push(sent.url()));
       context.on("requestfailed", (sent) => failures.push(sent.url()));
       context.on("response", (received) => {
-        if (!received.ok()) failures.push(`${received.status()} ${received.url()}`);
+        // 304 is the server confirming that the browser's copy is current. WebKit asks again for a module that many
+        // examples on one page import together, and that answer is a success, not a missing file.
+        if (!received.ok() && received.status() !== 304) failures.push(`${received.status()} ${received.url()}`);
       });
       await page.goto(address, { waitUntil: "networkidle" });
       expect(requests).toContain(baseURL + path);
