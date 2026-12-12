@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import { expect, test } from "@playwright/test";
@@ -154,7 +154,9 @@ test("a program without a file for its output, or the other way round, fails", a
 
 test("a site without pages fails", async ({}, testInfo) => {
   const copy = await setUp(testInfo.outputPath("copy"));
-  await rm(copy.path("dist/index.html"));
+  for (const file of await readdir(copy.path("dist"), { recursive: true })) {
+    if (file.endsWith(".html")) await rm(copy.path(join("dist", file)));
+  }
   const result = await copy.verify(["--no-build"]);
   expect(result.output).toContain("no pages");
   expect(result.passed).toBe(false);

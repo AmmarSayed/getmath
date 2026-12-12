@@ -226,9 +226,13 @@ for (const width of [320, 390, 1280]) {
 
       // A phone keeps this width and size of text, instead of shrinking a wide page.
       await expect(page.locator('meta[name="viewport"]')).toHaveAttribute("content", /\bwidth=device-width\b/);
-      for (const text of await page.locator("main :is(p, li, .katex, .code):visible").all()) {
-        expect(await text.evaluate((element) => parseFloat(getComputedStyle(element).fontSize))).toBeGreaterThanOrEqual(16);
-      }
+      // In one call, because a lesson has hundreds of these and a call for each takes too long.
+      const smallText = await page.locator("main :is(p, li, .katex, .code):visible").evaluateAll((elements) =>
+        elements
+          .filter((element) => parseFloat(getComputedStyle(element).fontSize) < 16)
+          .map((element) => element.outerHTML.slice(0, 100)),
+      );
+      expect(smallText).toEqual([]);
 
       // The page itself does not scroll sideways, and nothing is cut off.
       const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
@@ -245,8 +249,9 @@ for (const width of [320, 390, 1280]) {
       expect(outside).toEqual([]);
 
       // A formula on its own line scrolls only if its drawing is too wide, and then from its very start to its very end.
-      for (const formula of await page.locator(".formula").all()) {
-        const scrolled = await formula.evaluate((element) => {
+      // In one call too, for the same reason.
+      const formulas = await page.locator(".formula").evaluateAll((elements) =>
+        elements.map((element) => {
           // Not a range over the drawing, because a root sign is a very long shape that is cut to size.
           const pieces = [...element.querySelectorAll(".katex-base")];
           const end = () => pieces.at(-1)!.getBoundingClientRect().right;
@@ -266,7 +271,9 @@ for (const width of [320, 390, 1280]) {
             hiddenAtEnd: end() - box.right,
             scrollsDown: element.scrollHeight > element.clientHeight,
           };
-        });
+        }),
+      );
+      for (const scrolled of formulas) {
         expect(scrolled.drawnWidth).toBeGreaterThan(0);
         expect(scrolled.scrolls).toBe(scrolled.tooWide);
         expect(scrolled.hiddenAtStart).toBeLessThanOrEqual(1);
