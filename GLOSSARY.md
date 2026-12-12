@@ -45,7 +45,7 @@ The first chapter built, on vectors, to test the method. It is later deleted and
 _Avoid_: Sample chapter, draft chapter
 
 **Hidden test**:
-Transfer problems written by the independent reviewer that Ammar does not see before the test.
+Transfer problems written by Claude, as reviewer, that Ammar does not see before the test and ChatGPT, as author, does not see at all.
 _Avoid_: Quiz, exam
 
 **Retrieval check**:

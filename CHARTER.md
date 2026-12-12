@@ -2,7 +2,7 @@
 
 **An Open, Interactive Book on the Mathematics Behind Machine Learning**
 
-**Status:** approved by Ammar on 2026-11-24, including the changes of the same day to sections 3, 6, 8 (with the proof register), 9 and 10. Ammar left one further change, completing the square in Part I instead of Part II, to Claude's judgement.
+**Status:** approved by Ammar on 2026-11-24, including the changes of the same day to sections 3, 6, 8 (with the proof register), 9 and 10. Ammar left one further change, completing the square in Part I instead of Part II, to Claude's judgement. Changed on 2026-12-12 at Ammar's choice: ChatGPT writes and Claude reviews, and the pilot is chapter 1 (sections 8 and 10).
 
 This is the project's only governing document. A change to it needs Ammar's approval and is made here; Git history records what changed and why.
 
@@ -130,10 +130,11 @@ Content is kept in portable, version-controlled source with machine-readable cur
 | Role | Who | Work |
 | --- | --- | --- |
 | Owner and test learner | Ammar | Sets direction, approves, tests chapters, settles disagreements |
-| Author and engineer | Claude | Drafts the gap assessment and specifications; builds chapters, site and tests; checks the hidden problems' solutions. May delegate code to other models, but reviews it and stays responsible; lesson text, mathematics and proofs are not delegated |
-| Independent reviewer | An assistant from a different AI vendor, currently Codex; ChatGPT run by Ammar, or OpenCode with a non-Anthropic model, are the other accepted routes | Reviews mathematics and teaching; writes the hidden test problems from approved goals |
+| Author | ChatGPT (OpenAI), briefed and operated by Claude in Ammar's browser | Drafts chapter specifications; writes lesson text, mathematics, proofs, worked examples and exercises, and describes each interaction in place |
+| Reviewer and engineer | Claude | Reviews every draft's mathematics and teaching against MML and section 4 before Ammar sees it; writes the hidden test problems from approved goals and verifies their solutions; builds the site, interactions and tests from the author's descriptions; drafts the gap assessment and charter changes |
+| Code reviewer | An assistant from a vendor other than Anthropic that did not write the chapter text, currently Codex, or OpenCode with a non-Anthropic model | Reviews Claude's code and the finished page |
 
-- No one's own checks count as independent review, and a model never reviews work it helped to make. Agreement between assistants does not prove correctness.
+- No one's own checks count as independent review, and a model never reviews work it helped to make. Claude's brief to ChatGPT is guidance, not authorship: Claude does not write the text it reviews. Agreement between assistants does not prove correctness.
 - Disagreements go to Ammar with both positions and a recommendation.
 - Ordinary Git authorship is enough; no assistant credit labels are required.
 - Reviews are recorded on the chapter's GitHub issue or pull request. The project record is the repository and its issues, not conversations.
@@ -144,13 +145,13 @@ Content is kept in portable, version-controlled source with machine-readable cur
 
 **Each chapter:**
 
-1. Claude drafts the specification: goals, outline, prerequisites, misconceptions, acceptance criteria, and a proof register: each result, its assumptions, the earlier results it needs and where they were taught.
+1. ChatGPT drafts the specification from Claude's brief: goals, outline, prerequisites, misconceptions, acceptance criteria, and a proof register: each result, its assumptions, the earlier results it needs and where they were taught. Claude reviews it, and ChatGPT fixes the findings.
 2. Ammar approves it.
-3. The reviewer writes the hidden test problems in a separate file that Ammar does not open before the test. Claude checks their solutions only after the chapter is built.
-4. Claude writes the chapter in Markdown, describing each interaction in place.
-5. The reviewer checks its mathematics and teaching, and Claude fixes the findings.
+3. Claude writes the hidden test problems in a separate file that Ammar does not open and ChatGPT does not see, and verifies their solutions by script.
+4. ChatGPT writes the chapter in Markdown, describing each interaction in place.
+5. Claude checks its mathematics and teaching, and ChatGPT fixes the findings. Claude checks each fix.
 6. Claude adds the interactions and automated tests. The Markdown file becomes the MDX source; there is never a second copy.
-7. The reviewer checks the finished page, and Claude fixes the findings.
+7. The code reviewer checks the finished page, and Claude fixes the findings.
 8. Ammar takes the chapter and its test on the finished page, then accepts it or returns it.
 
 The pilot is approved at each major stage. Later chapters may be approved in batches.
@@ -176,6 +177,6 @@ Releases use semantic versions and state their completion status, supported envi
 1. Ammar approves this charter.
 2. Gap assessment, and in parallel a technical proof of concept: a GitHub Pages build, one accessible interaction (adding two draggable arrows), one Run/Reset Python example, one Colab notebook, the script that reproduces the dataset checks, and performance, accessibility and output-verification tests. Its page is public, labelled "technical test, not a lesson", and asks search engines not to list it. It is finished when every check passes or Ammar accepts the limitation, its results set the section 9 thresholds, and Ammar has used the page. Its machinery is kept; only its sample page is deleted.
 3. Ammar approves the gap assessment, then the table of contents. After the proof of concept, Ammar chooses the look from three prototypes and approves a short design specification covering components, notation, verification and accessibility.
-4. Pilot chapter: vectors, unless the dependency map shows a better choice.
-5. Ammar tests the pilot. Its method, meaning layout, tools and process, is revised and approved as the standard for later chapters. The pilot itself is then deleted.
-6. All chapters, written in reading order from Part 0, including vectors again: Ready to Start ML, then Full Book.
+4. Pilot chapter: chapter 1, the opening, written by ChatGPT and reviewed by Claude. Its text may be written before the design specification is approved; its interactions are added only after.
+5. Ammar tests the pilot. Its method, meaning layout, tools and process, is revised and approved as the standard for later chapters. If Ammar accepts it, the pilot stays as chapter 1.
+6. All further chapters, written in reading order: Ready to Start ML, then Full Book.
