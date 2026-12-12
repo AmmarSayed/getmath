@@ -239,7 +239,8 @@ for (const width of [320, 390, 1280]) {
       expect(pageWidth).toBeLessThanOrEqual(width);
       const outside = await page.locator("body *:visible").evaluateAll((elements) =>
         elements
-          .filter((element) => !element.closest(".formula > *, .code > *") && !element.closest(".katex-mathml"))
+          // A root sign is a very long shape that is cut to size, also in a formula within a sentence.
+          .filter((element) => !element.closest(".formula > *, .code > *, .hide-tail > *") && !element.closest(".katex-mathml"))
           .filter((element) => {
             const { left, right } = element.getBoundingClientRect();
             return left < 0 || right > document.documentElement.clientWidth;
