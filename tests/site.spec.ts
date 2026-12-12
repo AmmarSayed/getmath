@@ -4,6 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { expectArrowKeyScrolls } from "./webkit";
 import { openPage } from "./open-page";
+import { statusLabels, statuses, type Status } from "../src/statuses";
 
 /** Turns files such as `a/index.html` and `a.mdx` into page paths such as `a/`. */
 function pagePaths(files: string[]) {
@@ -13,6 +14,14 @@ function pagePaths(files: string[]) {
 }
 
 const pages = pagePaths(globSync("**/*.html", { cwd: "dist" }));
+
+/** The validation status written in the metadata of the MDX page at a page path. */
+function statusOf(path: string): Status {
+  const file = globSync("**/*.mdx", { cwd: "src/content/pages" }).find((name) => pagePaths([name])[0] === path);
+  const status = readFileSync(join("src/content/pages", file!), "utf-8").match(/^status: (.+)$/m)?.[1];
+  expect(statuses).toContain(status);
+  return status as Status;
+}
 
 test("every built page comes from an MDX page with checked metadata", () => {
   expect(pages).toEqual(pagePaths(globSync("**/*.mdx", { cwd: "src/content/pages" })));
@@ -35,9 +44,9 @@ for (const path of pages) {
   test.describe(`page /${path}`, () => {
     const address = `./${path}`;
 
-    test("is labelled as a technical test", async ({ page }) => {
+    test("shows the label of its validation status", async ({ page }) => {
       await page.goto(address);
-      const label = page.getByText("Technical test, not a lesson", { exact: true });
+      const label = page.getByText(statusLabels[statusOf(path)], { exact: true });
       await expect(label).toBeVisible();
     });
 

@@ -36,7 +36,7 @@ status: technical-test
 
 The status sets the label that readers see. The allowed statuses are in `src/statuses.ts`, and a page without one of them fails the build.
 
-A formula is LaTeX between dollar signs: `$3 + 4 = 7$` inside a sentence, or between `$$` lines on its own line. KaTeX draws it during the build, and a formula that it cannot draw, or that has a link, an image or HTML, fails the build. A dollar sign that is not a formula is written `\$`.
+A formula is LaTeX between dollar signs: `$3 + 4 = 7$` inside a sentence, or between `$$` lines on its own line. KaTeX draws it during the build, and a formula that it cannot draw, or that has a link, an image or HTML, fails the build. A dollar sign that is not a formula is written `\$`. Inside a formula on its own line, a line that holds only `=` is read as a Markdown heading underline and breaks the page, so put the `=` at the start of the next line instead.
 
 An interaction is a Svelte component, such as `src/arrows/AddArrows.svelte`. One plain module holds the mathematical state and its arithmetic, and the drawing, numbers, words and formula are calculated from that. In the component, the element with the class `interaction` is replaced, without JavaScript, by the still figure with the class `still`.
 
