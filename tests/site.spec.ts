@@ -44,10 +44,11 @@ for (const path of pages) {
   test.describe(`page /${path}`, () => {
     const address = `./${path}`;
 
-    test("shows the label of its validation status", async ({ page }) => {
+    test("shows the label of its validation status, if it has one", async ({ page }) => {
       await page.goto(address);
-      const label = page.getByText(statusLabels[statusOf(path)], { exact: true });
-      await expect(label).toBeVisible();
+      const text = statusLabels[statusOf(path)];
+      if (text === null) await expect(page.locator(".status")).toHaveCount(0);
+      else await expect(page.getByText(text, { exact: true })).toBeVisible();
     });
 
     test("asks search engines not to index it", async ({ page }) => {

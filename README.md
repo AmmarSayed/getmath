@@ -2,7 +2,7 @@
 
 An open, interactive book on the mathematics behind machine learning. `CHARTER.md` says what it is for and how it is made.
 
-**Status: unfinished.** Chapter 1 is published at <https://ammarsayed.github.io/getmath/>, labelled "AI-reviewed, not expert-reviewed; tested by the owner". The technical proof of concept's sample page is at `/technical-test/`, outside the contents.
+**Status: unfinished.** Chapter 1 is published at <https://ammarsayed.github.io/getmath/>. The technical proof of concept's sample page is at `/technical-test/`, outside the contents.
 
 ## Working on it
 
@@ -34,7 +34,7 @@ status: technical-test
 ---
 ```
 
-The status sets the label that readers see. The allowed statuses are in `src/statuses.ts`, and a page without one of them fails the build.
+The status sets the label that readers see; a published lesson (`ai-reviewed`) shows none. The allowed statuses are in `src/statuses.ts`, and a page without one of them fails the build.
 
 A formula is LaTeX between dollar signs: `$3 + 4 = 7$` inside a sentence, or between `$$` lines on its own line. KaTeX draws it during the build, and a formula that it cannot draw, or that has a link, an image or HTML, fails the build. A dollar sign that is not a formula is written `\$`. Inside a formula on its own line, a line that holds only `=` is read as a Markdown heading underline and breaks the page, so put the `=` at the start of the next line instead.
 

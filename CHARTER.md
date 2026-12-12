@@ -2,7 +2,7 @@
 
 **An Open, Interactive Book on the Mathematics Behind Machine Learning**
 
-**Status:** approved by Ammar on 2026-11-24, including the changes of the same day to sections 3, 6, 8 (with the proof register), 9 and 10. Ammar left one further change, completing the square in Part I instead of Part II, to Claude's judgement. Changed on 2026-12-12 at Ammar's choice: ChatGPT writes and Claude reviews, and the pilot is chapter 1 (sections 8 and 10). Changed again on 2026-12-12 at Ammar's choice: chapter 1 is published with its interactions while he tests it, without draft labels or planning notes, and the site opens on a home page with a contents menu (sections 6, 9 and 10).
+**Status:** approved by Ammar on 2026-11-24, including the changes of the same day to sections 3, 6, 8 (with the proof register), 9 and 10. Ammar left one further change, completing the square in Part I instead of Part II, to Claude's judgement. Changed on 2026-12-12 at Ammar's choice: ChatGPT writes and Claude reviews, and the pilot is chapter 1 (sections 8 and 10). Changed again on 2026-12-12 at Ammar's choice: chapter 1 is published with its interactions while he tests it, without draft, review or status labels or planning notes, and the site opens on a home page with a contents menu (sections 6, 9 and 10).
 
 This is the project's only governing document. A change to it needs Ammar's approval and is made here; Git history records what changed and why.
 
@@ -168,7 +168,7 @@ The pilot is approved at each major stage. Later chapters may be approved in bat
 
 The retrieval check comes at least two weeks after the test, at Ammar's own pace. It does not delay acceptance or later chapters, but a failed check reopens the chapter, and 1.0 needs every check passed.
 
-Each published chapter says **"AI-reviewed, not expert-reviewed; tested by the owner"** until that changes. The project does not claim the book works for beginners in general. Unfinished content is labelled with its validation status. Chapter 1 carries that label while Ammar tests it (section 10, step 5); the planning descriptions of its interactions stay in its specification, not on its pages.
+Published lessons carry no review or status label, at Ammar's choice on 2026-12-12; the record of who wrote and reviewed each chapter is this repository. The project does not claim the book works for beginners in general. Pages that are not lessons, such as the technical test, keep their label. The planning descriptions of chapter 1's interactions stay in its specification, not on its pages.
 
 Releases use semantic versions and state their completion status, supported environments, known limitations and open issues: 0.x while incomplete, and 1.0 when the full book passes every gate.
 

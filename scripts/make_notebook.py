@@ -43,8 +43,6 @@ Run the cell below to run the same Python program as the page. It should print w
     else:
         intro = f"""# A Python program from GetMath
 
-{label("ai-reviewed")}.
-
 Run the cell below to run the same Python program as the lesson. It should print the output that the lesson shows.
 
 - **Licence:** the code is under the [MIT licence](https://github.com/AmmarSayed/getmath/blob/main/LICENSE-CODE) and the text under [CC BY 4.0](https://github.com/AmmarSayed/getmath/blob/main/LICENSE-TEXT). See the [README](https://github.com/AmmarSayed/getmath/blob/main/README.md).
