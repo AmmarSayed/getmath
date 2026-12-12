@@ -9,7 +9,7 @@ test("the page loads fast, stays still and answers the arrows within the ceiling
   const browser = await chromium.launch();
   try {
     const runs = [];
-    for (let i = 0; i < thresholds.environment.runsInTest; i++) runs.push(await measureOnce(browser, baseURL!));
+    for (let i = 0; i < thresholds.environment.runsInTest; i++) runs.push(await measureOnce(browser, `${baseURL}technical-test/`));
     const result = medians(runs);
     console.log(`speed, ${runs.length} runs:`);
     for (const m of measures) console.log(`  ${thresholds.measures[m].label}: ${runs.map((r) => +r[m].toFixed(3)).join(", ")}; median ${+result[m].toFixed(3)}; ceiling ${thresholds.measures[m].ceiling}`);
@@ -25,7 +25,7 @@ const filler = (bytes: number) => "x".repeat(bytes);
 const squares = Array.from({ length: 150 }, (_, i) => `<rect x="${(i * 97) % 580}" y="${(i * 53) % 380}" width="20" height="20" fill="hsl(${(i * 37) % 360} 70% 50%)"/>`).join("");
 const picture = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400">${squares}</svg>`;
 const html = (page: Parameters<Tamper>[0], change: (html: string) => string) =>
-  page.route(/\/getmath\/$/, async (route) => {
+  page.route(/\/getmath\/technical-test\/$/, async (route) => {
     const response = await route.fetch();
     await route.fulfill({ response, body: change(await response.text()) });
   });
@@ -111,7 +111,7 @@ for (const [name, { tamper, fails, fine = [] }] of Object.entries(slowdowns)) {
     test.setTimeout(90_000);
     const browser = await chromium.launch();
     try {
-      const result = await measureOnce(browser, baseURL!, tamper);
+      const result = await measureOnce(browser, `${baseURL}technical-test/`, tamper);
       const caught = over(result);
       expect(caught, describe(result, over(result)).join("; ")).toEqual(expect.arrayContaining(fails));
       for (const measure of fine) expect(caught).not.toContain(measure);

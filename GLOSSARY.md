@@ -37,7 +37,7 @@ _Avoid_: Phase, release
 ### Testing
 
 **Proof of concept**:
-The small site that tests the technology before the pilot. Its machinery becomes the book's foundation; only its sample page is deleted.
+The small site that tests the technology before the pilot. Its machinery becomes the book's foundation; its sample page, now at `/technical-test/`, is deleted when it is finished.
 _Avoid_: Demo, prototype, pilot
 
 **Pilot**:

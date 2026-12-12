@@ -1,7 +1,10 @@
 ---
+import { getCollection } from "astro:content";
 import "katex/dist/katex.min.css";
 import "./page.css";
+import "../interactives/interactives.css";
 import { statusLabels, type Status } from "../statuses";
+import { chapters } from "../chapters";
 
 interface Props {
   title: string;
@@ -11,6 +14,23 @@ interface Props {
 
 const { title, description, status } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const here = Astro.url.pathname;
+// The technical test is not part of the book, so it has no contents beside it.
+const book = status !== "technical-test";
+
+// The contents, in reading order. The technical test is not part of the book.
+const pages = await getCollection("pages");
+const contents = chapters.map((chapter) => ({
+  ...chapter,
+  lessons: pages
+    .filter((page) => page.id.startsWith(`${chapter.id}/`))
+    .sort((a, b) => a.id.localeCompare(b.id))
+    .map((page) => ({ title: page.data.title, href: `${base}${page.id}/` })),
+}));
+const reading = contents.flatMap((chapter) => chapter.lessons);
+const at = reading.findIndex((lesson) => lesson.href === here);
+const previous = at > 0 ? reading[at - 1] : undefined;
+const next = at >= 0 && at < reading.length - 1 ? reading[at + 1] : undefined;
 ---
 
 <!doctype html>
@@ -30,17 +50,63 @@ const base = import.meta.env.BASE_URL;
       </style>
     </noscript>
   </head>
-  <body>
+  <body class:list={{ book }}>
     <header>
       <a href={base}>GetMath</a>
-      <p class="status">{statusLabels[status]}</p>
+      {book && <a href="#contents" class="to-contents">Contents</a>}
+      {statusLabels[status] && <p class="status">{statusLabels[status]}</p>}
     </header>
     <main>
       <h1>{title}</h1>
       <slot />
+      {
+        (previous || next) && (
+          <nav class="turn" aria-label="Previous and next lesson">
+            {previous && (
+              <a href={previous.href} rel="prev">
+                Previous: {previous.title}
+              </a>
+            )}
+            {next && (
+              <a href={next.href} rel="next">
+                Next: {next.title}
+              </a>
+            )}
+          </nav>
+        )
+      }
     </main>
+    {book && (<nav id="contents" class="contents" aria-label="Contents">
+      <p class="contents-title">Contents</p>
+      <ul>
+        <li>
+          <a href={base} aria-current={here === base ? "page" : undefined}>Home</a>
+        </li>
+        {
+          contents.map((chapter) => (
+            <li>
+              <span class="chapter">
+                Chapter {chapter.number}: {chapter.title}
+              </span>
+              <ol>
+                {chapter.lessons.map((lesson) => (
+                  <li>
+                    <a href={lesson.href} aria-current={lesson.href === here ? "page" : undefined}>
+                      {lesson.title}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>)}
     <footer>
       <a href={`${base}third-party-licences.txt`}>Third-party licences</a>
     </footer>
+    <script>
+      import "../interactives/mount";
+    </script>
   </body>
 </html>

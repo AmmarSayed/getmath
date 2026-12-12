@@ -29,7 +29,7 @@ Ammar is the owner and test learner. ChatGPT, briefed and operated by Claude, is
 - Write original explanations, examples, and exercises. *Mathematics for Machine Learning* is a coverage benchmark, not a template.
 - Introduce every symbol and prerequisite before using it, or explain it at the point of need.
 - Give every graphical interaction an accessible alternative that meets the same learning objective (WCAG 2.2 AA).
-- Public source is not approved instruction: label unfinished content with its validation status.
+- Public source is not approved instruction: label pages that are not lessons, such as the technical test, with their status. Published lessons carry no label (charter section 9).
 
 ## Agent skills
 

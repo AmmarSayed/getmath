@@ -1,0 +1,11 @@
+---
+interface Props {
+  /** What the button shows, as in "show the explanation". */
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+{/* Without JavaScript the content is simply shown. `mount.ts` hides it behind a button. */}
+<div class="gate" data-label={label}><slot /></div>

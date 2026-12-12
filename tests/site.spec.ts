@@ -4,6 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { expectArrowKeyScrolls } from "./webkit";
 import { openPage } from "./open-page";
+import { statusLabels, statuses, type Status } from "../src/statuses";
 
 /** Turns files such as `a/index.html` and `a.mdx` into page paths such as `a/`. */
 function pagePaths(files: string[]) {
@@ -13,6 +14,14 @@ function pagePaths(files: string[]) {
 }
 
 const pages = pagePaths(globSync("**/*.html", { cwd: "dist" }));
+
+/** The validation status written in the metadata of the MDX page at a page path. */
+function statusOf(path: string): Status {
+  const file = globSync("**/*.mdx", { cwd: "src/content/pages" }).find((name) => pagePaths([name])[0] === path);
+  const status = readFileSync(join("src/content/pages", file!), "utf-8").match(/^status: (.+)$/m)?.[1];
+  expect(statuses).toContain(status);
+  return status as Status;
+}
 
 test("every built page comes from an MDX page with checked metadata", () => {
   expect(pages).toEqual(pagePaths(globSync("**/*.mdx", { cwd: "src/content/pages" })));
@@ -35,10 +44,11 @@ for (const path of pages) {
   test.describe(`page /${path}`, () => {
     const address = `./${path}`;
 
-    test("is labelled as a technical test", async ({ page }) => {
+    test("shows the label of its validation status, if it has one", async ({ page }) => {
       await page.goto(address);
-      const label = page.getByText("Technical test, not a lesson", { exact: true });
-      await expect(label).toBeVisible();
+      const text = statusLabels[statusOf(path)];
+      if (text === null) await expect(page.locator(".status")).toHaveCount(0);
+      else await expect(page.getByText(text, { exact: true })).toBeVisible();
     });
 
     test("asks search engines not to index it", async ({ page }) => {
@@ -78,7 +88,9 @@ for (const path of pages) {
       context.on("request", (sent) => requests.push(sent.url()));
       context.on("requestfailed", (sent) => failures.push(sent.url()));
       context.on("response", (received) => {
-        if (!received.ok()) failures.push(`${received.status()} ${received.url()}`);
+        // 304 is the server confirming that the browser's copy is current. WebKit asks again for a module that many
+        // examples on one page import together, and that answer is a success, not a missing file.
+        if (!received.ok() && received.status() !== 304) failures.push(`${received.status()} ${received.url()}`);
       });
       await page.goto(address, { waitUntil: "networkidle" });
       expect(requests).toContain(baseURL + path);
@@ -104,7 +116,7 @@ test.describe("formulas without JavaScript", () => {
   const written = "main > :is(p, .formula)";
 
   test("are reachable as mathematics, and drawn once", async ({ page }) => {
-    await page.goto("./");
+    await page.goto("./technical-test/");
     // The accessible form is MathML. The drawn form is hidden from assistive technology.
     const formulas = page.locator(written).getByRole("math");
     const count = await page.locator(written).locator(".katex").count();
@@ -124,7 +136,7 @@ test.describe("formulas without JavaScript", () => {
     page.on("request", (sent) => {
       if (sent.resourceType() === "font") fonts.push(sent.url());
     });
-    await page.goto("./");
+    await page.goto("./technical-test/");
     await expect(page.locator(".katex").first()).toHaveCSS("font-family", /KaTeX_Main/);
     await expect.poll(() => fonts.join()).toContain(`${baseURL}_astro/KaTeX_Main-Regular`);
   });
@@ -179,7 +191,7 @@ for (const forcedColors of ["none", "active"] as const) {
     test(`text and formulas are visible in ${look}`, async ({ page, browserName }) => {
       test.skip(forcedColors === "active" && browserName === "webkit", "Playwright's WebKit has no forced colours");
       await page.emulateMedia({ colorScheme, forcedColors });
-      await openPage(page);
+      await openPage(page, "technical-test/");
       const emulated = await page.evaluate(
         (queries) => queries.map((query) => matchMedia(query).matches),
         [`(forced-colors: ${forcedColors})`, `(prefers-color-scheme: ${colorScheme})`],
@@ -210,6 +222,11 @@ for (const width of [320, 390, 1280]) {
   for (const path of pages) {
     test(`page /${path} loses nothing and scrolls only wide formulas and code at ${width} px`, async ({ page }) => {
       await openPage(page, path);
+      // Hints, answers and the explanations that wait for a prediction are measured open, as a reader who opens them sees them.
+      await page.evaluate(() => {
+        for (const details of document.querySelectorAll("details")) details.open = true;
+        for (const button of document.querySelectorAll<HTMLButtonElement>(".gatebtn")) button.click();
+      });
       const content = () => page.evaluate(() => document.body.innerText.replace(/\s+/g, ""));
       const wideContent = await content();
       await page.setViewportSize({ width, height: 800 });
@@ -217,16 +234,21 @@ for (const width of [320, 390, 1280]) {
 
       // A phone keeps this width and size of text, instead of shrinking a wide page.
       await expect(page.locator('meta[name="viewport"]')).toHaveAttribute("content", /\bwidth=device-width\b/);
-      for (const text of await page.locator("main :is(p, li, .katex, .code):visible").all()) {
-        expect(await text.evaluate((element) => parseFloat(getComputedStyle(element).fontSize))).toBeGreaterThanOrEqual(16);
-      }
+      // In one call, because a lesson has hundreds of these and a call for each takes too long.
+      const smallText = await page.locator("main :is(p, li, .katex, .code):visible").evaluateAll((elements) =>
+        elements
+          .filter((element) => parseFloat(getComputedStyle(element).fontSize) < 16)
+          .map((element) => element.outerHTML.slice(0, 100)),
+      );
+      expect(smallText).toEqual([]);
 
       // The page itself does not scroll sideways, and nothing is cut off.
       const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
       expect(pageWidth).toBeLessThanOrEqual(width);
       const outside = await page.locator("body *:visible").evaluateAll((elements) =>
         elements
-          .filter((element) => !element.closest(".formula > *, .code > *") && !element.closest(".katex-mathml"))
+          // A root sign is a very long shape that is cut to size, also in a formula within a sentence.
+          .filter((element) => !element.closest(".formula > *, .code > *, .hide-tail > *") && !element.closest(".katex-mathml"))
           .filter((element) => {
             const { left, right } = element.getBoundingClientRect();
             return left < 0 || right > document.documentElement.clientWidth;
@@ -236,8 +258,9 @@ for (const width of [320, 390, 1280]) {
       expect(outside).toEqual([]);
 
       // A formula on its own line scrolls only if its drawing is too wide, and then from its very start to its very end.
-      for (const formula of await page.locator(".formula").all()) {
-        const scrolled = await formula.evaluate((element) => {
+      // In one call too, for the same reason.
+      const formulas = await page.locator(".formula").evaluateAll((elements) =>
+        elements.map((element) => {
           // Not a range over the drawing, because a root sign is a very long shape that is cut to size.
           const pieces = [...element.querySelectorAll(".katex-base")];
           const end = () => pieces.at(-1)!.getBoundingClientRect().right;
@@ -257,7 +280,9 @@ for (const width of [320, 390, 1280]) {
             hiddenAtEnd: end() - box.right,
             scrollsDown: element.scrollHeight > element.clientHeight,
           };
-        });
+        }),
+      );
+      for (const scrolled of formulas) {
         expect(scrolled.drawnWidth).toBeGreaterThan(0);
         expect(scrolled.scrolls).toBe(scrolled.tooWide);
         expect(scrolled.hiddenAtStart).toBeLessThanOrEqual(1);
@@ -272,7 +297,7 @@ for (const width of [320, 390, 1280]) {
 
 test("a wide formula can be scrolled with the keyboard", async ({ page, browserName }) => {
   await page.setViewportSize({ width: 320, height: 800 });
-  await page.goto("./");
+  await page.goto("./technical-test/");
   const formula = page.locator("main > .formula").last();
   for (let i = 0; i < 10 && !(await formula.evaluate((element) => element === document.activeElement)); i++) {
     await page.keyboard.press("Tab");

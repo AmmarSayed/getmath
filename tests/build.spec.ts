@@ -11,13 +11,13 @@ test("a page with a valid status builds", async ({}, testInfo) => {
 
 test("a page without a status fails the build", async ({}, testInfo) => {
   const result = await buildWithPage(testInfo.outputPath("site"), withoutStatus);
-  expect(result.output).toContain("status: Invalid input");
+  expect(result.output).toMatch(/status: Invalid (input|option)/);
   expect(result.built).toBe(false);
 });
 
 test("a page with an unknown status fails the build", async ({}, testInfo) => {
   const result = await buildWithPage(testInfo.outputPath("site"), `${withoutStatus}\nstatus: approved`);
-  expect(result.output).toContain("status: Invalid input");
+  expect(result.output).toMatch(/status: Invalid (input|option)/);
   expect(result.built).toBe(false);
 });
 

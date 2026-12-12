@@ -20,7 +20,7 @@ const sentence = "It was checked with real Python before this page was published
 const ran = "The expected output is shown below. No code was run.";
 const cleared = "The expected output is hidden.";
 
-test.beforeEach(({ page, javaScriptEnabled }) => openPage(page, "", javaScriptEnabled));
+test.beforeEach(({ page, javaScriptEnabled }) => openPage(page, "technical-test/", javaScriptEnabled));
 
 test("the program on the page is the program in its file, and cannot be edited", async ({ page }) => {
   await expect(shownProgram(page)).toHaveText(program, { useInnerText: false });
@@ -146,7 +146,7 @@ test("nothing is requested from Colab, or prepared for it, until the link is fol
   const requests: string[] = [];
   context.on("request", (sent) => requests.push(sent.url()));
   await page.reload();
-  await openPage(page, "", true);
+  await openPage(page, "technical-test/", true);
   await run(page).click();
   await reset(page).click();
   await notebookLink(page).focus();
@@ -161,7 +161,7 @@ test.describe("the notebook link without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
   test("is shown, and leads to the same notebook", async ({ page }) => {
-    await page.goto("./");
+    await page.goto("./technical-test/");
     await expect(notebookLink(page)).toBeVisible();
     await expect(notebookLink(page)).toHaveAttribute("href", colab);
   });
@@ -231,7 +231,7 @@ test("a long line scrolls inside the block, which the keyboard can reach", async
 
 test("if the scripts fail to load, the buttons are off and a link leads to the output", async ({ page }) => {
   await page.route("**/*.js", (route) => route.abort());
-  await page.goto("./");
+  await page.goto("./technical-test/");
   await expect(page.getByText("The buttons are not working.")).toBeHidden();
   await expect(shownOutput(page)).toBeHidden();
   await expect(run(page)).toBeDisabled();
@@ -247,7 +247,7 @@ test("an output that the link shows stays when the scripts start late", async ({
     await released;
     await route.continue();
   });
-  await page.goto("./", { waitUntil: "commit" });
+  await page.goto("./technical-test/", { waitUntil: "commit" });
   await page.getByRole("link", { name: "See the expected output" }).click({ timeout: 10_000 });
   await expectRevealed(page);
   release();
