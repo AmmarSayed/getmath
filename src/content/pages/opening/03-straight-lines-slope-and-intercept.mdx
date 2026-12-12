@@ -1,0 +1,5207 @@
+---
+title: Straight lines, slope and intercept
+description: Discover how straight lines describe constant rates of change and use them to construct, interpret and evaluate a simple mathematical model.
+status: draft
+---
+
+## The story — Can a flipper tell us something about a penguin's mass?
+
+> **Animation: the opening story**
+>
+> Objective: Discover how a reference value and a constant rate of change can be combined to estimate a quantity.
+>
+> What the learner sees and does: Six frames accompany the six story sentences, with one picture per sentence; the learner advances manually and completes the retrieval opener after Frame 1.
+>
+> Frame 1: Three penguins appear beside their recorded flipper lengths of 181, 186 and 195 millimetres, illustrating that individual penguins have different measurements.
+>
+> Frame 2: A researcher examines a flipper measurement beside an empty field labelled "Estimated body mass", introducing the question of whether one quantity can help us estimate another.
+>
+> Frame 3: A reference card appears showing a flipper length of 200 mm and an estimated mass of 4200 g; explicitly label this as a reference point from our teaching model, not a recorded penguin observation.
+>
+> Frame 4: A flipper-length marker moves from 200 mm to 201 mm, while the estimated mass increases by 50 g; label both values as model-generated.
+>
+> Frame 5: The learner explores several changes from the reference length using a number line, with corresponding increases or decreases in estimated mass; show a shorter length as well as a longer one.
+>
+> Frame 6: The reference estimate and the calculated change combine into one mathematical rule, with the complete formula appearing for the first time.
+>
+> Prediction asked first: Pause after Frame 4 and before Frame 5: "If the flipper length is 204 millimetres instead of 200, how much should the estimated mass increase, and what should the new estimate be?"
+>
+> Feedback for right and wrong answers: Four additional millimetres produce an increase of 200 g and a new estimate of 4400 g; accepting 200 g as the complete estimate suggests confusion between a change and a final value; adding only 50 g suggests that the number of additional millimetres has not been considered. Reveal the four individual increases before combining them with the reference estimate.
+>
+> Accessible alternative (no dragging or pointing needed): Provide the six original story sentences with textual descriptions of their pictures, preserving the retrieval opener and prediction pause; provide keyboard-operable navigation, replay and a pause control, with no autoplay and static frame transitions when reduced motion is preferred.
+
+### Step 1
+
+Penguins can have different flipper lengths.
+
+### Step 2
+
+We want a simple rule whose estimated mass changes with flipper length.
+
+### Step 3
+
+We use a reference length of 200 millimetres and a reference estimate of 4200 grams.
+
+### Step 4
+
+Our rounded model increases the estimate by 50 grams for every additional millimetre.
+
+### Step 5
+
+The estimated change in mass is 50 times the change in length from the reference.
+
+### Step 6
+
+For flipper length $x$ in millimetres, our estimate in grams is $f(x)=4200+50(x-200)$.
+
+---
+
+An **estimate** is a value intended to approximate a quantity that we do not know exactly.
+
+A **mathematical model** is a mathematical representation of a situation or relationship that helps us describe, understand or estimate quantities.
+
+Our penguin rule is a simple mathematical model.
+
+It does not claim that every penguin with a particular flipper length has exactly the same body mass.
+
+Instead, it provides one estimated mass for each input length.
+
+The reference values in our story come from the teaching model. They are not additional measurements from the Palmer Penguins dataset.
+
+In this lesson, we will discover how such a rule works, how its graph behaves and how to interpret the numbers inside its formula.
+
+We will also begin to understand why a mathematically correct estimate may differ from an actual observation.
+
+## Retrieval opener
+
+Before continuing beyond the first story frame, recall four skills from Lessons 1 and 2.
+
+### Retrieval A — Calculate a signed difference
+
+**Automatically checked**
+
+Calculate:
+
+$$
+14-31
+$$
+
+**Hint 1:** The result is negative when we subtract a larger number from a smaller one.
+
+**Hint 2:** Find the difference between 31 and 14, then give it the appropriate sign.
+
+**Answer:**
+
+$$
+14-31=-17
+$$
+
+If you need a reminder, revisit Lesson 1.2.
+
+### Retrieval B — Read two graph points
+
+**Automatically checked**
+
+A coordinate grid contains two marked points, A and B.
+
+The horizontal and vertical axes both range from negative five to eight, with tick intervals of one.
+
+Point A lies four units to the left of the origin and six units above it.
+
+Point B lies three units to the right of the origin and two units below it.
+
+Write both ordered coordinate pairs.
+
+**Hint 1:** Read the horizontal coordinate first.
+
+**Hint 2:** Positions to the left of the origin and below it have negative coordinates.
+
+**Answer:**
+
+Point A:
+
+$$
+(-4,6)
+$$
+
+Point B:
+
+$$
+(3,-2)
+$$
+
+If you need a reminder, revisit Lesson 2.5.
+
+### Retrieval C — Evaluate a function
+
+**Automatically checked**
+
+Given:
+
+$$
+f(x)=3x+8
+$$
+
+calculate $f(7)$.
+
+**Hint 1:** Substitute seven for the input.
+
+**Hint 2:** Multiply three by seven before adding eight.
+
+**Answer:**
+
+$$
+f(7)=3\times7+8
+=21+8
+=29
+$$
+
+If you need a reminder, revisit Lesson 2.3.
+
+### Retrieval D — Identify coefficients and constants
+
+**Automatically checked**
+
+In the expression:
+
+$$
+9x-11
+$$
+
+identify the variable, its coefficient and the constant term, including its sign.
+
+**Hint 1:** The coefficient is the number multiplying the variable.
+
+**Hint 2:** Subtracting eleven is equivalent to adding negative eleven.
+
+**Answer:**
+
+- Variable: $x$.
+- Coefficient: $9$.
+- Constant term: $-11$.
+
+If you need a reminder, revisit Lesson 1.3.
+
+---
+
+## 3.1 Change in one quantity
+
+### Knowing a value is not the same as knowing how it changed
+
+Imagine that a research team stores water in a tank.
+
+At the beginning of an observation, the tank contains 45 litres.
+
+At the end, it contains 57 litres.
+
+Both measurements are useful.
+
+But suppose we want to answer a different question:
+
+How much did the amount of water change?
+
+Neither measurement answers that question by itself.
+
+We must compare them.
+
+### Initial and final values
+
+The value at the beginning of a comparison is called the **initial value**.
+
+The value at the end is called the **final value**.
+
+These words describe the order of our comparison.
+
+The initial value is not necessarily the smallest value.
+
+The final value is not necessarily the largest.
+
+Imagine a number line with a marker at 45 and another at 57.
+
+An arrow points from the initial marker to the final marker.
+
+The arrow shows both the size and direction of the change.
+
+### Prediction
+
+The amount of water changes from 45 litres to 57 litres.
+
+What number describes the change?
+
+Now reverse the situation.
+
+Suppose the amount changes from 57 litres to 45 litres.
+
+Should the change have the same sign?
+
+Predict both answers before continuing.
+
+### Experiment
+
+Count the distance between 45 and 57 on the number line.
+
+The numerical distance is twelve in either direction.
+
+But the two arrows point in opposite directions.
+
+One represents an increase.
+
+The other represents a decrease.
+
+We need a calculation that captures both the amount and direction of the change.
+
+### Calculating a signed change
+
+**Definition:** The signed change in a quantity is its final value minus its initial value.
+
+For the first situation:
+
+$$
+57-45=12
+$$
+
+The amount increases by twelve litres.
+
+For the reversed situation:
+
+$$
+45-57=-12
+$$
+
+The amount decreases by twelve litres.
+
+The negative sign communicates the direction of the change.
+
+We call this a **signed change** because its sign distinguishes an increase from a decrease.
+
+### Three possible directions
+
+| Final value compared with initial value | Signed change |
+|---|---|
+| Greater | Positive |
+| Smaller | Negative |
+| Equal | Zero |
+
+A positive change does not necessarily mean that the situation has improved.
+
+For example, an increase in equipment failures is a positive numerical change, but it is probably not welcome news.
+
+The sign tells us the mathematical direction, not whether the outcome is desirable.
+
+### Changes can start from negative values
+
+Suppose the temperature inside a storage chamber increases from negative six degrees Celsius to two degrees Celsius.
+
+Predict the change before calculating it.
+
+The final value is two.
+
+The initial value is negative six.
+
+Therefore:
+
+$$
+2-(-6)=2+6=8
+$$
+
+The temperature increases by eight degrees Celsius.
+
+The starting temperature was negative, but the change is positive.
+
+### Keep the subtraction order consistent
+
+When we calculate a change, we subtract the initial value from the final value.
+
+Reversing the order reverses the direction of the comparison.
+
+This will become especially important when we calculate changes in two quantities together.
+
+### Worked example
+
+A storage facility records an initial inventory of 86 units and a final inventory of 62 units.
+
+Calculate and interpret the signed change.
+
+First identify the final value:
+
+$$
+62
+$$
+
+Then subtract the initial value:
+
+$$
+62-86=-24
+$$
+
+The signed change is negative 24 units.
+
+In ordinary language, the inventory decreased by 24 units.
+
+Notice that the amount remaining is 62 units.
+
+The amount of change is negative 24 units.
+
+They answer different questions.
+
+### Practise
+
+#### L3.1-A — Identify the direction of change
+
+**Automatically checked · Supported practice**
+
+A measured quantity changes from 23 to 17.
+
+Calculate its signed change.
+
+**Hint 1:** Identify the initial and final values.
+
+**Hint 2:** Subtract 23 from 17.
+
+**Answer:**
+
+$$
+17-23=-6
+$$
+
+The quantity decreased by six units.
+
+#### L3.1-B — Work with a negative initial value
+
+**Automatically checked**
+
+A temperature changes from negative eight degrees Celsius to five degrees Celsius.
+
+Calculate the signed change.
+
+**Hint 1:** Subtract the initial temperature from the final temperature.
+
+**Hint 2:** Subtracting negative eight is equivalent to adding eight.
+
+**Answer:**
+
+$$
+5-(-8)=5+8=13
+$$
+
+The temperature increased by 13 degrees Celsius.
+
+#### L3.1-C — Distinguish a change from a final value
+
+**Paper · Self-marked**
+
+A machine initially contains 32 litres of oil and later contains 27 litres.
+
+A colleague says that the change in the amount of oil is 27 litres.
+
+Explain the mistake and calculate the correct signed change.
+
+**Hint 1:** Distinguish the amount remaining from the difference between the measurements.
+
+**Hint 2:** Calculate the final amount minus the initial amount.
+
+**Full solution:**
+
+The value of 27 litres is the final amount of oil, not its change.
+
+The signed change is:
+
+$$
+27-32=-5
+$$
+
+The amount decreased by five litres.
+
+**Self-marking checklist:**
+
+- I identified 27 litres as the final value.
+- I used final value minus initial value.
+- I obtained a negative change.
+- I interpreted the result as a decrease of five litres.
+
+---
+
+## 3.2 Comparing two changes
+
+### Which machine works faster?
+
+Imagine two machines filling separate storage tanks.
+
+Over a period of three minutes, Machine A adds 12 litres of water.
+
+Over a period of eight minutes, Machine B also adds 12 litres of water.
+
+The total increase is the same.
+
+But do the machines fill their tanks at the same speed?
+
+Machine A completes the increase in less time.
+
+We need a way to compare a change in one quantity with a change in another.
+
+### Picture two directions
+
+Imagine a graph with:
+
+- Time in minutes on the horizontal axis.
+- Water added in litres on the vertical axis.
+
+We can represent Machine A using two points:
+
+$$
+(0,0)
+$$
+
+and
+
+$$
+(3,12)
+$$
+
+We can represent Machine B using:
+
+$$
+(0,0)
+$$
+
+and
+
+$$
+(8,12)
+$$
+
+In each case, the vertical change is twelve litres.
+
+The horizontal changes differ.
+
+Now imagine travelling from the first point to the second point in two movements.
+
+First, move horizontally until you reach the second point's horizontal position.
+
+Then, move vertically until you reach the second point.
+
+Together with the straight segment joining the two points, these movements form a triangle.
+
+We will call this a **change triangle**.
+
+Its horizontal side represents the horizontal change.
+
+Its vertical side represents the vertical change.
+
+When either change is zero, the triangle collapses into a single horizontal or vertical segment.
+
+### Prediction
+
+Both machines add twelve litres.
+
+Which machine adds more water per minute?
+
+Is knowing only the vertical change enough to answer the question?
+
+Which calculation gives the amount of water added per minute?
+
+A. Vertical change divided by horizontal change.
+
+B. Horizontal change divided by vertical change.
+
+C. Vertical change alone.
+
+Make your prediction before experimenting.
+
+> **Interaction I3.1: Compare two changes**
+>
+> Objective: Discover how the horizontal and vertical changes between two points determine the output change per unit of input change.
+>
+> What the learner sees and does: Display a coordinate grid with horizontal values from negative 6 to 6 and vertical values from negative 12 to 12, with tick intervals of 1 horizontally and 2 vertically; allow two labelled points, A and B, to be dragged or selected using whole-number coordinates. Start with A at $(0,0)$ and B at $(2,6)$. After the learner predicts both signed changes and their quotient, reveal the change triangle, directional arrows, numerical changes and calculation. Moving either point hides the new quotient until another prediction is submitted. Include a comparison preset changing B to $(4,6)$ while A remains fixed, followed by an option to reverse the order of the points. Provide a straight-line investigation mode containing selectable points $(-4,-5)$, $(-2,-2)$, $(0,1)$, $(2,4)$ and $(4,7)$ on the same geometric straight line; allow the learner to compare several different pairs. Also include horizontal and vertical point configurations for investigation in Section 3.3.
+>
+> Prediction asked first: For the initial configuration, predict the horizontal change, the vertical change and the vertical change per unit of horizontal change; then predict whether the quotient will increase, decrease or remain unchanged if B moves horizontally from $(2,6)$ to $(4,6)$ without changing height.
+>
+> Feedback for right and wrong answers, naming the misconception a wrong answer suggests: The initial changes are 2 horizontally and 6 vertically, giving a quotient of 3; moving B to $(4,6)$ preserves the vertical change but changes the quotient to 1.5. Reporting 6 in both cases reveals M3.1, treating vertical change alone as the rate; calculating horizontal change divided by vertical change reveals M3.2. Show the quantities and their order explicitly. In straight-line investigation mode, reveal that the selected point pairs have matching quotients, while explaining that checking examples is not a general geometric proof. When the horizontal change is zero, do not attempt division; report that the calculation is undefined.
+>
+> Accessible alternative (no dragging or pointing needed): Provide labelled coordinate fields for both points, keyboard-operable preset selectors, a point-order reversal control, fields for predicting both changes and their quotient, and a textual description of each revealed movement. Include a comparison table with horizontal change, vertical change and quotient.
+
+### What the experiment reveals
+
+For Machine A, the vertical change is twelve litres.
+
+The horizontal change is three minutes.
+
+Divide the amount of water added by the time taken:
+
+$$
+\frac{12}{3}=4
+$$
+
+Machine A adds an average of four litres per minute over the stated interval.
+
+For Machine B:
+
+$$
+\frac{12}{8}=1.5
+$$
+
+Machine B adds an average of 1.5 litres per minute over its stated interval.
+
+Although both machines add the same total amount of water, Machine A adds more water per minute.
+
+### Why divide in this direction?
+
+We want to know the output change for each unit of input change.
+
+Therefore, we divide the output change by the input change.
+
+The units help us understand the result.
+
+In our filling-machine example:
+
+$$
+\frac{\text{litres}}{\text{minutes}}
+$$
+
+means litres per minute.
+
+If we reverse the division, we obtain minutes per litre.
+
+That is a different quantity.
+
+It tells us how much time corresponds to one litre rather than how many litres correspond to one minute.
+
+Both calculations can be meaningful, but they answer different questions.
+
+### Introduce a rate of change
+
+A **rate of change** describes how much one quantity changes relative to a change in another.
+
+Between two selected input-output points, we calculate the average rate of change by dividing their output change by their input change.
+
+$$
+\frac{\text{output change}}{\text{input change}}
+$$
+
+When inputs are on the horizontal axis and outputs are on the vertical axis, this becomes:
+
+$$
+\frac{\text{vertical change}}{\text{horizontal change}}
+$$
+
+The horizontal change must be non-zero.
+
+As we established in Lesson 1.4, division by zero is undefined.
+
+We have not yet established that a rate remains constant throughout a relationship.
+
+At this stage, we are comparing two selected points.
+
+### Keep both changes in the same direction
+
+Suppose we travel from an earlier point to a later point.
+
+We must calculate both changes using that same direction.
+
+If we reverse the direction of comparison, we must reverse both subtractions.
+
+We cannot compare the horizontal change from the first point to the second and the vertical change from the second point to the first.
+
+That would combine two different directions of travel.
+
+### Worked example — Interpret the units
+
+A tank contains 19 litres of water at the beginning of an observation and 61 litres six minutes later.
+
+Calculate the average increase in water volume per minute.
+
+The vertical change is:
+
+$$
+61-19=42
+$$
+
+The horizontal change is:
+
+$$
+6-0=6
+$$
+
+Divide:
+
+$$
+\frac{42}{6}=7
+$$
+
+The average rate of change is seven litres per minute.
+
+This calculation does not establish that the tank received exactly seven litres during every individual minute.
+
+We would need further information to establish that the rate remained constant.
+
+### Practise
+
+#### L3.2-A — Calculate both changes
+
+**Automatically checked · Supported practice**
+
+A graph contains the points:
+
+$$
+(2,7)
+$$
+
+and
+
+$$
+(6,16)
+$$
+
+Using the first point as the initial point, calculate:
+
+1. The horizontal change.
+2. The vertical change.
+3. The vertical change divided by the horizontal change.
+
+**Hint 1:** Subtract corresponding coordinates in the same order.
+
+**Hint 2:** The horizontal change is four and the vertical change is nine.
+
+**Answer:**
+
+Horizontal change:
+
+$$
+6-2=4
+$$
+
+Vertical change:
+
+$$
+16-7=9
+$$
+
+Quotient:
+
+$$
+\frac{9}{4}=2.25
+$$
+
+Decimal tolerance: $\pm 0.000001$.
+
+Accept the exact fraction $\frac{9}{4}$.
+
+#### L3.2-B — Interpret a negative rate
+
+**Automatically checked**
+
+A tank contains 73 litres at time two minutes and 55 litres at time seven minutes.
+
+Calculate its average rate of change in litres per minute.
+
+**Hint 1:** The water volume decreases, so its signed change is negative.
+
+**Hint 2:** Divide the change of negative 18 litres by the time change of five minutes.
+
+**Answer:**
+
+$$
+\frac{55-73}{7-2}
+=\frac{-18}{5}
+=-3.6
+$$
+
+The average rate of change is negative 3.6 litres per minute.
+
+Decimal tolerance: $\pm 0.000001$ litres per minute.
+
+#### L3.2-C — Same rise, different horizontal change
+
+**Paper · Self-marked**
+
+Two graphs describe abstract numerical relationships.
+
+Graph A contains the points $(1,4)$ and $(3,19)$.
+
+Graph B contains the points $(2,6)$ and $(8,21)$.
+
+A learner claims that both relationships have the same rate of change between their selected points because both vertical changes equal fifteen.
+
+Calculate both rates and explain the mistake.
+
+**Hint 1:** Compare the horizontal changes as well as the vertical changes.
+
+**Hint 2:** Divide fifteen by each relationship's horizontal change.
+
+**Full solution:**
+
+For Graph A:
+
+$$
+\text{Horizontal change}=3-1=2
+$$
+
+$$
+\text{Vertical change}=19-4=15
+$$
+
+Therefore:
+
+$$
+\frac{15}{2}=7.5
+$$
+
+For Graph B:
+
+$$
+\text{Horizontal change}=8-2=6
+$$
+
+$$
+\text{Vertical change}=21-6=15
+$$
+
+Therefore:
+
+$$
+\frac{15}{6}=2.5
+$$
+
+The rates differ.
+
+A vertical change of fifteen occurs across two input units in Graph A but across six input units in Graph B.
+
+Vertical change alone is therefore insufficient.
+
+Decimal tolerance for each quotient: $\pm 0.000001$.
+
+**Self-marking checklist:**
+
+- I calculated both horizontal changes.
+- I calculated both vertical changes.
+- I divided vertical change by horizontal change.
+- I explained why the rates differ despite matching vertical changes.
+
+---
+
+## 3.3 Slope
+
+### What makes one line rise faster than another?
+
+In Lesson 2, we saw straight-line graphs that rise and graphs that remain horizontal.
+
+We also promised to investigate lines that fall.
+
+We now have a calculation that allows us to compare their behaviour.
+
+Return to the change triangle.
+
+When the graph rises as we move from left to right, its vertical change is positive.
+
+When the graph falls as we move from left to right, its vertical change is negative.
+
+A horizontal graph has no vertical change.
+
+We can describe these behaviours using one numerical quantity.
+
+### Prediction
+
+Imagine three straight lines.
+
+For the same positive horizontal change of two units:
+
+- Line A rises by six units.
+- Line B falls by six units.
+- Line C has no vertical change.
+
+Predict the sign of the vertical change divided by the horizontal change for each line.
+
+Then calculate the three quotients.
+
+### The definition of slope
+
+We call the quotient of vertical change divided by horizontal change the **slope** between two points.
+
+We use the letter $m$ to represent slope.
+
+**Definition:** For two points with different horizontal coordinates, their slope is:
+
+$$
+m=\frac{\text{vertical change}}{\text{horizontal change}}
+$$
+
+Equivalently:
+
+$$
+m=
+\frac{\text{final vertical coordinate}-\text{initial vertical coordinate}}
+{\text{final horizontal coordinate}-\text{initial horizontal coordinate}}
+$$
+
+The horizontal coordinates must differ so that the denominator is non-zero.
+
+Slope describes the change in the vertical quantity per unit change in the horizontal quantity.
+
+When the horizontal and vertical quantities have measurement units, slope has units too.
+
+### Interpret positive, negative and zero slope
+
+For Line A:
+
+$$
+m=\frac{6}{2}=3
+$$
+
+The slope is positive.
+
+For Line B:
+
+$$
+m=\frac{-6}{2}=-3
+$$
+
+The slope is negative.
+
+For Line C:
+
+$$
+m=\frac{0}{2}=0
+$$
+
+The slope is zero.
+
+When we consider a straight line from left to right:
+
+| Slope | Behaviour |
+|---|---|
+| Positive | The line rises. |
+| Negative | The line falls. |
+| Zero | The line is horizontal. |
+
+We have now met the falling lines promised in Lesson 2.
+
+### Experiment with the slope
+
+Imagine several straight lines passing through the same point on the vertical axis.
+
+What happens if we change their slope while keeping that shared point fixed?
+
+Before revealing the graphs, predict:
+
+- What will happen when the slope changes from positive to negative?
+- What will happen when the slope becomes zero?
+- Which direction will the output move when the input increases?
+
+> **Interaction I3.2: Change the slope**
+>
+> Objective: Discover how the sign and numerical size of slope affect the behaviour of a straight line while its output at zero remains fixed.
+>
+> What the learner sees and does: Display a graph containing a fixed point at $(0,2)$ and a slider labelled "Slope, m", initially set to 1.5, with values from negative 4 to 4 in steps of 0.5; use a horizontal plotting range from negative 3 to 3 with tick intervals of 1, and a vertical range from negative 16 to 16 with tick intervals of 2. The learner changes the slope and predicts the output at an input of 3 before revealing the new graph. After each prediction, display the line, a change triangle spanning one horizontal unit and a table of outputs at inputs negative 3, negative 1, zero, one and three. Keep the previously revealed line available as a labelled comparison. Do not introduce the general symbolic line formula at this stage; construct the displayed relationship using the fixed output at zero and the selected change per input unit.
+>
+> Prediction asked first: Starting from the output value of 2 at input zero, what output will a positive slope of 1.5 produce at input 3; what will happen to the graph if the slope becomes zero or negative?
+>
+> Feedback for right and wrong answers, naming the misconception a wrong answer suggests: The starting setting produces an output of 6.5 at input 3; a zero slope produces a horizontal line at output 2; a negative slope produces a falling line. Predicting that a negative slope must produce negative outputs everywhere confuses a rate with an output value. Predicting that zero slope means undefined slope reveals M3.4. Display the one-unit change triangle to distinguish the fixed starting value from the amount of change.
+>
+> Accessible alternative (no dragging or pointing needed): Provide a labelled numerical slope field, increment and decrement controls, an output prediction field, a before-and-after table and a textual description of whether the line rises, falls or remains horizontal; report the vertical change corresponding to one horizontal unit.
+
+### What did changing the slope reveal?
+
+A larger positive slope means a larger positive output change for the same positive input change.
+
+A negative slope means that the output decreases when the input increases.
+
+A zero slope means that the output remains unchanged as the input changes.
+
+However, a negative slope does not require the output itself to be negative.
+
+For example, a line may fall from an output of 100 to an output of 90.
+
+Both outputs are positive.
+
+The change is negative.
+
+Keep the value of an output separate from the direction in which it is changing.
+
+### Worked example — Find the slope between two points
+
+Consider the points:
+
+$$
+(1,3)
+$$
+
+and
+
+$$
+(4,9)
+$$
+
+Predict the sign of their slope before calculating it.
+
+The horizontal change is:
+
+$$
+4-1=3
+$$
+
+The vertical change is:
+
+$$
+9-3=6
+$$
+
+Substitute into the slope definition:
+
+$$
+m=\frac{6}{3}
+$$
+
+Simplify:
+
+$$
+m=2
+$$
+
+The output increases by two units per unit increase in input between these points.
+
+### Does reversing the point order change the slope?
+
+Suppose we calculate the slope using the same two points but start at the second point.
+
+Our direction of comparison is now reversed.
+
+Predict what will happen.
+
+Will the slope become negative two?
+
+Will it remain positive two?
+
+Calculate both changes before deciding.
+
+The horizontal change becomes:
+
+$$
+1-4=-3
+$$
+
+The vertical change becomes:
+
+$$
+3-9=-6
+$$
+
+Therefore:
+
+$$
+m=\frac{-6}{-3}=2
+$$
+
+The slope has not changed.
+
+Both directions of comparison produce the same quotient.
+
+### Derivation — Why reversing both changes preserves slope
+
+Let $h$ represent the original horizontal change.
+
+Let $v$ represent the original vertical change.
+
+These are temporary symbols for the two signed changes.
+
+Assume that $h$ is non-zero.
+
+The original slope is:
+
+$$
+m=\frac{v}{h}
+$$
+
+Reversing the direction of comparison changes the signs of both quantities.
+
+The reversed vertical change is $-v$.
+
+The reversed horizontal change is $-h$.
+
+The new quotient is:
+
+$$
+\frac{-v}{-h}
+$$
+
+Multiply both the numerator and the denominator by negative one:
+
+$$
+\frac{(-1)(-v)}{(-1)(-h)}
+$$
+
+Simplify:
+
+$$
+\frac{v}{h}
+$$
+
+This is the original slope.
+
+Multiplying both parts of a fraction by the same non-zero number preserves its value.
+
+**Result established here:** Reversing the order of two points preserves their slope, provided that their horizontal coordinates differ.
+
+The important condition is that both subtraction orders must be reversed together.
+
+### Horizontal and vertical lines
+
+A horizontal line and a vertical line may both look simple, but their slopes behave differently.
+
+Consider two distinct points on a horizontal line:
+
+$$
+(-2,7)
+$$
+
+and
+
+$$
+(5,7)
+$$
+
+Their vertical coordinates are equal.
+
+Now consider two distinct points on a vertical line:
+
+$$
+(4,-1)
+$$
+
+and
+
+$$
+(4,8)
+$$
+
+Their horizontal coordinates are equal.
+
+Before calculating, predict which line has zero slope and which has undefined slope.
+
+Return to Interaction I3.1 and select its horizontal and vertical configurations.
+
+### Horizontal slope
+
+For the horizontal line:
+
+$$
+\text{Vertical change}=7-7=0
+$$
+
+$$
+\text{Horizontal change}=5-(-2)=7
+$$
+
+Therefore:
+
+$$
+m=\frac{0}{7}=0
+$$
+
+A horizontal line has zero slope because the vertical change is zero while the horizontal change is non-zero.
+
+### Vertical slope
+
+For the vertical line:
+
+$$
+\text{Vertical change}=8-(-1)=9
+$$
+
+$$
+\text{Horizontal change}=4-4=0
+$$
+
+The slope calculation would require:
+
+$$
+\frac{9}{0}
+$$
+
+This division is undefined.
+
+We therefore say that a vertical line has undefined slope.
+
+We do not say that its slope is zero.
+
+We also do not assign it an ordinary numerical value called infinity.
+
+**Results established here:**
+
+- A horizontal line has zero slope.
+- A vertical line has undefined slope.
+
+Both results follow directly from the slope definition and the rules of division.
+
+A complete vertical line also fails the function requirement from Lesson 2 when the horizontal coordinate is treated as the input: the same input corresponds to multiple vertical coordinates.
+
+### Does the slope depend on which points we choose?
+
+Imagine a non-vertical straight line.
+
+Mark several different pairs of points on it.
+
+Draw a change triangle for each pair.
+
+Some triangles will be larger than others.
+
+Will their slopes differ because the triangles have different sizes?
+
+### Prediction
+
+Consider two point pairs selected from the same geometric straight line.
+
+One pair has a horizontal change of two and a vertical change of three.
+
+The other has a horizontal change of six and a vertical change of nine.
+
+Predict whether their slopes are equal.
+
+Use the straight-line investigation mode in Interaction I3.1 to compare further point pairs.
+
+### The geometric fact behind straight lines
+
+For the first pair:
+
+$$
+m=\frac{3}{2}=1.5
+$$
+
+For the second pair:
+
+$$
+m=\frac{9}{6}=1.5
+$$
+
+The second change triangle is larger.
+
+But its horizontal and vertical side lengths have increased by the same factor.
+
+Their quotient remains unchanged.
+
+In geometry, triangles with the same shape but possibly different sizes are called **similar triangles**.
+
+Corresponding side lengths of similar triangles have matching proportions.
+
+A proportion describes how quantities compare through division.
+
+For a rising or falling straight line, the change triangles formed from different pairs of points have the same shape because their sloping sides follow the same straight line and their other sides follow the horizontal and vertical directions.
+
+This explains the geometric idea behind constant slope.
+
+If we enlarge one of these triangles, its horizontal and vertical lengths increase by the same factor.
+
+Their quotient does not change.
+
+The direction of the line determines whether the signed quotient is positive or negative.
+
+Horizontal lines are the separate zero-slope case that we have already established directly.
+
+**Geometric result stated here, not proved here:** Every non-vertical geometric straight line has the same slope between any two distinct points on that line.
+
+The general geometric justification rests on similar triangles.
+
+Our examples illustrate the result, but they do not constitute a proof for every possible straight line.
+
+This distinction matters.
+
+We are using a geometric fact about straight lines to interpret their slopes.
+
+In Section 3.5, we will take a different route and begin with a mathematical rule whose rate of change is assumed to be constant.
+
+### Can a graph look steeper without its slope changing?
+
+Imagine displaying exactly the same straight line on two differently scaled graphs.
+
+On one graph, the vertical-axis intervals represent single units.
+
+On another graph, the same physical spacing on the screen represents two vertical units.
+
+The numerical points have not changed.
+
+But the line may appear flatter on the second graph.
+
+### Prediction
+
+Suppose a line has two marked points:
+
+$$
+(0,1)
+$$
+
+and
+
+$$
+(2,4)
+$$
+
+If we change only the axis scale, will the slope calculated from those coordinates change?
+
+> **Interaction I3.4: Change the scale, not the slope**
+>
+> Objective: Distinguish numerical slope from the apparent steepness of a graph.
+>
+> What the learner sees and does: Display the same line through $(0,1)$ and $(2,4)$ in two graph panels of equal physical size. Initially, both panels display a horizontal range from negative 4 to 4 and a vertical range from negative 4 to 4, with tick intervals of 1. Keep the first panel fixed. In the second panel, allow horizontal tick intervals of 0.5, 1 or 2 units and vertical tick intervals of 0.5, 1, 2 or 4 units, using eight equal screen intervals on each axis. Keep the origin centred and let the displayed numerical ranges expand or contract accordingly. If a selected scale moves a marked point beyond the viewing window, preserve its coordinates in the accompanying table and show a clear out-of-view indicator. Before each scale change, request a prediction about apparent steepness and numerical slope. Reveal the same coordinate-based calculation in both panels after prediction.
+>
+> Prediction asked first: If the vertical tick interval increases from 1 to 2 while the horizontal tick interval stays at 1, will the line look flatter, and will its numerical slope change?
+>
+> Feedback for right and wrong answers, naming the misconception a wrong answer suggests: The second line appears flatter when the vertical numerical range expands, but both panels retain a slope of 1.5 because their selected coordinate values are unchanged. Predicting that the slope changes merely because the appearance changes reveals M3.6. Display the numerical horizontal and vertical changes alongside the visual change triangles to reinforce the distinction.
+>
+> Accessible alternative (no dragging or pointing needed): Provide labelled axis-scale selectors, the original coordinate pairs, a table comparing the numerical ranges and unchanged slope, and a textual description of whether the displayed line becomes visually flatter or steeper.
+
+### What the scale experiment reveals
+
+Using the coordinates:
+
+$$
+m=\frac{4-1}{2-0}
+=\frac{3}{2}
+=1.5
+$$
+
+The slope is 1.5 regardless of how we display the axes.
+
+The apparent angle of a line depends on how numerical values are represented on the screen or page.
+
+Its numerical slope depends on the coordinate values.
+
+A visually steep line is not sufficient evidence of a large numerical slope unless we understand the scales being used.
+
+### Worked example — A falling line
+
+Consider the points:
+
+$$
+(-2,8)
+$$
+
+and
+
+$$
+(2,-4)
+$$
+
+Calculate the horizontal change:
+
+$$
+2-(-2)=4
+$$
+
+Calculate the vertical change:
+
+$$
+-4-8=-12
+$$
+
+Calculate the slope:
+
+$$
+m=\frac{-12}{4}=-3
+$$
+
+The line falls by three vertical units for each unit of increase in the horizontal coordinate.
+
+### Practise
+
+#### L3.3-A — Calculate a slope
+
+**Automatically checked · Supported practice**
+
+Calculate the slope of the straight line through:
+
+$$
+(-4,-7)
+$$
+
+and
+
+$$
+(2,14)
+$$
+
+**Hint 1:** Calculate the two coordinate changes using the same point order.
+
+**Hint 2:** Divide the vertical change of 21 by the horizontal change of six.
+
+**Answer:**
+
+$$
+m=\frac{14-(-7)}{2-(-4)}
+=\frac{21}{6}
+=3.5
+$$
+
+The line has positive slope.
+
+Decimal tolerance: $\pm 0.000001$.
+
+#### L3.3-B — Reverse the point order
+
+**Automatically checked**
+
+A straight line passes through:
+
+$$
+(1,15)
+$$
+
+and
+
+$$
+(9,-5)
+$$
+
+Calculate its slope starting from the second point and ending at the first point.
+
+**Hint 1:** Reverse both subtraction orders.
+
+**Hint 2:** The vertical change is positive 20, while the horizontal change is negative eight.
+
+**Answer:**
+
+$$
+m=\frac{15-(-5)}{1-9}
+=\frac{20}{-8}
+=-2.5
+$$
+
+The slope remains negative even though we travelled along the line in the opposite direction.
+
+Decimal tolerance: $\pm 0.000001$.
+
+#### L3.3-C — Distinguish zero from undefined
+
+**Automatically checked**
+
+Classify the slope of each line as zero or undefined.
+
+Line A passes through $(3,-5)$ and $(3,12)$.
+
+Line B passes through $(-6,4)$ and $(8,4)$.
+
+**Hint 1:** Determine which coordinate remains unchanged for each line.
+
+**Hint 2:** A zero denominator makes the quotient undefined; a zero numerator with a non-zero denominator gives zero.
+
+**Answer:**
+
+Line A:
+
+$$
+\frac{12-(-5)}{3-3}
+=\frac{17}{0}
+$$
+
+The slope is undefined.
+
+Line B:
+
+$$
+m=\frac{4-4}{8-(-6)}
+=\frac{0}{14}
+=0
+$$
+
+The slope is zero.
+
+#### L3.3-D — Interpret differently scaled graphs
+
+**Paper · Self-marked**
+
+Two graphs display the same straight line through the points:
+
+$$
+(2,1)
+$$
+
+and
+
+$$
+(7,12)
+$$
+
+The second graph uses a larger vertical tick interval than the first, with both graphs displayed at the same size and with the same horizontal scale.
+
+Explain why the second line appears flatter and calculate the numerical slope in both graphs.
+
+**Hint 1:** The plotting scale does not change the underlying coordinate values.
+
+**Hint 2:** Calculate the vertical change of eleven and divide by the horizontal change of five.
+
+**Full solution:**
+
+The slope is:
+
+$$
+m=\frac{12-1}{7-2}
+=\frac{11}{5}
+=2.2
+$$
+
+The slope equals 2.2 in both graphs.
+
+The second graph represents a larger numerical vertical interval within the same physical screen distance.
+
+The same vertical numerical change therefore occupies less physical space.
+
+This makes the displayed line appear flatter without changing its slope.
+
+Decimal tolerance: $\pm 0.000001$.
+
+**Self-marking checklist:**
+
+- I calculated the correct coordinate differences.
+- I obtained the same numerical slope for both graphs.
+- I distinguished apparent steepness from numerical slope.
+- I explained the effect of changing the vertical-axis scale.
+
+---
+
+## 3.4 Intercept
+
+### Where does a straight line cross the vertical axis?
+
+Imagine weighing food inside an empty container.
+
+The food's mass can change as we add or remove food.
+
+But even when the container holds no food, the scale still displays the mass of the container.
+
+Suppose the empty container weighs 240 grams.
+
+If the horizontal axis represents food mass and the vertical axis represents the combined mass, the graph includes a point representing zero grams of food and 240 grams of total mass.
+
+That point is:
+
+$$
+(0,240)
+$$
+
+It lies on the vertical axis.
+
+This starting reference is different from the rate at which the total mass changes as food is added.
+
+We need a separate way to describe it.
+
+### The vertical intercept
+
+Recall from Lesson 2 that the vertical axis contains points whose horizontal coordinate is zero.
+
+The point where a straight line crosses the vertical axis is called its **vertical intercept point**.
+
+The vertical coordinate of that point is called its **vertical intercept value**.
+
+We often shorten this to **intercept** when the meaning is clear.
+
+We use the letter $b$ for the vertical intercept value.
+
+The corresponding point is:
+
+$$
+(0,b)
+$$
+
+**Definition:** For a function defined at input zero, its vertical intercept value is its output at zero.
+
+For our container example:
+
+$$
+b=240
+$$
+
+The intercept value is 240 grams.
+
+The intercept point is $(0,240)$.
+
+The value and the point are related, but they are not identical descriptions.
+
+### Picture changing the intercept
+
+Imagine three straight lines that all rise at the same rate.
+
+One crosses the vertical axis above the origin.
+
+Another crosses at the origin.
+
+The third crosses below the origin.
+
+Their directions are the same.
+
+Their vertical positions differ.
+
+What happens when we move a line upwards without changing its rate of change?
+
+### Prediction
+
+Suppose a line has a fixed slope of 1.5.
+
+Its intercept changes from negative one to three.
+
+Predict:
+
+- Whether its output at zero changes.
+- Whether its output at other inputs changes.
+- Whether its slope changes.
+
+> **Interaction I3.3: Move the line without changing its rate**
+>
+> Objective: Distinguish changes in the vertical intercept from changes in slope.
+>
+> What the learner sees and does: Display a straight line with fixed slope 1.5 and a slider labelled "Vertical intercept, b", initially set to negative 1, ranging from negative 6 to 6 in steps of 1. Use a horizontal plotting range from negative 4 to 4 with tick intervals of 1 and a vertical range from negative 16 to 16 with tick intervals of 2. Show the current intercept point and a table with inputs negative 4, zero and four. When the learner selects a new intercept, hide the new line and outputs until predictions are submitted. After prediction, reveal the updated line alongside the previous one, retain an identical one-unit change triangle for each, and report the output differences at all three inputs. Include a preset changing the intercept from negative 1 to 3.
+>
+> Prediction asked first: If the intercept increases from negative 1 to 3 while the slope remains 1.5, by how much will the output at each input change, and will the line's slope change?
+>
+> Feedback for right and wrong answers, naming the misconception a wrong answer suggests: Every output increases by four units, while the slope remains 1.5; the intercept point moves from $(0,-1)$ to $(0,3)$. Predicting that the slope changes confuses vertical position with rate of change. Identifying the first visible or recorded point as the intercept reveals M3.7. Include a view in which the visible or selected data points begin at a positive input, while the intercept remains defined by input zero.
+>
+> Accessible alternative (no dragging or pointing needed): Provide a numerical intercept field, increment and decrement controls, prediction fields for the output changes, and a table comparing previous and new outputs; describe the intercept point and unchanged slope in text.
+
+### What the experiment reveals
+
+Initially, the output at zero is negative one.
+
+After the change, it is three.
+
+The intercept has increased by:
+
+$$
+3-(-1)=4
+$$
+
+The output at every other permitted input has also increased by four units.
+
+The rate of change remains the same.
+
+We describe this movement as a **vertical translation**.
+
+A translation moves a shape or graph without changing its shape or orientation.
+
+Here, the line moves vertically while preserving its slope.
+
+### Is the intercept the first observation?
+
+Imagine that a researcher measures a quantity only at inputs two, four and six.
+
+The first recorded input is two.
+
+However, the vertical intercept is associated with input zero, not input two.
+
+If the underlying mathematical rule is defined at zero, we can calculate its intercept even when zero is absent from the observation table.
+
+If the rule is restricted to inputs that exclude zero, its displayed graph may have no vertical intercept point.
+
+For example, a mathematical rule might describe measurements only between inputs ten and twenty.
+
+Extending the same formula to zero could produce a mathematical reference value, but that value would lie outside the restricted relationship.
+
+Distinguish the intercept of the underlying extended line from the points that actually belong to the permitted graph.
+
+### A mathematical intercept may not describe a physical quantity
+
+Our penguin model uses flipper length to estimate body mass.
+
+Its meaningful use concerns real penguins and their plausible flipper lengths.
+
+The underlying mathematical expression can also be evaluated at a flipper length of zero.
+
+But the resulting intercept need not describe a physically possible penguin.
+
+We will calculate that intercept in Section 3.7.
+
+For now, remember that a mathematical reference value is not automatically a meaningful physical measurement.
+
+### Worked example — Interpret a scale reading
+
+A scale displays the total mass of a container and its contents.
+
+The empty container weighs 240 grams.
+
+Let $x$ represent the mass of the contents in grams.
+
+Let $y$ represent the combined mass displayed by the scale, also in grams.
+
+When the container is empty:
+
+$$
+x=0
+$$
+
+and:
+
+$$
+y=240
+$$
+
+Therefore, the vertical intercept value is:
+
+$$
+b=240
+$$
+
+The intercept point is:
+
+$$
+(0,240)
+$$
+
+Here, the intercept has a direct physical meaning: it is the mass of the empty container.
+
+If we add one gram of contents, the total mass increases by one gram.
+
+The slope is one gram of total mass per gram of contents.
+
+The slope and intercept describe different aspects of the same relationship.
+
+### Practise
+
+#### L3.4-A — Identify the intercept value and point
+
+**Automatically checked · Supported practice**
+
+A straight line passes through the point:
+
+$$
+(0,-8)
+$$
+
+Identify its vertical intercept value and vertical intercept point.
+
+**Hint 1:** The intercept value is the output at zero.
+
+**Hint 2:** The complete point contains both the horizontal and vertical coordinates.
+
+**Answer:**
+
+Intercept value:
+
+$$
+b=-8
+$$
+
+Intercept point:
+
+$$
+(0,-8)
+$$
+
+#### L3.4-B — Predict a vertical translation
+
+**Automatically checked**
+
+A straight line's slope remains fixed while its intercept changes from two to eleven.
+
+By how much does the output at any fixed input change?
+
+**Hint 1:** Only the vertical position of the line changes.
+
+**Hint 2:** Subtract the old intercept from the new intercept.
+
+**Answer:**
+
+$$
+11-2=9
+$$
+
+Every output increases by nine units.
+
+The slope remains unchanged.
+
+#### L3.4-C — Interpret an unobserved intercept
+
+**Paper · Self-marked**
+
+A delivery company uses a mathematical pricing rule that includes a fixed charge of 35 pounds plus an additional charge based on distance.
+
+Its observation table begins with a recorded delivery distance of five kilometres.
+
+A learner claims that the charge for that first recorded delivery is the vertical intercept.
+
+Explain the mistake.
+
+Assume the pricing rule is defined at a distance of zero.
+
+**Hint 1:** The vertical intercept is determined by the input value zero.
+
+**Hint 2:** At zero distance, only the fixed charge remains.
+
+**Full solution:**
+
+The first recorded delivery occurs at a distance of five kilometres.
+
+It does not determine the vertical intercept simply because it appears first in the table.
+
+The intercept is the output when the input is zero.
+
+At zero distance, the additional distance-based charge is zero.
+
+The vertical intercept value is therefore 35 pounds.
+
+The intercept point is:
+
+$$
+(0,35)
+$$
+
+**Self-marking checklist:**
+
+- I distinguished the first recorded input from input zero.
+- I identified the fixed charge as the intercept value.
+- I wrote the intercept point correctly.
+- I interpreted the intercept using the pricing rule.
+
+---
+
+## 3.5 Constant-rate rules and their straight-line form
+
+### Can we build a rule from a rate and an initial reference?
+
+So far, we have examined straight lines using their graphical properties.
+
+We have calculated slopes from pairs of points.
+
+We have also identified intercepts from outputs at zero.
+
+Now we will begin with a different kind of information.
+
+Suppose we know how much an output changes whenever the input changes.
+
+We also know the output at zero.
+
+Can we construct a mathematical rule from these two facts?
+
+### Picture a constant-rate machine
+
+Imagine a research device that begins with an output of eight units when its input is zero.
+
+Each increase of one input unit adds 2.5 output units.
+
+Each decrease of one input unit removes 2.5 output units.
+
+Assume that fractional changes behave proportionally.
+
+For example, an increase of half an input unit adds half of 2.5 output units.
+
+The device is a constructed mathematical example, not an actual piece of measuring equipment.
+
+### Prediction
+
+Starting from output eight at input zero, predict the outputs for:
+
+- An input of one.
+- An input of three.
+- An input of negative two.
+- An input of half.
+
+Do you need to calculate each intermediate step separately?
+
+Or can you multiply the total input change by the rate?
+
+### Experiment
+
+For an input of one, the output increases by 2.5:
+
+$$
+8+2.5=10.5
+$$
+
+For an input of three, the output increases by three copies of 2.5:
+
+$$
+8+3\times2.5
+=8+7.5
+=15.5
+$$
+
+For an input of negative two, the output change is:
+
+$$
+-2\times2.5=-5
+$$
+
+Therefore, the output is:
+
+$$
+8-5=3
+$$
+
+For an input of half, the output change is:
+
+$$
+0.5\times2.5=1.25
+$$
+
+Therefore, the output is:
+
+$$
+8+1.25=9.25
+$$
+
+The same rate determines the output change in every case.
+
+### Define a constant-rate rule
+
+We can now describe this relationship precisely.
+
+**Definition:** A constant-rate rule is a rule for which the output change equals a fixed number $m$ multiplied by the input change, for every pair of different allowed inputs.
+
+In words:
+
+$$
+\text{Output change}
+=m\times\text{input change}
+$$
+
+The fixed number $m$ represents the rate of change.
+
+This definition includes positive, negative and fractional input changes.
+
+It is stronger than merely checking that a few consecutive whole-number inputs produce matching changes.
+
+For example, a rule might happen to increase by the same amount between several selected integer inputs without behaving in the same way between them.
+
+Our definition requires the relationship to hold for every permitted pair of different inputs.
+
+### An important distinction
+
+We are not defining a constant-rate rule by the visual appearance of its graph.
+
+We are defining it using the numerical relationship between input changes and output changes.
+
+This provides an algebraic starting point that is independent of the geometric straight-line fact introduced in Section 3.3.
+
+### Derivation — Construct the formula
+
+Suppose a constant-rate rule accepts real-number inputs, including zero.
+
+Let:
+
+- $x$ represent an allowed input.
+- $y$ represent the corresponding output.
+- $m$ represent the fixed rate of change.
+- $b$ represent the output when the input is zero.
+
+The reference input-output pair is:
+
+$$
+(0,b)
+$$
+
+We want to calculate the output at another allowed input $x$.
+
+Imagine moving from the reference pair $(0,b)$ to the pair $(x,y)$.
+
+The horizontal change is:
+
+$$
+x-0
+$$
+
+The vertical change is:
+
+$$
+y-b
+$$
+
+By the definition of a constant-rate rule, the output change equals the fixed rate multiplied by the input change.
+
+For any allowed non-zero input:
+
+$$
+y-b=m(x-0)
+$$
+
+Since subtracting zero leaves the original value:
+
+$$
+x-0=x
+$$
+
+we obtain:
+
+$$
+y-b=mx
+$$
+
+Now add $b$ to both sides:
+
+$$
+y-b+b=mx+b
+$$
+
+The subtraction and addition of $b$ cancel:
+
+$$
+y=mx+b
+$$
+
+We derived this formula using a constant-rate assumption and the reversible equation operations from Lesson 1.4.
+
+What happens when the input itself is zero?
+
+The formula gives:
+
+$$
+y=m\times0+b
+$$
+
+Since multiplication by zero gives zero:
+
+$$
+y=0+b
+$$
+
+Therefore:
+
+$$
+y=b
+$$
+
+This agrees with our chosen reference output.
+
+The formula therefore also works at zero.
+
+**Result established here:** A constant-rate rule defined at zero can be written as:
+
+$$
+y=mx+b
+$$
+
+Here, $m$ is the fixed rate and $b$ is the output at zero.
+
+### Predict how the formula behaves
+
+We now have a formula obtained from a constant-rate assumption.
+
+But suppose we begin with a formula of the same form instead.
+
+Can we establish, using algebra, that its rate of change is constant?
+
+We will examine that question separately.
+
+### Derivation — A rule of this form has constant slope
+
+Suppose a function is given by:
+
+$$
+y=mx+b
+$$
+
+where $m$ and $b$ are fixed real numbers.
+
+Choose two different allowed inputs.
+
+Let $u$ represent the first input.
+
+Let $v$ represent the second input.
+
+These are temporary names for the two input values.
+
+Let $p$ represent the output for input $u$.
+
+Let $q$ represent the output for input $v$.
+
+Using the supplied formula:
+
+$$
+p=mu+b
+$$
+
+$$
+q=mv+b
+$$
+
+The two corresponding graph points are:
+
+$$
+(u,p)
+$$
+
+and
+
+$$
+(v,q)
+$$
+
+The horizontal change is:
+
+$$
+v-u
+$$
+
+The vertical change is:
+
+$$
+q-p
+$$
+
+Substitute the two output expressions into the vertical change:
+
+$$
+q-p=(mv+b)-(mu+b)
+$$
+
+Subtracting the second grouped expression changes the signs of both its terms:
+
+$$
+q-p=mv+b-mu-b
+$$
+
+The addition and subtraction of $b$ cancel:
+
+$$
+q-p=mv-mu
+$$
+
+Both remaining terms contain the common factor $m$.
+
+Using the distributive law from Lesson 1.5 in reverse:
+
+$$
+q-p=m(v-u)
+$$
+
+Now calculate the slope between the two points.
+
+By definition:
+
+$$
+\frac{\text{vertical change}}{\text{horizontal change}}
+=\frac{q-p}{v-u}
+$$
+
+Substitute the expression we obtained for the vertical change:
+
+$$
+\frac{q-p}{v-u}
+=\frac{m(v-u)}{v-u}
+$$
+
+The two inputs were chosen to be different.
+
+Therefore, the horizontal change is non-zero.
+
+We can cancel the matching non-zero factor from the numerator and denominator:
+
+$$
+\frac{m(v-u)}{v-u}=m
+$$
+
+The quotient equals the same fixed number $m$, regardless of which two different allowed inputs we choose.
+
+**Result established here:** Every rule of the form
+
+$$
+y=mx+b
+$$
+
+has slope $m$ between any two distinct allowed inputs.
+
+This is an algebraic result.
+
+We have not used the geometric assumption that the graph is already a straight line.
+
+### Derivation — The intercept is b
+
+For the same rule:
+
+$$
+y=mx+b
+$$
+
+substitute zero for the input:
+
+$$
+y=m\times0+b
+$$
+
+Simplify:
+
+$$
+y=b
+$$
+
+Therefore, when zero is an allowed input, the vertical intercept value is $b$ and the corresponding point is $(0,b)$.
+
+**Result established here:** In this formula, $m$ is the slope and $b$ is the vertical intercept value, provided that the intercept belongs to the allowed input range.
+
+### Two routes that must remain separate
+
+We have now explored two different mathematical starting points.
+
+**The geometric route**
+
+Begin with a geometric straight line.
+
+Use the geometric fact that every non-vertical straight line has constant slope.
+
+Similar triangles explain the relationship between its different change triangles.
+
+**The algebraic route**
+
+Begin with a numerical rule whose rate of change is constant.
+
+Derive its formula:
+
+$$
+y=mx+b
+$$
+
+Then establish algebraically that every rule of this form has slope $m$ between any two distinct allowed inputs.
+
+The algebraic derivation does not, by itself, prove the geometric properties of straight lines.
+
+We must make the connection between these two routes explicit.
+
+### Connecting the algebra and geometry
+
+A function of the form
+
+$$
+f(x)=mx+b
+$$
+
+where $m$ and $b$ are fixed real numbers, is called an **affine function**.
+
+For our introductory purposes, this name simply identifies the family of rules we have been studying.
+
+**Geometric correspondence stated here, not proved here:**
+
+- The graph of an affine function over all real inputs is a non-vertical straight line.
+- Every non-vertical geometric straight line in the ordinary coordinate system can be represented by an affine function.
+
+The geometric correspondence rests on elementary coordinate geometry, including similar triangles.
+
+In the first direction, constant algebraic rates correspond to the consistent direction of a straight line.
+
+In the other direction, the geometric straight line has a constant slope and an output at zero, allowing it to be described by the same type of mathematical rule.
+
+We have explained the connection between the representations.
+
+We have not provided a complete geometric proof of that correspondence.
+
+This fulfils the promise made in Lesson 2: we now understand why the numerical structure of our earlier rules is associated with straight-line graphs, while distinguishing the algebraic results we established from the geometric result we accepted.
+
+### The slope-intercept form
+
+The formula
+
+$$
+y=mx+b
+$$
+
+is commonly called the **slope-intercept form** of a straight-line rule.
+
+The name identifies the two numbers that describe the line:
+
+- $m$: its slope.
+- $b$: its vertical intercept value.
+
+If the slope is zero, the formula becomes:
+
+$$
+y=b
+$$
+
+This represents a constant function, which has a horizontal graph.
+
+A vertical line is not represented by this form because it does not assign exactly one output to each allowed horizontal input.
+
+### What happens when the inputs are restricted?
+
+The complete graph of an affine function over all real inputs is a straight line.
+
+But the context may allow only some inputs.
+
+For example, a pricing rule might accept distances from zero to ten kilometres.
+
+In that case, the meaningful graph is only the portion of the line corresponding to those allowed distances.
+
+If the allowed inputs are separate whole-number values, the graph consists of separate points on the underlying straight line.
+
+The algebraic formula does not automatically make every real input meaningful.
+
+Recall our discussion of continuous and discrete rules in Lesson 2.6.
+
+### Worked example — Construct a falling rule
+
+A constructed numerical rule has an output of 18 at input zero.
+
+Its output decreases by 4.5 units for every unit increase in input.
+
+Predict its formula before continuing.
+
+The rate is negative:
+
+$$
+m=-4.5
+$$
+
+The output at zero is:
+
+$$
+b=18
+$$
+
+Substitute into slope-intercept form:
+
+$$
+y=-4.5x+18
+$$
+
+Calculate the output at input six:
+
+$$
+y=-4.5\times6+18
+$$
+
+Multiply:
+
+$$
+y=-27+18
+$$
+
+Add:
+
+$$
+y=-9
+$$
+
+The output is negative nine.
+
+The negative slope describes the decreasing relationship.
+
+The negative output in this particular calculation describes the value reached at input six.
+
+They are different quantities.
+
+### Practise
+
+#### L3.5-A — Construct a rule from its slope and intercept
+
+**Automatically checked · Supported practice**
+
+A constant-rate rule has a slope of 2.75 and an output of negative 13 at input zero.
+
+Which formula represents it?
+
+A. $y=2.75x-13$
+
+B. $y=-13x+2.75$
+
+C. $y=2.75x+13$
+
+D. $y=-2.75x-13$
+
+**Hint 1:** The slope is the coefficient multiplying the input.
+
+**Hint 2:** The intercept is the additive constant, including its sign.
+
+**Answer:** A.
+
+$$
+y=2.75x-13
+$$
+
+#### L3.5-B — Interpret an affine rule
+
+**Automatically checked**
+
+Given:
+
+$$
+y=-6x+31
+$$
+
+identify the slope and intercept.
+
+Then calculate the output at input four.
+
+**Hint 1:** Identify the numerical coefficient of $x$ and the additive constant.
+
+**Hint 2:** Multiply negative six by four and add 31.
+
+**Answer:**
+
+Slope:
+
+$$
+m=-6
+$$
+
+Intercept:
+
+$$
+b=31
+$$
+
+Output:
+
+$$
+y=-6\times4+31
+=-24+31
+=7
+$$
+
+The line falls as the input increases.
+
+#### L3.5-C — Verify a constant rate using two pairs
+
+**Paper · Self-marked**
+
+A function is defined by:
+
+$$
+f(x)=1.25x+4
+$$
+
+Calculate its outputs at inputs negative four, two and ten.
+
+Use the first and second points to calculate one slope.
+
+Use the second and third points to calculate another slope.
+
+Explain what your results establish and what they do not establish.
+
+**Hint 1:** Evaluate the function at all three inputs.
+
+**Hint 2:** Calculate the coordinate changes separately for each pair.
+
+**Hint 3:** Divide each vertical change by its corresponding horizontal change.
+
+**Full solution:**
+
+First input:
+
+$$
+f(-4)=1.25\times(-4)+4
+=-5+4
+=-1
+$$
+
+Second input:
+
+$$
+f(2)=1.25\times2+4
+=2.5+4
+=6.5
+$$
+
+Third input:
+
+$$
+f(10)=1.25\times10+4
+=12.5+4
+=16.5
+$$
+
+The first selected slope is:
+
+$$
+m=\frac{6.5-(-1)}{2-(-4)}
+=\frac{7.5}{6}
+=1.25
+$$
+
+The second selected slope is:
+
+$$
+m=\frac{16.5-6.5}{10-2}
+=\frac{10}{8}
+=1.25
+$$
+
+Both slopes match the coefficient multiplying the input.
+
+These calculations verify the slope for the two selected pairs.
+
+They do not independently prove that every possible point pair has the same slope.
+
+That general algebraic result was established earlier in this section using arbitrary distinct inputs.
+
+Nor do these numerical checks provide a geometric proof that the graph is straight.
+
+Decimal tolerance for numerical results: $\pm 0.000001$.
+
+**Self-marking checklist:**
+
+- I evaluated all three outputs correctly.
+- I calculated both slopes using consistent coordinate differences.
+- I recognised that both slopes equal 1.25.
+- I distinguished verification of selected examples from a general algebraic proof.
+- I did not claim that the numerical examples prove the geometric correspondence.
+
+---
+
+## 3.6 Finding a straight-line rule from two points
+
+### What if the formula is missing?
+
+Until now, we have often started with a rule and used it to calculate points.
+
+But suppose we know two points and want to discover the straight-line rule passing through them.
+
+This reverses our earlier task.
+
+Instead of using known coefficients to calculate outputs, we will use known coordinates to determine the coefficients.
+
+### Picture the missing line
+
+Imagine two points on a graph:
+
+$$
+(-2,4)
+$$
+
+and
+
+$$
+(2,10)
+$$
+
+We want a straight line passing through both.
+
+We already know that a non-vertical straight line can be represented by:
+
+$$
+y=mx+b
+$$
+
+The problem is that we do not yet know $m$ or $b$.
+
+We have two pieces of information to discover.
+
+### Prediction
+
+Which quantity should we calculate first?
+
+A. The slope, using the changes between the points.
+
+B. The intercept, by guessing where the line crosses the vertical axis.
+
+C. The intercept, by treating the first point's vertical coordinate as its value.
+
+Can we determine the slope without knowing the intercept?
+
+> **Interaction I3.5: Construct a line through two points**
+>
+> Objective: Discover how two points with different horizontal coordinates determine the slope and intercept of exactly one affine rule.
+>
+> What the learner sees and does: Display two fixed target points, initially A at $(-2,4)$ and B at $(2,10)$, on a graph with horizontal values from negative 6 to 6 and vertical values from negative 30 to 30, using tick intervals of 1 horizontally and 5 vertically. Provide a candidate-line slope slider ranging from negative 12 to 12 in steps of 0.25, initially set to 0.5, and an intercept slider ranging from negative 20 to 20 in steps of 0.5, initially set to 0. Provide separate numerical fields accepting exact fractions or decimal values so that slider increments do not restrict possible solutions. The learner first predicts the slope, reveals the change triangle, then predicts the intercept by substituting one target point. After entering both coefficients, reveal the candidate line and a verification table comparing its calculated outputs with both target outputs. Allow the learner to reposition the target points using integer horizontal coordinates from negative 4 to 4 and vertical coordinates from negative 12 to 12. If a required coefficient lies outside the exploratory slider range, allow an exact numerical field entry or a different point selection, and clearly indicate when part of a line lies outside the plotting window. Include diagnostic cases where the two horizontal coordinates are equal and where the two points coincide.
+>
+> Prediction asked first: Which coefficient can be determined directly from the two points, and what slope and intercept will make the candidate line pass through both starting points?
+>
+> Feedback for right and wrong answers, naming the misconception a wrong answer suggests: The starting points require a slope of 1.5 and an intercept of 7. A correct candidate must reproduce both target outputs. A slope based only on vertical change reveals M3.1; reversing the numerator and denominator reveals M3.2; treating the first point's output of 4 as the intercept reveals M3.7. When distinct points have the same horizontal coordinate, explain that no affine function can pass through both; when the points coincide, explain that one unique point does not determine a unique affine rule. Do not treat a line that matches only one target point as a complete solution.
+>
+> Accessible alternative (no dragging or pointing needed): Provide labelled coordinate fields for the target points, numerical coefficient fields, keyboard-operable controls, a textual change calculation and a two-row verification table. Report whether each target point belongs to the proposed rule.
+
+### Discover the slope first
+
+Our starting points are:
+
+$$
+(-2,4)
+$$
+
+and
+
+$$
+(2,10)
+$$
+
+Calculate their horizontal change:
+
+$$
+2-(-2)=4
+$$
+
+Calculate their vertical change:
+
+$$
+10-4=6
+$$
+
+Calculate the slope:
+
+$$
+m=\frac{6}{4}=1.5
+$$
+
+We now know the coefficient multiplying the input.
+
+The rule must have the form:
+
+$$
+y=1.5x+b
+$$
+
+The intercept remains unknown.
+
+### Use one point to find the intercept
+
+Choose the second point:
+
+$$
+(2,10)
+$$
+
+Since this point must belong to the graph, the rule must give ten when its input is two.
+
+Substitute both known values:
+
+$$
+10=1.5\times2+b
+$$
+
+Multiply:
+
+$$
+10=3+b
+$$
+
+Subtract three from both sides:
+
+$$
+10-3=3+b-3
+$$
+
+Simplify:
+
+$$
+7=b
+$$
+
+Write the unknown value first:
+
+$$
+b=7
+$$
+
+We now know both coefficients.
+
+The complete rule is:
+
+$$
+y=1.5x+7
+$$
+
+### Check both points
+
+For the first point, the input is negative two.
+
+$$
+y=1.5\times(-2)+7
+=-3+7
+=4
+$$
+
+This matches the first point.
+
+For the second point:
+
+$$
+y=1.5\times2+7
+=3+7
+=10
+$$
+
+This matches the second point.
+
+The rule passes through both supplied points.
+
+### Could we use the other point to find the intercept?
+
+Yes.
+
+Instead of substituting the second point, substitute the first:
+
+$$
+4=1.5\times(-2)+b
+$$
+
+Multiply:
+
+$$
+4=-3+b
+$$
+
+Add three to both sides:
+
+$$
+4+3=-3+b+3
+$$
+
+Simplify:
+
+$$
+7=b
+$$
+
+We obtain the same intercept.
+
+This is not a coincidence.
+
+The slope was chosen using both points.
+
+Once that slope is fixed, either point can determine the intercept.
+
+### Derivation — Why two different inputs determine exactly one rule
+
+We want to establish that two points with different horizontal coordinates determine exactly one affine rule.
+
+Let the first point be:
+
+$$
+(u,p)
+$$
+
+Here, $u$ is the first horizontal coordinate and $p$ is the first vertical coordinate.
+
+Let the second point be:
+
+$$
+(v,q)
+$$
+
+Here, $v$ is the second horizontal coordinate and $q$ is the second vertical coordinate.
+
+Assume that $u$ and $v$ are different real numbers.
+
+Suppose an affine rule passes through both points.
+
+Its formula must be:
+
+$$
+y=mx+b
+$$
+
+Substituting the first point gives:
+
+$$
+p=mu+b
+$$
+
+Substituting the second point gives:
+
+$$
+q=mv+b
+$$
+
+We established in Section 3.5 that the slope of an affine rule between two different inputs equals its coefficient $m$.
+
+Therefore, any affine rule passing through these points must have:
+
+$$
+m=\frac{q-p}{v-u}
+$$
+
+The horizontal coordinates are different, so the denominator is non-zero.
+
+This determines exactly one value of $m$.
+
+Now return to the equation for the first point:
+
+$$
+p=mu+b
+$$
+
+Subtract $mu$ from both sides:
+
+$$
+p-mu=mu+b-mu
+$$
+
+Simplify:
+
+$$
+p-mu=b
+$$
+
+Therefore:
+
+$$
+b=p-mu
+$$
+
+Since $m$, $p$ and $u$ have determined values, this also determines exactly one intercept.
+
+We have established that no two different choices of slope and intercept can satisfy the requirements.
+
+But we still need to establish that the rule we constructed actually passes through both points.
+
+### Verify the first point
+
+Substitute the first input $u$ into the constructed rule:
+
+$$
+y=mu+b
+$$
+
+Replace $b$ with its calculated expression:
+
+$$
+y=mu+(p-mu)
+$$
+
+The two terms containing $mu$ cancel:
+
+$$
+y=p
+$$
+
+The first point belongs to the rule.
+
+### Verify the second point
+
+Substitute the second input $v$:
+
+$$
+y=mv+b
+$$
+
+Replace $b$:
+
+$$
+y=mv+p-mu
+$$
+
+Collect the terms containing $m$:
+
+$$
+y=p+m(v-u)
+$$
+
+Substitute the calculated slope:
+
+$$
+y=p+\frac{q-p}{v-u}(v-u)
+$$
+
+Because $v-u$ is non-zero, multiplication by that quantity cancels the division:
+
+$$
+y=p+(q-p)
+$$
+
+Simplify:
+
+$$
+y=q
+$$
+
+The second point also belongs to the rule.
+
+**Result established here:** Two points with different horizontal coordinates determine exactly one affine rule.
+
+We established both:
+
+- Existence: the constructed rule passes through both points.
+- Uniqueness: no different slope and intercept can produce another affine rule passing through both.
+
+The geometric interpretation that these two points determine one non-vertical straight line uses the correspondence stated in Section 3.5.
+
+### When does this construction fail?
+
+Suppose two distinct points have the same horizontal coordinate but different vertical coordinates.
+
+For example:
+
+$$
+(3,2)
+$$
+
+and
+
+$$
+(3,9)
+$$
+
+The slope calculation would require division by zero.
+
+More importantly, no function of the form $y=mx+b$ can assign both two and nine to the same input of three.
+
+The points can lie on a geometric vertical line, but not on the graph of an affine function of the horizontal input.
+
+Now suppose the two supplied points are identical.
+
+We have effectively been given only one point.
+
+Many different affine rules could pass through that point.
+
+One point alone does not generally determine both coefficients.
+
+### Worked example — Construct a falling line
+
+Find the affine rule through:
+
+$$
+(-3,11)
+$$
+
+and
+
+$$
+(5,-1)
+$$
+
+Predict the sign of the slope.
+
+Calculate the horizontal change:
+
+$$
+5-(-3)=8
+$$
+
+Calculate the vertical change:
+
+$$
+-1-11=-12
+$$
+
+Calculate the slope:
+
+$$
+m=\frac{-12}{8}=-1.5
+$$
+
+The rule has the form:
+
+$$
+y=-1.5x+b
+$$
+
+Substitute the first point:
+
+$$
+11=-1.5\times(-3)+b
+$$
+
+Multiply:
+
+$$
+11=4.5+b
+$$
+
+Subtract 4.5 from both sides:
+
+$$
+11-4.5=4.5+b-4.5
+$$
+
+Simplify:
+
+$$
+6.5=b
+$$
+
+Therefore:
+
+$$
+b=6.5
+$$
+
+The completed rule is:
+
+$$
+y=-1.5x+6.5
+$$
+
+Check the first point:
+
+$$
+y=-1.5\times(-3)+6.5
+=4.5+6.5
+=11
+$$
+
+Check the second point:
+
+$$
+y=-1.5\times5+6.5
+=-7.5+6.5
+=-1
+$$
+
+Both points agree with the constructed rule.
+
+### Passing through two points is not the same as fitting a model
+
+We have constructed a rule required to pass exactly through two supplied points.
+
+Later, we will investigate a different problem.
+
+Suppose we have hundreds of observations that do not all lie on one straight line.
+
+We may want to find a line that provides useful estimates across those observations, even if it does not pass exactly through them.
+
+That process is called **fitting** a model to data.
+
+We will study how such a line is found in a later chapter.
+
+For now, do not confuse fitting a model with constructing the unique affine rule through two specified points.
+
+### Practise
+
+#### L3.6-A — Find the two coefficients
+
+**Automatically checked · Supported practice**
+
+Find the slope and intercept of the affine rule passing through:
+
+$$
+(-4,-19)
+$$
+
+and
+
+$$
+(4,-5)
+$$
+
+**Hint 1:** Calculate the slope using both points.
+
+**Hint 2:** Divide the vertical change of fourteen by the horizontal change of eight.
+
+**Hint 3:** Substitute either point into the rule and isolate the intercept.
+
+**Answer:**
+
+Slope:
+
+$$
+m=\frac{-5-(-19)}{4-(-4)}
+=\frac{14}{8}
+=1.75
+$$
+
+Using the second point:
+
+$$
+-5=1.75\times4+b
+$$
+
+$$
+-5=7+b
+$$
+
+$$
+b=-12
+$$
+
+The rule is:
+
+$$
+y=1.75x-12
+$$
+
+Decimal tolerance for the coefficients: $\pm 0.000001$.
+
+#### L3.6-B — Construct and verify independently
+
+**Paper · Self-marked**
+
+Find the affine rule through:
+
+$$
+(2,8)
+$$
+
+and
+
+$$
+(6,5)
+$$
+
+Verify that both points belong to the completed rule.
+
+**Hint 1:** Calculate vertical change divided by horizontal change.
+
+**Hint 2:** The slope is negative three quarters.
+
+**Hint 3:** Substitute the first point into the partially completed rule to calculate the intercept.
+
+**Full solution:**
+
+Calculate the slope:
+
+$$
+m=\frac{5-8}{6-2}
+=\frac{-3}{4}
+=-0.75
+$$
+
+The rule has the form:
+
+$$
+y=-0.75x+b
+$$
+
+Substitute the first point:
+
+$$
+8=-0.75\times2+b
+$$
+
+$$
+8=-1.5+b
+$$
+
+Add 1.5 to both sides:
+
+$$
+8+1.5=-1.5+b+1.5
+$$
+
+Simplify:
+
+$$
+b=9.5
+$$
+
+The completed rule is:
+
+$$
+y=-0.75x+9.5
+$$
+
+Check the first point:
+
+$$
+y=-0.75\times2+9.5
+=-1.5+9.5
+=8
+$$
+
+Check the second point:
+
+$$
+y=-0.75\times6+9.5
+=-4.5+9.5
+=5
+$$
+
+Both points satisfy the rule.
+
+Decimal tolerance for calculated coefficients and outputs: $\pm 0.000001$.
+
+**Self-marking checklist:**
+
+- I calculated the slope using both points.
+- I substituted a complete input-output pair.
+- I isolated the intercept correctly.
+- I wrote the completed rule.
+- I checked both supplied points.
+
+#### L3.6-C — Identify when a unique rule cannot be constructed
+
+**Automatically checked**
+
+Which pair of points determines exactly one affine rule?
+
+A. $(7,3)$ and $(7,12)$
+
+B. $(2,6)$ and $(2,6)$
+
+C. $(-3,1)$ and $(8,1)$
+
+**Hint 1:** Inspect the horizontal coordinates.
+
+**Hint 2:** Two different horizontal coordinates are required; a horizontal line is allowed.
+
+**Answer:** C.
+
+The points have different horizontal coordinates and the same vertical coordinate.
+
+They determine the constant rule:
+
+$$
+y=1
+$$
+
+Option A contains two conflicting outputs for the same input.
+
+Option B supplies only one distinct point.
+
+---
+
+## 3.7 The rounded penguin model
+
+### Return to our original question
+
+Can the length of a penguin's flipper help us estimate its body mass?
+
+We began this lesson with a reference flipper length of 200 millimetres and a reference estimated mass of 4200 grams.
+
+We also introduced a rate of 50 grams per additional millimetre.
+
+Now we have the mathematical tools needed to interpret the complete rule.
+
+### Start with the reference
+
+Let $x$ represent a penguin's flipper length in millimetres.
+
+Let $f(x)$ represent its estimated body mass in grams.
+
+Our reference length is 200 millimetres.
+
+Therefore, the signed change in length from the reference is:
+
+$$
+x-200
+$$
+
+The model assigns a mass change of 50 grams per millimetre.
+
+Multiplying that rate by the length change gives the estimated mass change:
+
+$$
+50(x-200)
+$$
+
+The units are consistent.
+
+A rate measured in grams per millimetre, multiplied by a length change measured in millimetres, produces a mass change measured in grams.
+
+We add this change to the reference estimate of 4200 grams.
+
+The complete rule is:
+
+$$
+f(x)=4200+50(x-200)
+$$
+
+### Prediction
+
+Suppose we use a flipper length shorter than the reference length.
+
+Will the estimated change in mass be positive or negative?
+
+Will the estimated mass be above or below 4200 grams?
+
+Think about the sign of the expression $x-200$ before continuing.
+
+### Interpret the reference-based formula
+
+For a flipper length shorter than 200 millimetres, the expression $x-200$ is negative.
+
+Multiplying by positive 50 produces a negative mass change.
+
+Adding that negative change to 4200 produces a smaller estimated mass.
+
+For a flipper length longer than 200 millimetres, the opposite occurs.
+
+The model produces a larger estimated mass.
+
+The number 4200 is the estimated mass at input 200.
+
+It is not the vertical intercept.
+
+The vertical intercept corresponds to input zero.
+
+### Convert the formula into slope-intercept form
+
+Our current rule describes change relative to a reference length of 200 millimetres.
+
+We can express the same rule using slope-intercept form.
+
+Start with:
+
+$$
+f(x)=4200+50(x-200)
+$$
+
+Use the distributive law from Lesson 1.5.
+
+Multiply 50 by each term inside the parentheses:
+
+$$
+f(x)=4200+50x-50\times200
+$$
+
+Calculate the numerical multiplication:
+
+$$
+f(x)=4200+50x-10000
+$$
+
+Reorder the terms to place the variable term first:
+
+$$
+f(x)=50x+4200-10000
+$$
+
+Combine the numerical constants:
+
+$$
+f(x)=50x-5800
+$$
+
+Both formulas describe exactly the same mathematical rule.
+
+**Result established here:**
+
+$$
+4200+50(x-200)=50x-5800
+$$
+
+The result follows from the distributive law and ordinary arithmetic.
+
+### Read the slope and intercept
+
+Compare:
+
+$$
+f(x)=50x-5800
+$$
+
+with:
+
+$$
+f(x)=mx+b
+$$
+
+The slope is:
+
+$$
+m=50
+$$
+
+Its units are grams per millimetre.
+
+The vertical intercept value is:
+
+$$
+b=-5800
+$$
+
+Its units are grams.
+
+The slope means that increasing the input flipper length by one millimetre increases the model's estimated mass by 50 grams.
+
+It does not mean that every real penguin with a flipper one millimetre longer must weigh exactly 50 grams more.
+
+The intercept is the output of the underlying mathematical rule at zero flipper length.
+
+### Where did the rule come from?
+
+The teaching rule is not an arbitrary relationship between flipper length and body mass.
+
+It uses simple, rounded coefficients close to those of a line fitted to the 342 penguins with complete measurements.
+
+The later fitted line, using a mathematical method called least squares, is approximately:
+
+$$
+f(x)=49.69x-5780.8
+$$
+
+We are not learning that fitting method in this chapter.
+
+For our introductory calculations, we use the rounded teaching model:
+
+$$
+f(x)=50x-5800
+$$
+
+The simpler numbers allow us to concentrate on understanding the mathematical relationship rather than performing unnecessarily complicated arithmetic.
+
+The model provides estimates, not guaranteed measurements.
+
+### Prediction — Will the rule reproduce every observation?
+
+The first penguin in our dataset has a recorded flipper length of 181 millimetres.
+
+Its observed body mass is 3750 grams.
+
+Before calculating the model output, predict:
+
+- Whether its estimate will be above or below the reference estimate of 4200 grams.
+- Whether the model must reproduce the observed mass of 3750 grams exactly.
+- Whether a mathematically correct model evaluation can differ from the observation.
+
+> **Interaction I3.6: Compare the model with actual penguins**
+>
+> Objective: Distinguish exact mathematical model evaluations from observed measurements and investigate the limits of using a model outside its meaningful input range.
+>
+> What the learner sees and does: Display the five supplied actual penguin observations on a graph with flipper length on the horizontal axis, ranging from 175 to 205 mm with tick intervals of 5 mm, and body mass on the vertical axis, ranging from 2800 to 4600 g with tick intervals of 200 g. Display the rounded teaching-model line separately, distinguished from observation markers by shape, line style and labels. Start with the first observation, at 181 mm and 3750 g. Provide an observation selector containing only the five supplied records: 181, 186, 195, 193 and 190 mm, each paired with its corresponding recorded body mass. Before revealing the selected model point and numerical estimate, ask the learner to predict the estimate and whether it is above or below the observed mass. After prediction, reveal the calculation, mark both points at the same flipper length and display a vertical connector between the observed mass and estimated mass. Update a comparison table containing flipper length, observed mass, model estimate and whether the estimate is above or below the observation. Provide a formula-form selector to compare the reference-based and slope-intercept forms using the same selected observation. Add a separate constructed-input mode with an input slider initially set to 200 mm, ranging from 175 to 205 mm in steps of 1 mm, and an optional extended-range view from 0 to 220 mm in steps of 5 mm; the extended graph uses a vertical range from negative 6000 to 6000 g with tick intervals of 1000 g. Label all outputs in constructed-input mode as model estimates rather than recorded observations, and clearly distinguish inputs outside the displayed observation range.
+>
+> Prediction asked first: For the first observation, what mass does the rounded model estimate at 181 mm, and must that result equal the recorded mass of 3750 g? Before entering the extended-range view, predict whether the mathematical output at zero will describe a physically possible penguin.
+>
+> Feedback for right and wrong answers, naming the misconception a wrong answer suggests: The first observation receives an estimate of 3250 g, which is 500 g below its observed mass. Reporting 3750 g as the model result reveals confusion between observations and calculated estimates. Assuming that a correctly evaluated formula must reproduce the actual mass reveals M3.9. Treating 4200 g as the vertical intercept reveals M3.7, because that estimate belongs to input 200 rather than zero. At zero, the mathematical output is negative 5800 g; treating that result as a plausible physical mass reveals M3.8. Assuming the rule remains physically reliable for every possible numerical input reveals M3.10. Show both formula forms producing identical estimates and distinguish an exact model calculation from the quality of its physical prediction.
+>
+> Accessible alternative (no dragging or pointing needed): Provide an observation selector identifying each recorded pair, numerical input fields, formula-form selectors, prediction fields and an accessible comparison table. Describe each observation and model estimate, including their units and numerical difference, in text. Provide a separate extended-range input field and explicit warnings about the difference between mathematical outputs and physically meaningful predictions.
+
+### Worked example — Estimate the first penguin's body mass
+
+Using the first penguin's recorded flipper length:
+
+$$
+x=181
+$$
+
+we evaluate the rounded teaching model.
+
+Start with the reference-based form:
+
+$$
+f(x)=4200+50(x-200)
+$$
+
+Substitute 181:
+
+$$
+f(181)=4200+50(181-200)
+$$
+
+Calculate the length difference:
+
+$$
+181-200=-19
+$$
+
+Therefore:
+
+$$
+f(181)=4200+50(-19)
+$$
+
+Multiply:
+
+$$
+f(181)=4200-950
+$$
+
+Calculate the estimated mass:
+
+$$
+f(181)=3250
+$$
+
+The rounded model estimates a body mass of 3250 grams.
+
+Now evaluate the equivalent slope-intercept form:
+
+$$
+f(181)=50\times181-5800
+$$
+
+Multiply:
+
+$$
+f(181)=9050-5800
+$$
+
+Subtract:
+
+$$
+f(181)=3250
+$$
+
+Both forms produce exactly the same estimate.
+
+### Compare the estimate with the observation
+
+The observed body mass is 3750 grams.
+
+The model estimate is 3250 grams.
+
+To find how far below the observation the estimate lies, subtract the estimate from the observed mass:
+
+$$
+3750-3250=500
+$$
+
+The estimate is 500 grams below the recorded mass.
+
+The arithmetic is correct.
+
+But the estimate differs from the observation.
+
+This is not a contradiction.
+
+The formula defines a mathematical relationship intended to approximate a physical relationship.
+
+It does not guarantee that each individual penguin will follow that mathematical rule exactly.
+
+**Result demonstrated here:** An exact evaluation of a mathematical model need not equal an observed measurement.
+
+### Compare several actual penguins
+
+Try predicting the model estimates for the remaining observations before revealing the completed comparison table.
+
+Use either equivalent form of the rounded model.
+
+| Flipper length (mm) | Observed mass (g) | Model estimate (g) |
+|---:|---:|---:|
+| 181 | 3750 | 3250 |
+| 186 | 3800 | 3500 |
+| 195 | 3250 | 3950 |
+| 193 | 3450 | 3850 |
+| 190 | 3650 | 3700 |
+
+All five flipper lengths and observed masses come from the supplied Palmer Penguins observations.
+
+The third column contains calculations made using our rounded teaching model.
+
+Notice what happens at the recorded flipper length of 195 millimetres.
+
+The model produces an estimate larger than the observed body mass.
+
+At 181 millimetres, the model produces an estimate smaller than the observed body mass.
+
+The model does not make the same kind of difference for every penguin.
+
+We will investigate ways of evaluating such differences in later chapters.
+
+For now, keep the observed values and model estimates separate.
+
+### Why is the intercept negative?
+
+Our rounded model is:
+
+$$
+f(x)=50x-5800
+$$
+
+Its vertical intercept is obtained at input zero.
+
+Before revealing the calculation, predict whether the result could represent a physically possible penguin body mass.
+
+Substitute zero:
+
+$$
+f(0)=50\times0-5800
+$$
+
+Simplify:
+
+$$
+f(0)=-5800
+$$
+
+The underlying mathematical rule gives negative 5800 grams at zero flipper length.
+
+That is its mathematical intercept.
+
+It is not a plausible physical body mass.
+
+The formula has not made an arithmetic mistake.
+
+We have used it at an input for which the resulting estimate has no useful physical interpretation.
+
+### Extrapolation
+
+Using a model to estimate quantities beyond the input range supported by its data is called **extrapolation**.
+
+Extrapolation can produce a mathematically valid output without producing a trustworthy physical estimate.
+
+For example, evaluating our penguin model at zero flipper length extends the mathematical relationship far beyond the range of the actual penguins used to develop it.
+
+The resulting negative mass warns us against treating the rule as universally valid.
+
+A mathematical expression may permit inputs that do not make sense in the physical situation.
+
+We must consider both:
+
+- Whether the calculation is mathematically defined.
+- Whether the model is appropriate for the input and purpose.
+
+We have not established a precise range over which this model is reliable.
+
+Doing so would require further investigation of its data and performance.
+
+### Practise
+
+#### L3.7-A — Interpret the reference value
+
+**Automatically checked · Supported practice**
+
+The reference-based penguin model is:
+
+$$
+f(x)=4200+50(x-200)
+$$
+
+Which statement correctly describes 4200?
+
+A. It is the vertical intercept value.
+
+B. It is the observed mass of every penguin.
+
+C. It is the model's estimated mass at a flipper length of 200 millimetres.
+
+D. It is the amount by which the estimate increases for each additional millimetre.
+
+**Hint 1:** Identify the input that makes the grouped length difference zero.
+
+**Hint 2:** Substitute 200 for $x$.
+
+**Answer:** C.
+
+$$
+f(200)=4200+50(200-200)
+=4200
+$$
+
+This is a model reference value, not an additional recorded observation.
+
+#### L3.7-B — Compare an estimate with an observation
+
+**Automatically checked**
+
+A recorded penguin has a flipper length of 186 millimetres and an observed body mass of 3800 grams.
+
+Calculate its estimated mass using:
+
+$$
+f(x)=50x-5800
+$$
+
+Determine whether the estimate is above or below the observation and by how much.
+
+**Hint 1:** Substitute 186 into the model.
+
+**Hint 2:** Multiply 186 by 50, subtract 5800 and compare the result with 3800.
+
+**Answer:**
+
+$$
+f(186)=50\times186-5800
+=9300-5800
+=3500
+$$
+
+The model estimates 3500 grams.
+
+The difference is:
+
+$$
+3800-3500=300
+$$
+
+The estimate is 300 grams below the observation.
+
+#### L3.7-C — Interpret an estimate at a constructed input
+
+**Automatically checked**
+
+For a constructed teaching input of 202 millimetres, use the rounded penguin model to calculate the estimated body mass.
+
+Is the calculated result an observed measurement?
+
+**Hint 1:** The constructed input is two millimetres above the reference length.
+
+**Hint 2:** Add twice the model's rate of 50 grams to the reference estimate of 4200 grams.
+
+**Answer:**
+
+$$
+f(202)=4200+50(202-200)
+$$
+
+$$
+f(202)=4200+100
+=4300
+$$
+
+The estimated mass is 4300 grams.
+
+This is a model-generated value for a constructed teaching input, not an additional recorded penguin observation.
+
+#### L3.7-D — Explain the negative intercept
+
+**Paper · Self-marked**
+
+A learner says:
+
+"The penguin model has a negative intercept, so the entire mathematical rule must be incorrect."
+
+Explain why that conclusion is not justified.
+
+**Hint 1:** Identify the input associated with the intercept.
+
+**Hint 2:** Distinguish the underlying mathematical rule from the physical conditions in which we use it.
+
+**Full solution:**
+
+The vertical intercept is the model's mathematical output at zero flipper length.
+
+For the rounded penguin model:
+
+$$
+f(0)=-5800
+$$
+
+A negative body mass is not physically meaningful.
+
+However, that does not establish that the rule is unsuitable for every flipper length.
+
+The rule is intended to estimate masses for penguins, not to describe physically impossible situations at every real-valued input.
+
+Its negative intercept demonstrates a limitation of interpreting the mathematical expression outside its meaningful context.
+
+The usefulness of the model within relevant input ranges must be evaluated using actual observations.
+
+**Self-marking checklist:**
+
+- I identified the input associated with the intercept.
+- I distinguished mathematical correctness from physical plausibility.
+- I recognised that extrapolation can produce unsuitable estimates.
+- I did not conclude that one implausible extrapolation establishes the model's overall accuracy or inaccuracy.
+
+---
+
+## Worked examples — Bringing slope, intercept and interpretation together
+
+We have developed several skills separately.
+
+Now we will combine them in complete examples.
+
+Predict each main result before revealing its calculation.
+
+### Example 1 — Compare two rates of change
+
+Two rain gauges at different locations record rainfall during a hypothetical monitoring exercise.
+
+The horizontal coordinate represents time in hours.
+
+The vertical coordinate represents cumulative rainfall in millimetres.
+
+Cumulative rainfall is the total amount of rainfall accumulated up to a particular time.
+
+Gauge A records the following points:
+
+$$
+(1,9)
+$$
+
+and
+
+$$
+(5,27)
+$$
+
+Gauge B records the following points:
+
+$$
+(2,8)
+$$
+
+and
+
+$$
+(8,23)
+$$
+
+For this constructed example, assume that the rainfall rate at each location remains constant over its stated observation period.
+
+Under this assumption, both relationships have straight-line graphs over their respective periods.
+
+We want to determine which location receives more rainfall per hour.
+
+#### Step 1 — Predict from the changes
+
+The cumulative rainfall at Gauge A increases by eighteen millimetres.
+
+The cumulative rainfall at Gauge B increases by fifteen millimetres.
+
+Is that enough information to compare their rainfall rates?
+
+We must also examine the corresponding time changes.
+
+#### Step 2 — Calculate the first slope
+
+For Gauge A:
+
+$$
+m=\frac{27-9}{5-1}
+=\frac{18}{4}
+=4.5
+$$
+
+The rainfall rate is 4.5 millimetres per hour.
+
+#### Step 3 — Calculate the second slope
+
+For Gauge B:
+
+$$
+m=\frac{23-8}{8-2}
+=\frac{15}{6}
+=2.5
+$$
+
+The rainfall rate is 2.5 millimetres per hour.
+
+#### Step 4 — Interpret the comparison
+
+Rainfall accumulates more rapidly at the location of Gauge A.
+
+Its rainfall rate exceeds that of Gauge B by:
+
+$$
+4.5-2.5=2
+$$
+
+That is two additional millimetres of rainfall per hour.
+
+This conclusion concerns the rates of change.
+
+It does not mean that Gauge A must have recorded more cumulative rainfall than Gauge B at every time within their shared observation period.
+
+The amounts of rainfall accumulated before the periods being compared could also affect their cumulative totals.
+
+### Example 2 — Construct and interpret a charging rule
+
+A research station uses a hypothetical equipment rental service.
+
+Assume its charge follows a constant-rate rule.
+
+The following two prices are supplied:
+
+| Rental duration (hours) | Total charge (pounds) |
+|---:|---:|
+| 3 | 47 |
+| 7 | 75 |
+
+For this example, assume the rule applies from zero to ten hours.
+
+We want to determine the rule's slope, its intercept and the charge at a fractional duration.
+
+#### Step 1 — Identify the variables
+
+Let $x$ represent rental duration in hours.
+
+Let $y$ represent total charge in pounds.
+
+The rule has constant rate, so it can be expressed as:
+
+$$
+y=mx+b
+$$
+
+#### Step 2 — Calculate the slope
+
+$$
+m=\frac{75-47}{7-3}
+=\frac{28}{4}
+=7
+$$
+
+The slope is seven pounds per hour.
+
+#### Step 3 — Calculate the intercept
+
+Use the first point:
+
+$$
+47=7\times3+b
+$$
+
+Multiply:
+
+$$
+47=21+b
+$$
+
+Subtract 21 from both sides:
+
+$$
+47-21=21+b-21
+$$
+
+Simplify:
+
+$$
+b=26
+$$
+
+The complete rule is:
+
+$$
+y=7x+26
+$$
+
+#### Step 4 — Check both supplied prices
+
+For three hours:
+
+$$
+y=7\times3+26
+=21+26
+=47
+$$
+
+For seven hours:
+
+$$
+y=7\times7+26
+=49+26
+=75
+$$
+
+Both prices agree with the rule.
+
+#### Step 5 — Interpret the intercept
+
+The intercept is 26 pounds.
+
+Under the stated hypothetical pricing rule, it represents the charge when rental duration is zero.
+
+It is a fixed charge rather than an hourly rate.
+
+#### Step 6 — Calculate a new price
+
+Predict the charge for 5.5 hours.
+
+$$
+y=7\times5.5+26
+$$
+
+Multiply:
+
+$$
+y=38.5+26
+$$
+
+Add:
+
+$$
+y=64.5
+$$
+
+The charge is 64.50 pounds.
+
+The input lies within the permitted rental range.
+
+Our calculation is an exact consequence of the supplied pricing rule, not a claim about an actual commercial rental service.
+
+### Example 3 — When a model overestimates
+
+One of our recorded penguins has a flipper length of 195 millimetres.
+
+Its observed body mass is 3250 grams.
+
+Predict whether the rounded model will reproduce that observed mass.
+
+#### Step 1 — Evaluate the model
+
+$$
+f(195)=50\times195-5800
+$$
+
+Multiply:
+
+$$
+f(195)=9750-5800
+$$
+
+Subtract:
+
+$$
+f(195)=3950
+$$
+
+The model estimate is 3950 grams.
+
+#### Step 2 — Compare with the observation
+
+The estimated mass is greater than the observed mass.
+
+Calculate the numerical difference:
+
+$$
+3950-3250=700
+$$
+
+The model overestimates this penguin's body mass by 700 grams.
+
+To **overestimate** a quantity means to produce an estimate greater than the corresponding actual or observed value.
+
+To **underestimate** means to produce an estimate smaller than that value.
+
+#### Step 3 — Interpret the result
+
+The calculation of 3950 grams is correct for the rounded model.
+
+The actual recorded value is 3250 grams.
+
+The difference tells us that this particular observation does not lie exactly on the model line.
+
+We should not change the observed measurement merely to make it agree with the formula.
+
+Instead, we must recognise the limitation of the model's estimate.
+
+---
+
+## Practice — Build independence
+
+Try these questions without hints first.
+
+Use a hint when you need help identifying the next step.
+
+For paper-based questions, attempt your own solution before comparing it with the complete reasoning.
+
+### P1 — Signed coordinate changes
+
+**Automatically checked**
+
+Consider the points:
+
+$$
+(-7,18)
+$$
+
+and
+
+$$
+(4,9)
+$$
+
+Using the first point as the initial point, calculate the horizontal and vertical changes.
+
+**Hint 1:** Subtract the initial coordinate from the final coordinate in each direction.
+
+**Hint 2:** Calculate four minus negative seven horizontally and nine minus eighteen vertically.
+
+**Answer:**
+
+Horizontal change:
+
+$$
+4-(-7)=11
+$$
+
+Vertical change:
+
+$$
+9-18=-9
+$$
+
+The movement is towards the right and downwards.
+
+### P2 — Calculate and interpret slope
+
+**Automatically checked**
+
+A graph represents time in seconds horizontally and distance in metres vertically.
+
+It contains the points:
+
+$$
+(2,9)
+$$
+
+and
+
+$$
+(6,35)
+$$
+
+Calculate the average rate of change between these points and give its units.
+
+**Hint 1:** Calculate the distance change and time change.
+
+**Hint 2:** Divide 26 metres by four seconds.
+
+**Answer:**
+
+$$
+m=\frac{35-9}{6-2}
+=\frac{26}{4}
+=6.5
+$$
+
+The average rate of change is 6.5 metres per second.
+
+Decimal tolerance: $\pm 0.000001$ metres per second.
+
+### P3 — Identify the correct slope calculation
+
+**Automatically checked**
+
+A straight line passes through:
+
+$$
+(-3,2)
+$$
+
+and
+
+$$
+(9,35)
+$$
+
+Which calculation correctly gives its slope?
+
+A. $\displaystyle \frac{35-2}{9-(-3)}$
+
+B. $\displaystyle \frac{9-(-3)}{35-2}$
+
+C. $\displaystyle 35-2$
+
+D. $\displaystyle \frac{2-35}{9-(-3)}$
+
+**Hint 1:** Slope is vertical change divided by horizontal change.
+
+**Hint 2:** Both subtraction orders must describe the same direction of comparison.
+
+**Answer:** A.
+
+$$
+m=\frac{33}{12}=2.75
+$$
+
+Decimal tolerance: $\pm 0.000001$.
+
+### P4 — Explain the effect of point order
+
+**Paper · Self-marked**
+
+A learner calculates the slope between two points using the vertical change from the first point to the second, but the horizontal change from the second point to the first.
+
+Explain why this is incorrect.
+
+Use the points:
+
+$$
+(1,17)
+$$
+
+and
+
+$$
+(5,0)
+$$
+
+to demonstrate the mistake.
+
+**Hint 1:** Calculate both changes using one consistent direction.
+
+**Hint 2:** Compare the correct quotient with the quotient obtained by reversing only the horizontal change.
+
+**Full solution:**
+
+Using the first point as the initial point:
+
+$$
+\text{Vertical change}=0-17=-17
+$$
+
+$$
+\text{Horizontal change}=5-1=4
+$$
+
+Therefore:
+
+$$
+m=\frac{-17}{4}=-4.25
+$$
+
+Reversing only the horizontal change gives:
+
+$$
+1-5=-4
+$$
+
+The incorrect quotient becomes:
+
+$$
+\frac{-17}{-4}=4.25
+$$
+
+This changes the sign because the two changes describe different directions of comparison.
+
+Reversing both changes correctly gives:
+
+$$
+m=\frac{17}{-4}=-4.25
+$$
+
+Both consistent comparison directions produce the same slope.
+
+Decimal tolerance: $\pm 0.000001$.
+
+**Self-marking checklist:**
+
+- I calculated the correct slope.
+- I demonstrated the effect of reversing only one subtraction.
+- I reversed both changes consistently.
+- I explained why the correct slope remains unchanged.
+
+### P5 — Interpret a mathematical rule
+
+**Automatically checked**
+
+Consider:
+
+$$
+y=-2.25x+14
+$$
+
+Identify the slope and intercept.
+
+Determine whether its graph rises, falls or remains horizontal.
+
+**Hint 1:** Compare the rule with slope-intercept form.
+
+**Hint 2:** The sign of the coefficient multiplying the input determines the direction of change.
+
+**Answer:**
+
+Slope:
+
+$$
+m=-2.25
+$$
+
+Vertical intercept value:
+
+$$
+b=14
+$$
+
+The graph falls as the input increases.
+
+Decimal tolerance for the slope: $\pm 0.000001$.
+
+### P6 — Construct a rule from two points
+
+**Paper · Self-marked**
+
+Find the affine rule through:
+
+$$
+(-1,13)
+$$
+
+and
+
+$$
+(4,-7)
+$$
+
+Verify that both points satisfy the completed rule.
+
+**Hint 1:** Calculate the slope using the two coordinate changes.
+
+**Hint 2:** Divide negative twenty by five.
+
+**Hint 3:** Substitute either point into the formula with the calculated slope, then isolate the intercept.
+
+**Full solution:**
+
+Calculate the slope:
+
+$$
+m=\frac{-7-13}{4-(-1)}
+=\frac{-20}{5}
+=-4
+$$
+
+The rule has the form:
+
+$$
+y=-4x+b
+$$
+
+Substitute the first point:
+
+$$
+13=-4\times(-1)+b
+$$
+
+Simplify:
+
+$$
+13=4+b
+$$
+
+Subtract four from both sides:
+
+$$
+13-4=4+b-4
+$$
+
+Therefore:
+
+$$
+b=9
+$$
+
+The completed rule is:
+
+$$
+y=-4x+9
+$$
+
+Check the first point:
+
+$$
+y=-4\times(-1)+9
+=4+9
+=13
+$$
+
+Check the second point:
+
+$$
+y=-4\times4+9
+=-16+9
+=-7
+$$
+
+Both points belong to the rule.
+
+**Self-marking checklist:**
+
+- I calculated the slope correctly.
+- I substituted a complete coordinate pair.
+- I obtained the intercept.
+- I wrote the completed rule.
+- I verified both points.
+
+### P7 — Compare a change in slope with a change in intercept
+
+**Automatically checked**
+
+A rule changes from:
+
+$$
+y=3x+8
+$$
+
+to:
+
+$$
+y=3x-2
+$$
+
+Which statements are correct?
+
+Select all that apply.
+
+A. The slope remains unchanged.
+
+B. Every output decreases by ten units.
+
+C. The line changes from rising to falling.
+
+D. The intercept changes.
+
+**Hint 1:** Compare the coefficients multiplying the input.
+
+**Hint 2:** Compare the additive constants separately.
+
+**Answer:** A, B and D.
+
+Both rules have slope three.
+
+The intercept changes from eight to negative two.
+
+The output change at any fixed input is:
+
+$$
+-2-8=-10
+$$
+
+The entire line moves downwards by ten units while preserving its slope.
+
+### P8 — Explain the algebraic and geometric routes
+
+**Paper · Self-marked**
+
+A learner evaluates an affine function at five inputs.
+
+All five plotted points appear to lie on a straight line.
+
+The learner claims:
+
+"This proves that every affine function has a straight-line graph."
+
+Explain why the claim is not a complete proof.
+
+**Hint 1:** Distinguish checking particular examples from establishing a result for arbitrary inputs and rules.
+
+**Hint 2:** Recall the separate algebraic derivation and geometric correspondence in Section 3.5.
+
+**Full solution:**
+
+Plotting five evaluations can illustrate the straight-line pattern for the particular rule.
+
+It does not establish the behaviour of all possible inputs or all affine functions.
+
+The algebraic derivation in Section 3.5 established that every rule of the form $y=mx+b$ has slope $m$ between any two distinct allowed inputs.
+
+The geometric fact connecting that numerical property to straight-line graphs was stated and explained using elementary coordinate geometry, but was not proved here.
+
+Therefore, the five plotted examples are useful illustrations, not a complete proof of the general geometric result.
+
+**Self-marking checklist:**
+
+- I recognised the limitation of checking selected examples.
+- I distinguished the established algebraic result from the accepted geometric result.
+- I did not use the algebraic result as an unexplained substitute for a geometric proof.
+
+### P9 — Rearrange the penguin rule
+
+**Automatically checked**
+
+Which formula is equivalent to:
+
+$$
+f(x)=4200+50(x-200)
+$$
+
+A. $f(x)=50x+4000$
+
+B. $f(x)=50x-5800$
+
+C. $f(x)=50x-200$
+
+D. $f(x)=4200+50x$
+
+**Hint 1:** The multiplier of 50 applies to both terms inside the parentheses.
+
+**Hint 2:** Calculate 50 multiplied by 200, then combine the resulting numerical constants.
+
+**Answer:** B.
+
+$$
+f(x)=4200+50x-10000
+=50x-5800
+$$
+
+### P10 — Compare a model estimate with a recorded mass
+
+**Automatically checked**
+
+A recorded penguin has:
+
+- Flipper length: 193 millimetres.
+- Observed body mass: 3450 grams.
+
+Calculate its estimated mass using the rounded model.
+
+State whether the model overestimates or underestimates the observed mass, and by how much.
+
+**Hint 1:** Substitute 193 into $f(x)=50x-5800$.
+
+**Hint 2:** Compare the calculated estimate with 3450 grams.
+
+**Answer:**
+
+$$
+f(193)=50\times193-5800
+=9650-5800
+=3850
+$$
+
+The estimated mass is 3850 grams.
+
+The numerical difference is:
+
+$$
+3850-3450=400
+$$
+
+The model overestimates the observed mass by 400 grams.
+
+### P11 — Explain a model's physical limitations
+
+**Paper · Self-marked**
+
+A constructed mathematical rule estimates the amount of material remaining in a storage chamber:
+
+$$
+y=48-3x
+$$
+
+Here, $x$ is elapsed time in hours and $y$ is estimated remaining material in kilograms.
+
+Calculate the model's output at 20 hours.
+
+Explain why the result does not necessarily describe the actual chamber.
+
+**Hint 1:** Substitute twenty into the supplied rule.
+
+**Hint 2:** Consider whether a physical amount of material remaining can be negative.
+
+**Full solution:**
+
+$$
+y=48-3\times20
+$$
+
+$$
+y=48-60
+=-12
+$$
+
+The mathematical output is negative twelve kilograms.
+
+The calculation is correct for the supplied rule.
+
+However, a physical quantity of material remaining in a chamber cannot become negative.
+
+The constant-rate rule cannot describe the physical process indefinitely.
+
+Once its assumptions cease to hold, extrapolating the same expression may produce unrealistic results.
+
+We must not interpret the negative output as an actual negative quantity of material.
+
+**Self-marking checklist:**
+
+- I evaluated the mathematical rule correctly.
+- I recognised the physical limitation of the negative output.
+- I distinguished mathematical validity from the applicability of a model.
+- I did not assume that a constant-rate rule remains valid indefinitely.
+
+---
+
+## Transfer — When will the water tank be empty?
+
+Imagine that a research facility uses a tank to supply water to its equipment.
+
+During a constructed monitoring exercise, an operator records the following measurements.
+
+| Elapsed time (minutes) | Water remaining (litres) |
+|---:|---:|
+| 3 | 86 |
+| 7 | 54 |
+
+For this teaching scenario, assume the tank drains at a constant rate, with no additional water entering it, until it becomes empty.
+
+The measurements describe our hypothetical scenario rather than an actual monitored facility.
+
+Your task is to construct a mathematical rule, interpret its coefficients and determine when the rule stops being physically meaningful.
+
+Unlike our earlier exercises, you must decide what the negative rate means in the physical situation.
+
+### Task A — Identify the variables and calculate the slope
+
+**Paper · Self-marked**
+
+Identify appropriate input and output variables.
+
+Use the two observations to calculate the rate at which the water volume changes.
+
+Give its units and explain its sign.
+
+**Hint 1:** Time is the input, and water remaining is the output.
+
+**Hint 2:** The vertical change is the final volume minus the initial volume.
+
+**Hint 3:** Divide the negative volume change by the positive time change.
+
+**Full solution:**
+
+Let:
+
+- $x$ represent elapsed time in minutes.
+- $y$ represent the volume of water remaining in litres.
+
+The corresponding coordinate pairs are:
+
+$$
+(3,86)
+$$
+
+and
+
+$$
+(7,54)
+$$
+
+Calculate the horizontal change:
+
+$$
+7-3=4
+$$
+
+Calculate the vertical change:
+
+$$
+54-86=-32
+$$
+
+The slope is:
+
+$$
+m=\frac{-32}{4}=-8
+$$
+
+Its units are litres per minute.
+
+The negative sign indicates that the volume decreases as elapsed time increases.
+
+The tank loses eight litres of water per minute under the constant-rate assumption.
+
+**Self-marking checklist:**
+
+- I identified the variables and their units.
+- I calculated both signed changes.
+- I obtained a slope of negative eight.
+- I interpreted the sign as decreasing water volume.
+
+### Task B — Construct the rule
+
+**Paper · Self-marked**
+
+Use the calculated slope and one observation to find the vertical intercept.
+
+Write the complete rule and verify both recorded points.
+
+**Hint 1:** Substitute the slope into $y=mx+b$.
+
+**Hint 2:** Use the first observation to write $86=-8\times3+b$.
+
+**Hint 3:** Add 24 to both sides to isolate the intercept.
+
+**Full solution:**
+
+The rule has the form:
+
+$$
+y=-8x+b
+$$
+
+Substitute the first observation:
+
+$$
+86=-8\times3+b
+$$
+
+Multiply:
+
+$$
+86=-24+b
+$$
+
+Add 24 to both sides:
+
+$$
+86+24=-24+b+24
+$$
+
+Simplify:
+
+$$
+110=b
+$$
+
+Therefore:
+
+$$
+b=110
+$$
+
+The complete rule is:
+
+$$
+y=-8x+110
+$$
+
+Check the first observation:
+
+$$
+y=-8\times3+110
+=-24+110
+=86
+$$
+
+Check the second observation:
+
+$$
+y=-8\times7+110
+=-56+110
+=54
+$$
+
+Both observations agree with the constructed rule.
+
+**Self-marking checklist:**
+
+- I used the correct slope.
+- I substituted one of the supplied coordinate pairs.
+- I isolated the intercept using a reversible operation.
+- I obtained the complete rule.
+- I verified both recorded points.
+
+### Task C — Interpret the intercept
+
+**Automatically checked**
+
+What does the vertical intercept of 110 mean in this scenario?
+
+A. The tank drains at 110 litres per minute.
+
+B. The first recorded measurement contained 110 litres.
+
+C. Under the constant-rate assumption, the estimated volume at elapsed time zero is 110 litres.
+
+D. The tank becomes empty after 110 minutes.
+
+**Hint 1:** The intercept is the output when the input is zero.
+
+**Hint 2:** The output represents water volume, not elapsed time or rate.
+
+**Answer:** C.
+
+Under the constant-rate assumption, the model estimates that the tank contained 110 litres at elapsed time zero, the start of the timed exercise.
+
+Notice that this initial volume was not directly recorded in the supplied table.
+
+It follows from extending the assumed constant-rate relationship back to elapsed time zero.
+
+Its interpretation therefore depends on that assumption.
+
+### Task D — Estimate the remaining water
+
+**Automatically checked**
+
+Using the constructed rule, calculate the estimated volume remaining after nine minutes.
+
+**Hint 1:** Substitute nine for elapsed time.
+
+**Hint 2:** Calculate negative eight multiplied by nine, then add 110.
+
+**Answer:**
+
+$$
+y=-8\times9+110
+$$
+
+$$
+y=-72+110
+=38
+$$
+
+The model estimates that 38 litres remain after nine minutes.
+
+### Task E — Determine when the tank becomes empty
+
+**Paper · Self-marked**
+
+Calculate the elapsed time at which the model gives a remaining volume of zero.
+
+Give your answer in minutes.
+
+**Hint 1:** An empty tank corresponds to an output of zero.
+
+**Hint 2:** Substitute zero for $y$ in the constructed rule.
+
+**Hint 3:** Isolate $x$ using the reversible operations from Lesson 1.
+
+**Full solution:**
+
+Start with:
+
+$$
+y=-8x+110
+$$
+
+An empty tank has:
+
+$$
+y=0
+$$
+
+Substitute:
+
+$$
+0=-8x+110
+$$
+
+Add $8x$ to both sides:
+
+$$
+0+8x=-8x+110+8x
+$$
+
+Simplify:
+
+$$
+8x=110
+$$
+
+Divide both sides by eight:
+
+$$
+x=\frac{110}{8}
+$$
+
+Calculate:
+
+$$
+x=13.75
+$$
+
+Under the stated assumptions, the tank becomes empty after 13.75 minutes.
+
+Check:
+
+$$
+y=-8\times13.75+110
+=-110+110
+=0
+$$
+
+Decimal tolerance: $\pm 0.000001$ minutes.
+
+Accept the exact fraction $\frac{55}{4}$ minutes.
+
+**Self-marking checklist:**
+
+- I identified the empty-tank condition.
+- I substituted zero for the output.
+- I solved the resulting equation.
+- I obtained 13.75 minutes.
+- I verified that the calculated remaining volume is zero.
+
+### Task F — Investigate an implausible extrapolation
+
+**Paper · Self-marked**
+
+Evaluate the same mathematical rule at 16 minutes.
+
+Explain why extending the straight-line relationship to that time is not physically appropriate.
+
+**Hint 1:** Substitute sixteen into the constructed rule.
+
+**Hint 2:** Compare sixteen minutes with the calculated emptying time.
+
+**Hint 3:** Consider what must happen to the amount of water remaining once the tank is empty.
+
+**Full solution:**
+
+Evaluate the expression:
+
+$$
+y=-8\times16+110
+$$
+
+$$
+y=-128+110
+=-18
+$$
+
+The mathematical expression produces negative eighteen litres.
+
+However, a tank cannot contain negative water volume.
+
+Our model assumes a constant draining rate until the tank becomes empty.
+
+That occurs after 13.75 minutes.
+
+At 16 minutes, the assumption of continuing volume loss at eight litres per minute is no longer physically appropriate.
+
+If no additional water enters the tank, its remaining water volume stays at zero.
+
+The original straight-line rule is therefore meaningful only from elapsed time zero until the tank becomes empty, under the stated assumptions.
+
+We should not silently interpret the negative mathematical result as a physical measurement.
+
+**Self-marking checklist:**
+
+- I calculated the extrapolated output correctly.
+- I recognised that the extrapolated volume is physically impossible.
+- I connected the failure to the calculated emptying time.
+- I explained why the original constant-rate assumption no longer applies.
+- I distinguished the mathematical expression from the physical process.
+
+### Inspect your model visually
+
+Imagine displaying the tank model on a graph.
+
+Use:
+
+- A horizontal axis labelled "Elapsed time (minutes)", ranging from 0 to 17, with tick intervals of 1.
+- A vertical axis labelled "Water remaining (litres)", ranging from negative 30 to 120, with tick intervals of 10.
+- The two supplied observation points, $(3,86)$ and $(7,54)$.
+- The intercept point, $(0,110)$.
+- The empty-tank point, $(13.75,0)$.
+
+Display the physically meaningful straight-line portion from elapsed time zero to 13.75 minutes.
+
+If the mathematical expression is extended beyond that time, use a dashed line and label it "Mathematical extension outside the model's physical range".
+
+Show the actual empty-tank behaviour separately as zero remaining water after the emptying time, under the assumption that no new water enters.
+
+### What this problem teaches
+
+A slope tells us how quickly a quantity changes relative to another quantity.
+
+An intercept can provide a useful reference value, even when that reference was not directly measured.
+
+Two points can determine a straight-line rule when we assume a constant-rate relationship.
+
+But those mathematical facts do not guarantee that the same rule remains valid indefinitely.
+
+A useful model requires both correct mathematics and appropriate assumptions about the situation being described.
+
+---
+
+## Exit retrieval
+
+Without returning to the earlier explanations, try to recover the main ideas of this lesson.
+
+These questions are retrieval practice, not a replacement for the independent assessment.
+
+### E1 — Explain slope
+
+**Paper · Self-marked**
+
+Explain what slope measures without using the visual steepness of a line as your explanation.
+
+Include the calculation and describe why the axis scales matter.
+
+**Hint 1:** Identify the two numerical changes involved.
+
+**Hint 2:** Explain why changing the drawing does not change the coordinates.
+
+**Full solution:**
+
+Slope measures the vertical change between two points divided by their horizontal change.
+
+$$
+m=\frac{\text{vertical change}}{\text{horizontal change}}
+$$
+
+The horizontal change must be non-zero.
+
+When the axes represent measured quantities, slope has units of the vertical quantity per unit of the horizontal quantity.
+
+Changing the displayed axis scales can change how steep the line appears without changing its coordinate values or numerical slope.
+
+**Self-marking checklist:**
+
+- I described slope using coordinate changes.
+- I divided the changes in the correct order.
+- I included the non-zero denominator condition.
+- I distinguished numerical slope from visual steepness.
+
+### E2 — Calculate slope
+
+**Automatically checked**
+
+Calculate the slope between:
+
+$$
+(-5,-3)
+$$
+
+and
+
+$$
+(1,30)
+$$
+
+**Hint 1:** Calculate the horizontal and vertical changes using the same point order.
+
+**Hint 2:** Divide the vertical change of 33 by the horizontal change of six.
+
+**Answer:**
+
+$$
+m=\frac{30-(-3)}{1-(-5)}
+=\frac{33}{6}
+=5.5
+$$
+
+The slope is positive.
+
+Decimal tolerance: $\pm 0.000001$.
+
+### E3 — Distinguish horizontal and vertical lines
+
+**Automatically checked**
+
+Which statement is correct?
+
+A. Both horizontal and vertical lines have zero slope.
+
+B. A horizontal line has undefined slope, and a vertical line has zero slope.
+
+C. A horizontal line has zero slope, and a vertical line has undefined slope.
+
+D. Both horizontal and vertical lines have undefined slope.
+
+**Hint 1:** Consider which coordinate changes along each line.
+
+**Hint 2:** Division by zero is undefined, but zero divided by a non-zero number equals zero.
+
+**Answer:** C.
+
+### E4 — Interpret an intercept
+
+**Automatically checked**
+
+A constructed mathematical rule is:
+
+$$
+y=-2x+19
+$$
+
+What is its vertical intercept value?
+
+What is its vertical intercept point?
+
+Assume zero is an allowed input.
+
+**Hint 1:** The intercept is associated with input zero.
+
+**Hint 2:** Substitute zero into the rule.
+
+**Answer:**
+
+$$
+y=-2\times0+19=19
+$$
+
+Intercept value:
+
+$$
+b=19
+$$
+
+Intercept point:
+
+$$
+(0,19)
+$$
+
+### E5 — Construct a rule from two points
+
+**Automatically checked**
+
+Which affine rule passes through both:
+
+$$
+(1,6)
+$$
+
+and
+
+$$
+(5,19)
+$$
+
+A. $y=3.25x+2.75$
+
+B. $y=2.75x+3.25$
+
+C. $y=3.25x+6$
+
+D. $y=-3.25x+2.75$
+
+**Hint 1:** Calculate the slope using the two points.
+
+**Hint 2:** Substitute the first point into the rule with the calculated slope to determine the intercept.
+
+**Answer:** A.
+
+Calculate the slope:
+
+$$
+m=\frac{19-6}{5-1}
+=\frac{13}{4}
+=3.25
+$$
+
+Substitute the first point:
+
+$$
+6=3.25\times1+b
+$$
+
+Subtract 3.25 from both sides:
+
+$$
+b=2.75
+$$
+
+The completed rule is:
+
+$$
+y=3.25x+2.75
+$$
+
+Check the second point:
+
+$$
+y=3.25\times5+2.75
+=16.25+2.75
+=19
+$$
+
+Decimal tolerance for numerical coefficient entries: $\pm 0.000001$.
+
+### E6 — Distinguish an exact calculation from a physical prediction
+
+**Automatically checked**
+
+A recorded penguin has a flipper length of 190 millimetres and a body mass of 3650 grams.
+
+Calculate its estimated mass using the rounded teaching model:
+
+$$
+f(x)=50x-5800
+$$
+
+Determine the difference between the estimate and observed mass.
+
+Then identify the correct interpretation:
+
+A. The observation must be incorrect because it does not equal the model.
+
+B. The model calculation must be incorrect because it differs from the observation.
+
+C. The calculation may be exactly correct for the model while its estimate differs from the observation.
+
+**Hint 1:** Evaluate the mathematical rule using the supplied flipper length.
+
+**Hint 2:** Compare the calculated output with the recorded mass rather than replacing one with the other.
+
+**Answer:**
+
+$$
+f(190)=50\times190-5800
+=9500-5800
+=3700
+$$
+
+The model estimates 3700 grams.
+
+The difference is:
+
+$$
+3700-3650=50
+$$
+
+The estimate is 50 grams above the observation.
+
+The correct interpretation is C.
+
+### E7 — Separate algebraic results from geometric facts
+
+**Paper · Self-marked**
+
+Explain the difference between these two arguments:
+
+1. Starting with a geometric straight line and considering its change triangles.
+2. Starting with a constant-rate rule and deriving $y=mx+b$.
+
+Explain which results we established algebraically and which geometric facts we stated without proving them.
+
+**Hint 1:** Identify the starting assumption in each argument.
+
+**Hint 2:** Recall the role of similar triangles and the separate algebraic derivations in Section 3.5.
+
+**Full solution:**
+
+The geometric argument begins with a geometric straight line.
+
+It uses the fact that change triangles formed along a non-vertical straight line have matching proportions, explained through similar triangles.
+
+The general geometric constant-slope result was stated but not proved here.
+
+The algebraic argument begins with a numerical definition of a constant-rate rule.
+
+Using the reference output at zero and the relationship between input and output changes, we derived:
+
+$$
+y=mx+b
+$$
+
+We then established algebraically that every rule of this form has slope $m$ between any two different allowed inputs.
+
+We also established that its output at zero is $b$.
+
+The correspondence between affine rules and non-vertical geometric straight lines was stated and explained, but not formally proved here.
+
+The algebraic derivations do not depend on assuming that the graph is already a straight line.
+
+**Self-marking checklist:**
+
+- I distinguished the two starting assumptions.
+- I identified the role of similar triangles in the geometric argument.
+- I identified the algebraic results established in the lesson.
+- I recognised that the geometric correspondence was not formally proved here.
+- I avoided circular reasoning.
+
+### E8 — Recognise extrapolation
+
+**Paper · Self-marked**
+
+Explain why a model may produce a mathematically valid output that is not physically meaningful when evaluated outside the range supported by its data.
+
+Use either the penguin model or the draining-tank example to support your explanation.
+
+**Hint 1:** Distinguish the allowed arithmetic operations from the assumptions behind the physical relationship.
+
+**Hint 2:** Consider what happens when a model predicts a negative mass or negative remaining water volume.
+
+**Full solution:**
+
+A mathematical expression can often be evaluated at inputs beyond those for which its physical relationship is supported.
+
+The calculation may follow every arithmetic rule correctly.
+
+However, the assumptions used to describe the physical situation may no longer apply.
+
+For example, the rounded penguin model produces a negative mathematical body mass at zero flipper length.
+
+The draining-tank model produces a negative remaining water volume if extended beyond the time at which the tank becomes empty.
+
+Neither result describes a physically meaningful measurement.
+
+Extrapolation therefore requires care, even when the mathematics is correct.
+
+**Self-marking checklist:**
+
+- I distinguished mathematical validity from physical applicability.
+- I explained why a model's assumptions may fail outside a meaningful range.
+- I supplied a relevant example.
+- I did not interpret a mathematically calculated negative physical quantity as an actual observation.
+
+---
+
+### What you have learned
+
+You can now:
+
+- Calculate signed changes in individual quantities.
+- Compare changes in two quantities using a rate of change.
+- Calculate and interpret slope, including its units.
+- Distinguish positive, negative, zero and undefined slope.
+- Explain why reversing both point orders preserves slope.
+- Recognise that visual steepness depends on axis scales.
+- Distinguish an intercept value from its corresponding point.
+- Derive the formula of a constant-rate rule.
+- Explain why affine rules have constant numerical slope.
+- Distinguish algebraic derivations from geometric results accepted without proof.
+- Construct and verify an affine rule through two points with different horizontal coordinates.
+- Interpret the rounded penguin model's coefficients.
+- Distinguish observed measurements from calculated estimates.
+- Recognise the limitations of extrapolation.
+
+### What comes next?
+
+We began with a question about the relationship between a penguin's flipper length and body mass.
+
+We now have a mathematical rule that produces an estimated mass for each supplied flipper length.
+
+But the Palmer Penguins dataset contains hundreds of individual penguins.
+
+Each has its own collection of measurements.
+
+Some measurements are missing.
+
+Some penguins have similar flipper lengths but different body masses.
+
+How can we refer to one particular observation without confusing it with another?
+
+How can we keep measurements belonging to the same penguin together?
+
+And how can we distinguish an individual penguin's recorded body mass from the estimate produced by our model?
+
+In the next lesson, we will learn a mathematical notation designed for working with collections of observations.
+
+That notation will help us move from calculations involving one penguin to calculations involving entire datasets.
