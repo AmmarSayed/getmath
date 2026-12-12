@@ -1,13 +1,14 @@
-/* The interactive parts of the lessons, the hints and answers that open on request,
+/* The warm-up questions before each story are one block that opens on request.
+   The interactive parts of the lessons, the hints and answers that open on request,
    and the explanations that wait for a prediction. Text in a paragraph stays at
    least 16 px, which the site's tests check. */
 :root{--accent:light-dark(#0b6e6e,#5fd1cf);--accent-ink:light-dark(#fff,#04201f);--soft:light-dark(#eef6f6,#1d2a2c);--line:light-dark(#c9d6d6,#34444a);--good:light-dark(#11703a,#6fdc9c);--bad:light-dark(#a3261a,#ff9a8c);--warm:light-dark(#b45f06,#ffb866);--muted:light-dark(#555,#a9b0bb)}
-details.reveal,details.refresher{margin:.6rem 0;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
-details.reveal>summary,details.refresher>summary{cursor:pointer;padding:.55rem .8rem;font-weight:600;color:var(--accent);min-height:44px;display:flex;align-items:center;list-style:none}
+details.reveal,details.refresher,details.warmup{margin:.6rem 0;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+details.reveal>summary,details.refresher>summary,details.warmup>summary{cursor:pointer;padding:.55rem .8rem;font-weight:600;color:var(--accent);min-height:44px;display:flex;align-items:center;list-style:none}
 details>summary::-webkit-details-marker{display:none}
-details.reveal>summary::before,details.refresher>summary::before{content:"▸";margin-right:.5rem;transition:transform .15s}
+details.reveal>summary::before,details.refresher>summary::before,details.warmup>summary::before{content:"▸";margin-right:.5rem;transition:transform .15s}
 details[open]>summary::before{transform:rotate(90deg)}
-details.reveal>:not(summary),details.refresher>:not(summary){margin-left:.8rem;margin-right:.8rem}
+details.reveal>:not(summary),details.refresher>:not(summary),details.warmup>:not(summary){margin-left:.8rem;margin-right:.8rem}
 details.refresher{background:transparent;border-style:dashed}
 .gatebar{margin:1rem 0}
 .gatebtn,.w button,.w select{font:inherit;font-size:1rem;min-height:44px;padding:.45rem .9rem;border-radius:10px;border:1px solid var(--accent);background:var(--paper);color:var(--accent);cursor:pointer}
