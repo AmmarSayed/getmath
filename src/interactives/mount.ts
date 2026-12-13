@@ -32,11 +32,10 @@ for (const gate of document.querySelectorAll<HTMLElement>(".gate")) {
   button.addEventListener("click", () => {
     gate.hidden = false;
     bar.remove();
-    const heading = gate.querySelector<HTMLElement>("h2, h3, h4, h5, h6");
-    if (heading) {
-      heading.tabIndex = -1;
-      heading.focus();
-    }
+    // The focus moves to what was revealed: its heading, or the block itself.
+    const target = gate.querySelector<HTMLElement>("h2, h3, h4, h5, h6") ?? gate;
+    target.tabIndex = -1;
+    target.focus();
   });
   bar.append(button);
   gate.before(bar);
