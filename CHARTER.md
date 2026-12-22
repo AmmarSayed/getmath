@@ -2,7 +2,7 @@
 
 **An Open, Interactive Book on the Mathematics Behind Machine Learning**
 
-**Status:** approved by Ammar on 2026-11-24, including the changes of the same day to sections 3, 6, 8 (with the proof register), 9 and 10. Ammar left one further change, completing the square in Part I instead of Part II, to Claude's judgement. Changed on 2026-12-12 at Ammar's choice: ChatGPT writes and Claude reviews, and the pilot is chapter 1 (sections 8 and 10). Changed again on 2026-12-12 at Ammar's choice: chapter 1 is published with its interactions while he tests it, without draft, review or status labels or planning notes, and the site opens on a home page with a contents menu (sections 6, 9 and 10). Changed on 2026-12-12 at Ammar's request: every lesson reads as one line (section 4, Flow).
+**Status:** approved by Ammar on 2026-11-24, including the changes of the same day to sections 3, 6, 8 (with the proof register), 9 and 10. Ammar left one further change, completing the square in Part I instead of Part II, to Claude's judgement. Changed on 2026-12-12 at Ammar's choice: ChatGPT writes and Claude reviews, and the pilot is chapter 1 (sections 8 and 10). Changed again on 2026-12-12 at Ammar's choice: chapter 1 is published with its interactions while he tests it, without draft, review or status labels or planning notes, and the site opens on a home page with a contents menu (sections 6, 9 and 10). Changed on 2026-12-12 at Ammar's request: every lesson reads as one line (section 4, Flow). Changed on 2026-12-22 at Ammar's choice, after he tested chapter 1: activities come first, nothing is told twice, lessons have a length limit, examples are chosen for clarity, and lesson 1 is rebuilt and tested before chapter 2 is written (sections 4, 8 and 10).
 
 This is the project's only governing document. A change to it needs Ammar's approval and is made here; Git history records what changed and why.
 
@@ -71,9 +71,12 @@ It is delivered in two milestones:
 
 ## 4. Teaching
 
-**Sequence**, adapted to each topic: need → intuition → visualisation → prediction → experiment → explanation → derivation → worked example → practice with fading help → transfer → retrieval.
+**Sequence**, adapted to each topic: need → intuition → visualisation → prediction → experiment → explanation → derivation → worked example → practice with fading help → transfer → retrieval. The steps guide the design; they are not headings, and one activity often covers several of them.
 
-- **Flow.** A lesson reads as one line. Its optional warm-up questions come first, in one collapsed block; then its story is told once, by its interaction or in text but not both; then it teaches. No quiz or aside interrupts the story or an explanation. A prediction's answer stays hidden until the reader asks for it. Readers see plain section names, never planning terms such as "retrieval opener" or "transfer".
+- **Flow.** A lesson reads as one line. Its optional warm-up questions come first, in one collapsed block; then its story, if it has one; then it teaches. No quiz or aside interrupts the story or an explanation. A prediction's answer stays hidden until the reader asks for it. Readers see plain section names, never planning terms such as "retrieval opener" or "transfer".
+- **Told once.** The activity is designed first, and text is written around it. Text does not describe an activity before the reader uses it, or repeat its result afterwards: it adds only what the activity does not show. Each question is asked in one place and answered in one place. This holds for stories, activities, predictions, worked examples and tables.
+- **Length.** A lesson has at most about 2,500 words and 15 questions. The words are those a reader sees without opening anything; hints, feedback and solutions come on top and are as short as they can be. A lesson that needs more is split in its specification. Fewer, well-chosen questions replace drills on the same point.
+- **Examples.** Each example is the one that makes the idea clearest. It stays the same until the explanation is finished; practice then uses a different one, to show that the idea carries over. The penguins return where real data helps, and no lesson has to use them. Machine learning is mentioned only where the link is real and helps the learner. Each chapter, not each lesson, says where its mathematics leads.
 - **Interactions** serve a learning objective: predict, change something, observe, explain, connect to the mathematics. Decorative sliders and animations are left out.
 - **Representations** (words, pictures, symbols, numbers, code) are explicitly connected, not just placed side by side.
 - **Prerequisites.** Every symbol, operation and result is introduced before use or explained at the point of need.
@@ -82,7 +85,7 @@ It is delivered in two milestones:
 - **Practice** uses small skills, immediate feedback, stepwise hints, mixed review and later retrieval. The site checks only answers it can mark reliably: choices, numbers, vectors and matrices, dragging, and ordering the steps of a derivation. Longer derivations are written on paper, compared with a full solution and a checklist, and shown as self-marked. Full solutions are available after a meaningful attempt. Quizzes are used where useful, not at the end of every lesson.
 - **Transfer** problems differ meaningfully from the examples; changing the numbers is not enough.
 - **Progress** has four evidence-based states: Encountered, Practised, Provisional mastery, Retained mastery. Mastery can drop, retained mastery needs successful later retrieval, and opening a page proves nothing. There are no points, badges or streaks. Khan Academy inspires this learning loop; its content is not used.
-- **Voice.** A friendly tutor: "you" for the learner, "we" when working together, short sentences and light humour, but no jokes inside derivations.
+- **Voice.** A friendly tutor: "you" for the learner, "we" when working together, plain words and light humour, but no jokes inside derivations. Sentences are short and join into paragraphs; the text does not run as one sentence to a line.
 - **Honesty.** The text distinguishes exact results from approximations, definitions from analogies, facts from modelling assumptions, and simulations from real behaviour. Correctness comes before simplicity. Notation is consistent, and the role and dimensions of every variable are explained.
 
 ## 5. Gap assessment
@@ -149,8 +152,8 @@ Content is kept in portable, version-controlled source with machine-readable cur
 1. ChatGPT drafts the specification from Claude's brief: goals, outline, prerequisites, misconceptions, acceptance criteria, and a proof register: each result, its assumptions, the earlier results it needs and where they were taught. Claude reviews it, and ChatGPT fixes the findings.
 2. Ammar approves it.
 3. Claude writes the hidden test problems in a separate file that Ammar does not open and ChatGPT does not see, and verifies their solutions by script.
-4. ChatGPT writes the chapter in Markdown, describing each interaction in place.
-5. Claude checks its mathematics and teaching, and ChatGPT fixes the findings. Claude checks each fix.
+4. ChatGPT plans each lesson's activities first, then writes the chapter in Markdown around them. Each interaction is described in place, in a block for the engineer that readers never see, with every word that the reader does see: its question, feedback and answer.
+5. Claude checks its mathematics and teaching, including repetition and length (section 4), and ChatGPT fixes the findings. Claude checks each fix.
 6. Claude adds the interactions and automated tests. The Markdown file becomes the MDX source; there is never a second copy.
 7. The code reviewer checks the finished page, and Claude fixes the findings.
 8. Ammar takes the chapter and its test on the finished page, then accepts it or returns it.
@@ -178,6 +181,6 @@ Releases use semantic versions and state their completion status, supported envi
 1. Ammar approves this charter.
 2. Gap assessment, and in parallel a technical proof of concept: a GitHub Pages build, one accessible interaction (adding two draggable arrows), one Run/Reset Python example, one Colab notebook, the script that reproduces the dataset checks, and performance, accessibility and output-verification tests. Its page is public, labelled "technical test, not a lesson", and asks search engines not to list it. It is finished when every check passes or Ammar accepts the limitation, its results set the section 9 thresholds, and Ammar has used the page. Its machinery is kept; its sample page moves to its own address, outside the contents, and is deleted when the proof of concept is finished.
 3. Ammar approves the gap assessment, then the table of contents. After the proof of concept, Ammar chooses the look from three prototypes and approves a short design specification covering components, notation, verification and accessibility.
-4. Pilot chapter: chapter 1, the opening, written by ChatGPT and reviewed by Claude. Its text may be written before the design specification is approved. At Ammar's choice, its interactions were built from the interactive pages that he tried, before the design specification.
+4. Pilot chapter: chapter 1, the opening, written by ChatGPT and reviewed by Claude. Its text may be written before the design specification is approved. At Ammar's choice, its interactions were built from the interactive pages that he tried, before the design specification. On 2026-12-22 he found the result repetitive, too long and poorly designed. Lesson 1 is therefore rewritten to section 4 and rebuilt in the look of the sample he saw that day: a light page that uses the width of a computer screen, with each activity beside its text. He tests it, and its look is recorded in the design specification, before lessons 2 to 5 are rewritten the same way. Chapter 2 waits until then.
 5. Ammar tests the pilot. Its method, meaning layout, tools and process, is revised and approved as the standard for later chapters. If Ammar accepts it, the pilot stays as chapter 1.
 6. All further chapters, written in reading order: Ready to Start ML, then Full Book.
